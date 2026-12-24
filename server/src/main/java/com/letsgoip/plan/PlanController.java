@@ -21,4 +21,10 @@ public class PlanController {
                                   @RequestParam(defaultValue = "NORMAL") Condition condition) {
         return planService.getToday(user, condition);
     }
+
+    @Operation(summary = "전체 일정", description = "지난 날에는 완료한 카드가, 오늘부터는 앞으로 할 카드가 들어 있다.")
+    @GetMapping("/plans")
+    public PlanResponse getAll(@RequestAttribute(TokenInterceptor.USER) User user) {
+        return planService.getAll(user);
+    }
 }

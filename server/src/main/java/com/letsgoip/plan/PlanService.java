@@ -2,8 +2,7 @@ package com.letsgoip.plan;
 
 import com.letsgoip.card.Card;
 import com.letsgoip.card.CardRepository;
-import com.letsgoip.plan.TodayResponse.BundleResponse;
-import com.letsgoip.plan.TodayResponse.CardResponse;
+import com.letsgoip.plan.PlanResponse.DayResponse;
 import com.letsgoip.progress.BusyDay;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.Completion;
@@ -11,17 +10,21 @@ import com.letsgoip.progress.CompletionRepository;
 import com.letsgoip.user.User;
 import java.time.Clock;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class PlanService {
 
     private final CardRepository cardRepository;
@@ -30,8 +33,25 @@ public class PlanService {
     private final Clock clock;
     private final Scheduler scheduler = new Scheduler();
 
-    @Transactional(readOnly = true)
     public TodayResponse getToday(User user, Condition condition) {
+        Plan plan = calculate(user);
+        List<BundleResponse> bundles = plan.toResponses(todayBundles(plan, condition));
+        return new TodayResponse(plan.today(), status(plan, bundles), plan.schedule().limitRaised(), bundles);
+    }
+
+    public PlanResponse getAll(User user) {
+        Plan plan = calculate(user);
+        Schedule schedule = plan.schedule();
+        List<DayResponse> days = Stream.concat(
+                        pastDays(plan),
+                        schedule.days().stream().map(day -> new DayResponse(day.date(), plan.toResponses(day.bundles()))))
+                .toList();
+        return new PlanResponse(plan.today(), user.getStartDate(), user.getDeadline(), schedule.closed(),
+                schedule.limitRaised(), days, plan.busyDays().stream().sorted().toList(),
+                schedule.foldedCardIds().stream().map(plan::toResponse).toList());
+    }
+
+    private Plan calculate(User user) {
         LocalDate today = LocalDate.now(clock);
         Map<Long, Card> cards = cardRepository.findAll().stream()
                 .collect(Collectors.toMap(Card::getId, Function.identity()));
@@ -40,24 +60,15 @@ public class PlanService {
         Set<LocalDate> busyDays = busyDayRepository.findAllByUserId(user.getId()).stream()
                 .map(BusyDay::getDate)
                 .collect(Collectors.toSet());
-
         Schedule schedule = scheduler.schedule(cards.values().stream().map(this::toScheduleCard).toList(),
                 user.getStartDate(), user.getDeadline(), today, completions, busyDays);
-
-        List<BundleResponse> bundles = todayBundles(schedule, today, condition, completions.keySet()).stream()
-                .map(bundle -> new BundleResponse(bundle.cardIds().stream()
-                        .map(id -> CardResponse.of(cards.get(id), completions.containsKey(id)))
-                        .toList()))
-                .toList();
-        return new TodayResponse(today, status(schedule, bundles, busyDays.contains(today)), schedule.limitRaised(),
-                bundles);
+        return new Plan(today, cards, completions, busyDays, schedule);
     }
 
     /** 컨디션이 낮으면 한 장만 남긴다. 이미 완료한 카드는 모두 보여준다. 숨긴 카드는 내일 계산에 다시 들어간다. */
-    private List<Schedule.Bundle> todayBundles(Schedule schedule, LocalDate today, Condition condition,
-                                               Set<Long> completedIds) {
-        List<Schedule.Bundle> bundles = schedule.days().stream()
-                .filter(day -> day.date().equals(today))
+    private List<Schedule.Bundle> todayBundles(Plan plan, Condition condition) {
+        List<Schedule.Bundle> bundles = plan.schedule().days().stream()
+                .filter(day -> day.date().equals(plan.today()))
                 .flatMap(day -> day.bundles().stream())
                 .toList();
         if (condition == Condition.NORMAL) {
@@ -65,25 +76,50 @@ public class PlanService {
         }
         // Scheduler가 오늘 완료한 카드를 앞에 놓는다.
         long started = bundles.stream()
-                .filter(bundle -> bundle.cardIds().stream().anyMatch(completedIds::contains))
+                .filter(bundle -> bundle.cardIds().stream().anyMatch(plan.completions()::containsKey))
                 .count();
         return bundles.stream().limit(Math.max(1, started)).toList();
     }
 
-    private TodayStatus status(Schedule schedule, List<BundleResponse> bundles, boolean busyDay) {
-        if (schedule.closed()) {
+    private TodayStatus status(Plan plan, List<BundleResponse> bundles) {
+        if (plan.schedule().closed()) {
             return TodayStatus.CLOSED;
         }
         if (!bundles.isEmpty()) {
             return TodayStatus.CARDS;
         }
-        if (schedule.days().isEmpty()) {
+        if (plan.schedule().days().isEmpty()) {
             return TodayStatus.FINISHED;
         }
-        return busyDay ? TodayStatus.REST : TodayStatus.EMPTY;
+        return plan.busyDays().contains(plan.today()) ? TodayStatus.REST : TodayStatus.EMPTY;
+    }
+
+    /** 완료한 날짜별로 모은다. 오늘 완료한 카드는 일정에 이미 있으므로, 일정이 없는 마감 뒤에만 넣는다. */
+    private Stream<DayResponse> pastDays(Plan plan) {
+        Map<LocalDate, List<BundleResponse>> days = new TreeMap<>();
+        plan.completions().entrySet().stream()
+                .filter(entry -> entry.getValue().isBefore(plan.today()) || plan.schedule().closed())
+                .sorted(Map.Entry.comparingByKey())
+                .forEach(entry -> days.computeIfAbsent(entry.getValue(), date -> new ArrayList<>())
+                        .add(new BundleResponse(List.of(plan.toResponse(entry.getKey())))));
+        return days.entrySet().stream().map(entry -> new DayResponse(entry.getKey(), entry.getValue()));
     }
 
     private ScheduleCard toScheduleCard(Card card) {
         return new ScheduleCard(card.getId(), card.getPriority(), card.getDaysBeforeDeadline(), card.getMergeGroup());
+    }
+
+    private record Plan(LocalDate today, Map<Long, Card> cards, Map<Long, LocalDate> completions,
+                        Set<LocalDate> busyDays, Schedule schedule) {
+
+        List<BundleResponse> toResponses(List<Schedule.Bundle> bundles) {
+            return bundles.stream()
+                    .map(bundle -> new BundleResponse(bundle.cardIds().stream().map(this::toResponse).toList()))
+                    .toList();
+        }
+
+        CardResponse toResponse(Long cardId) {
+            return CardResponse.of(cards.get(cardId), completions.containsKey(cardId));
+        }
     }
 }
