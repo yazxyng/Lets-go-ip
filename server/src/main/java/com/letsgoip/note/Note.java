@@ -22,6 +22,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Note {
 
+    static final int MAX_LENGTH = 2000;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -34,7 +36,7 @@ public class Note {
     @JoinColumn(name = "card_id")
     private Card card;
 
-    @Column(nullable = false, length = 2000)
+    @Column(nullable = false, length = MAX_LENGTH)
     private String text;
 
     public Note(User user, Card card, String text) {
