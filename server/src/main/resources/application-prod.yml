@@ -1,0 +1,9 @@
+# 운영: SPRING_PROFILES_ACTIVE=prod 로 실행하고 접속 정보는 환경 변수로 넣는다
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
