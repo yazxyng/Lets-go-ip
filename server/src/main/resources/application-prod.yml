@@ -1,9 +1,20 @@
-# 운영: SPRING_PROFILES_ACTIVE=prod 로 실행하고 접속 정보는 환경 변수로 넣는다
+# 운영(슈퍼베이스): SPRING_PROFILES_ACTIVE=prod 로 실행한다.
+# 접속 정보는 환경 변수나 server/.env에 넣는다. (.env.example 참고)
 spring:
+  config:
+    import: optional:file:.env[.properties]
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
   jpa:
     hibernate:
       ddl-auto: update
+    properties:
+      hibernate:
+        # public 스키마는 슈퍼베이스 Data API로 공개될 수 있어서 쓰지 않는다.
+        default_schema: app
+        hbm2ddl:
+          create_namespaces: true

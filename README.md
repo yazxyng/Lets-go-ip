@@ -38,7 +38,11 @@ npm run dev
 ```
 화면: http://localhost:5173 (`/api/*` 요청은 서버로 전달)
 
-운영 DB(PostgreSQL)로 실행할 때는 `SPRING_PROFILES_ACTIVE=prod`와 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` 환경 변수가 필요합니다.
+운영 DB(슈퍼베이스)로 실행할 때는 `server/.env.example`을 `server/.env`로 복사해 접속 정보를 채운 뒤 실행합니다.
+```bash
+cd server
+SPRING_PROFILES_ACTIVE=prod ./gradlew bootRun
+```
 
 ## 진행 상황
 - [x] DB 설계 및 카드 데이터
