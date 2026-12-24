@@ -6,4 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface CompletionRepository extends JpaRepository<Completion, Long> {
 
     List<Completion> findAllByUserId(Long userId);
+
+    boolean existsByUserIdAndCardId(Long userId, Long cardId);
+
+    void deleteByUserIdAndCardId(Long userId, Long cardId);
 }
