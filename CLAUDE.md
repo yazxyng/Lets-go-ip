@@ -1,0 +1,77 @@
+# 렛츠 GO!입 (lets-go-ip)
+
+마이스터고·특성화고 입시를 준비하는 중학생용 플래너. 마감일 기준으로 작은 행동 카드를 거꾸로 배치하고, 밀리면 남은 기간에 맞춰 다시 짠다.
+
+- 마감: 12월 30일 (MVP)
+- 현재 단계: **백엔드 먼저.** 디자인이 아직 없으므로 프론트엔드는 만들지 않는다.
+
+## 제품 원칙
+- 타이머를 쓰지 않는다. 행동의 크기를 작게 한다.
+- 사용자가 할 일을 직접 쪼개지 않는다.
+- 밀려도 경고나 죄책감을 주는 표현을 쓰지 않는다. ("미완료 N건" 금지)
+- 거창한 AI 없이 카드 데이터와 규칙만으로 동작한다.
+
+## 기술 스택
+- 백엔드: Java 17+, Spring Boot, Gradle
+- Spring Web, Spring Data JPA, Validation, Lombok
+- DB: PostgreSQL (로컬·테스트는 H2)
+- API 문서: springdoc-openapi (Swagger)
+- 프론트(나중에): React + JavaScript. TypeScript는 쓰지 않는다.
+
+## 구조
+```
+lets-go-ip/
+├── client/        # 디자인 나온 뒤
+└── server/src/main/java/com/letsgoip/
+    ├── user/      # 익명 사용자, 목표 학교·마감일
+    ├── card/      # 카드 원본
+    ├── plan/      # PlanController, PlanService, Scheduler
+    ├── progress/  # 완료, 쉬는 날
+    ├── note/      # 메모 (재료함)
+    └── global/    # 예외 처리, 설정, 토큰 확인
+```
+
+## DB
+| 테이블 | 주요 컬럼 |
+|---|---|
+| users | id, token, school_type, department, deadline |
+| cards | id, track, priority, d_day, title, done_criteria, merge_group, tip |
+| completions | user_id, card_id, done_date |
+| busy_days | user_id, date |
+| notes | user_id, card_id, text, photo_urls |
+
+- track: 전형 파악 / 자소서 / 포트폴리오 / 면접
+- priority: 필수(MUST) / 권장(SHOULD) / 여유(EXTRA)
+
+## API
+| 메서드 | 경로 | 역할 |
+|---|---|---|
+| POST | /users | 초기 설정, 토큰 발급 |
+| GET | /plans/today | 오늘의 카드 (컨디션은 쿼리) |
+| GET | /plans | 전체 일정 |
+| PUT, DELETE | /cards/{id}/completion | 완료, 취소 |
+| PUT, DELETE | /busy-days/{date} | 쉬는 날 지정, 해제 |
+| PUT | /cards/{id}/note | 메모 저장 |
+| GET | /notes | 재료함 |
+
+## 재역산 규칙
+일정은 저장하지 않고 완료 기록과 쉬는 날로 요청마다 계산한다.
+
+1. 하루 최대 2장
+2. 넘치면 여유 카드, 그다음 권장 카드를 접는다
+3. 그래도 넘치면 같은 merge_group의 필수 카드를 최대 3개까지 묶는다
+4. 그래도 넘치면 하루 장수를 늘리고 응답에 표시한다
+
+필수 카드는 접지 않는다. 오늘 완료한 카드는 오늘 분량에 포함해, 다음 카드가 계속 밀려오지 않게 한다.
+
+## 코드 규칙
+- `Scheduler`는 Spring·DB에 의존하지 않는 순수 자바로 작성하고 `today`를 인자로 받는다.
+- 날짜는 `LocalDate`, "오늘"은 `Asia/Seoul` 기준.
+- 엔티티를 API 응답으로 직접 반환하지 않고 DTO를 쓴다.
+- `Scheduler`를 바꾸면 JUnit 테스트를 함께 고친다. (여유 있음, 늦게 시작, 쉬는 날, 마감 지남)
+- 비밀번호·DB 접속 정보는 커밋하지 않고 환경 변수로 주입한다.
+
+## MVP에서 하지 않는 것
+- 로그인, Spring Security (토큰 헤더 확인 인터셉터만 사용)
+- 이름·연락처 등 개인정보 수집 (타깃에 만 14세 미만이 포함될 수 있음)
+- 사진 업로드 (텍스트 메모 먼저)
