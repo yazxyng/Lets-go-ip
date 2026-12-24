@@ -39,7 +39,7 @@ class UserRecordTest {
 
     @BeforeEach
     void setUp() {
-        user = userRepository.save(new User("test-token", SchoolType.MEISTER, "소프트웨어과", DAY.plusDays(30)));
+        user = userRepository.save(new User("test-token", SchoolType.MEISTER, "소프트웨어과", DAY, DAY.plusDays(30)));
         card = cardRepository.findById(1L).orElseThrow();
     }
 

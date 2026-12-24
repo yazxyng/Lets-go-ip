@@ -32,14 +32,20 @@ public class User {
 
     private String department;
 
+    /** 플래너를 시작한 날. 마감이 멀면 이날부터 카드 간격을 넓힌다. */
+    @Column(nullable = false)
+    private LocalDate startDate;
+
     /** 원서 접수 마감일 */
     @Column(nullable = false)
     private LocalDate deadline;
 
-    public User(String token, SchoolType schoolType, String department, LocalDate deadline) {
+    public User(String token, SchoolType schoolType, String department, LocalDate startDate,
+                LocalDate deadline) {
         this.token = token;
         this.schoolType = schoolType;
         this.department = department;
+        this.startDate = startDate;
         this.deadline = deadline;
     }
 }
