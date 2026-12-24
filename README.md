@@ -41,9 +41,9 @@ npm run dev
 운영 DB(PostgreSQL)로 실행할 때는 `SPRING_PROFILES_ACTIVE=prod`와 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` 환경 변수가 필요합니다.
 
 ## 진행 상황
-- [ ] DB 설계 및 카드 데이터
-- [ ] 초기 설정 API
-- [ ] 오늘의 카드·재역산
+- [x] DB 설계 및 카드 데이터
+- [x] 초기 설정 API
+- [x] 오늘의 카드·재역산
 - [ ] 완료·쉬는 날 처리
 - [ ] 재료함
 - [ ] 프론트엔드

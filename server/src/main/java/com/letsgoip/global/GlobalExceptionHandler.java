@@ -7,6 +7,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -25,6 +26,17 @@ public class GlobalExceptionHandler {
     @ExceptionHandler
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse handle(HttpMessageNotReadableException e) {
+        return unreadable();
+    }
+
+    /** 주소에 들어간 값(날짜, 컨디션 등)이 형식에 맞지 않을 때 */
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handle(MethodArgumentTypeMismatchException e) {
+        return unreadable();
+    }
+
+    private ErrorResponse unreadable() {
         return new ErrorResponse("입력한 내용을 읽지 못했어요. 형식을 확인해 주세요.");
     }
 }
