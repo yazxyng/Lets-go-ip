@@ -29,6 +29,13 @@ public class SavedSchoolController {
         return savedSchoolService.getAll(user);
     }
 
+    @Operation(summary = "학교 하나의 저장 여부와 디데이", description = "학교 상세 화면에서 쓴다. 저장하지 않은 학교도 된다.")
+    @GetMapping("/{schoolId}")
+    public SchoolStatusResponse getStatus(@RequestAttribute(TokenInterceptor.USER) User user,
+                                          @PathVariable Long schoolId) {
+        return savedSchoolService.getStatus(user, schoolId);
+    }
+
     @Operation(summary = "학교 저장")
     @PutMapping("/{schoolId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

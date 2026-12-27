@@ -11,6 +11,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -35,6 +36,15 @@ public class SavedSchoolService {
                 .sorted(Comparator.comparingLong(saved ->
                         saved.daysLeft() == null || saved.daysLeft() < 0 ? Long.MAX_VALUE : saved.daysLeft()))
                 .toList();
+    }
+
+    /** 저장하지 않은 학교도 볼 수 있다. */
+    public SchoolStatusResponse getStatus(User user, Long schoolId) {
+        School school = schoolService.get(schoolId);
+        Optional<SavedSchool> saved = savedSchoolRepository.findByUserIdAndSchoolId(user.getId(), schoolId);
+        SavedSchoolResponse response = toResponse(user, school, saved.map(SavedSchool::getDeadline).orElse(null));
+        return new SchoolStatusResponse(saved.isPresent(), response.target(), response.deadline(),
+                response.daysLeft());
     }
 
     private SavedSchoolResponse toResponse(User user, School school, LocalDate savedDeadline) {

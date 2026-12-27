@@ -108,6 +108,20 @@ class SavedSchoolApiTest {
                 .andExpect(jsonPath("$.message").value("목표 학교의 마감일은 내 설정에서 바꿔주세요."));
     }
 
+    @Test
+    void 상세_화면에_쓸_저장_여부와_디데이를_준다() throws Exception {
+        send(put("/saved-schools/1"));
+        deadline(1, "\"2026-10-11\"");
+        send(get("/saved-schools/1")).andExpect(jsonPath("$.saved").value(true))
+                .andExpect(jsonPath("$.target").value(false)).andExpect(jsonPath("$.daysLeft").value(10));
+        send(get("/saved-schools/2")).andExpect(jsonPath("$.saved").value(false))
+                .andExpect(jsonPath("$.daysLeft").isEmpty());
+        // 목표 학교는 저장하지 않아도 플래너 마감일로 디데이가 나온다.
+        send(get("/saved-schools/137")).andExpect(jsonPath("$.saved").value(false))
+                .andExpect(jsonPath("$.target").value(true)).andExpect(jsonPath("$.daysLeft").value(30));
+        send(get("/saved-schools/99999")).andExpect(status().isNotFound());
+    }
+
     private ResultActions deadline(long schoolId, String deadline) throws Exception {
         return send(put("/saved-schools/" + schoolId + "/deadline").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"deadline\": " + deadline + "}"));
