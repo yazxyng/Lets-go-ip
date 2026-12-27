@@ -2,7 +2,9 @@ package com.letsgoip.plan;
 
 import com.letsgoip.card.Card;
 import com.letsgoip.card.CardRepository;
+import com.letsgoip.card.Track;
 import com.letsgoip.plan.PlanResponse.DayResponse;
+import com.letsgoip.plan.SummaryResponse.Preparation;
 import com.letsgoip.progress.BusyDay;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.Completion;
@@ -16,6 +18,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
@@ -49,6 +52,27 @@ public class PlanService {
         return new PlanResponse(plan.today(), user.getStartDate(), user.getDeadline(), schedule.closed(),
                 schedule.limitRaised(), days, busyDays(plan, user),
                 schedule.foldedCardIds().stream().map(plan::toResponse).toList());
+    }
+
+    /** 면접 카드는 면접 준비로, 나머지(전형 파악, 자소서, 포트폴리오)는 원서 준비로 센다. */
+    public SummaryResponse getSummary(User user) {
+        Plan plan = calculate(user);
+        return new SummaryResponse(plan.today(), user.getDeadline(),
+                preparation(plan, track -> track != Track.INTERVIEW),
+                preparation(plan, track -> track == Track.INTERVIEW));
+    }
+
+    private Preparation preparation(Plan plan, Predicate<Track> tracks) {
+        int doneCount = (int) plan.completions().keySet().stream()
+                .filter(id -> tracks.test(plan.cards().get(id).getTrack()))
+                .count();
+        List<Long> waiting = plan.schedule().days().stream()
+                .flatMap(day -> day.bundles().stream())
+                .flatMap(bundle -> bundle.cardIds().stream())
+                .filter(id -> !plan.completions().containsKey(id) && tracks.test(plan.cards().get(id).getTrack()))
+                .toList();
+        return new Preparation(doneCount, doneCount + waiting.size(),
+                waiting.isEmpty() ? null : plan.toResponse(waiting.get(0)));
     }
 
     /** 마감일을 앞당기면 마감 뒤에 남는 쉬는 날은 보여주지 않는다. */

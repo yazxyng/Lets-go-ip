@@ -57,6 +57,10 @@ lets-go-ip/
 | POST | /users/me/withdrawal | 회원 탈퇴 |
 | GET | /plans/today | 오늘의 카드 (컨디션은 쿼리) |
 | GET | /plans | 전체 일정 |
+| GET | /plans/summary | 홈의 원서·면접 준비 요약 |
+| GET | /interview-tips | 면접 꿀팁 |
+| GET | /schools, /schools/{id}, /schools/fields | 학교 검색, 상세, 분야 목록 |
+| GET, POST | /schools/{id}/reviews | 선배 후기 보기, 쓰기 |
 | PUT, DELETE | /cards/{id}/completion | 완료, 취소 |
 | PUT, DELETE | /busy-days/{date} | 쉬는 날 지정, 해제 |
 | PUT | /cards/{id}/note | 메모 저장 |

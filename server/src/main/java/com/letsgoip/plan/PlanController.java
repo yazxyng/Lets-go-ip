@@ -22,6 +22,12 @@ public class PlanController {
         return planService.getToday(user, condition);
     }
 
+    @Operation(summary = "준비 요약", description = "홈 화면에서 원서 준비와 면접 준비가 어디까지 왔는지 보여준다.")
+    @GetMapping("/plans/summary")
+    public SummaryResponse getSummary(@RequestAttribute(TokenInterceptor.USER) User user) {
+        return planService.getSummary(user);
+    }
+
     @Operation(summary = "전체 일정", description = "지난 날에는 완료한 카드가, 오늘부터는 앞으로 할 카드가 들어 있다.")
     @GetMapping("/plans")
     public PlanResponse getAll(@RequestAttribute(TokenInterceptor.USER) User user) {
