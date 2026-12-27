@@ -2,8 +2,11 @@ package com.letsgoip.saved;
 
 import static com.letsgoip.global.FixedClock.TODAY;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.contains;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.letsgoip.global.FixedClock;
@@ -64,6 +67,19 @@ class SavedSchoolApiTest {
         savedSchoolRepository.save(new SavedSchool(other, 1L));
         send(delete("/saved-schools/1")).andExpect(status().isNoContent());
         assertThat(savedSchoolRepository.count()).isEqualTo(1);
+    }
+
+    @Test
+    void 저장한_학교를_최근_순서로_보여주고_목표_학교를_표시한다() throws Exception {
+        User other = testUsers.save("other", SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30));
+        savedSchoolRepository.save(new SavedSchool(other, 5L));
+        send(put("/saved-schools/137"));
+        send(put("/saved-schools/1"));
+
+        send(get("/saved-schools")).andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].school.id").value(contains(1, 137)))
+                .andExpect(jsonPath("$[*].target").value(contains(false, true)))
+                .andExpect(jsonPath("$[0].school.name").isNotEmpty());
     }
 
     private ResultActions send(MockHttpServletRequestBuilder request) throws Exception {

@@ -3,9 +3,11 @@ package com.letsgoip.saved;
 import com.letsgoip.global.TokenInterceptor;
 import com.letsgoip.user.User;
 import io.swagger.v3.oas.annotations.Operation;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
@@ -19,6 +21,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class SavedSchoolController {
 
     private final SavedSchoolService savedSchoolService;
+
+    @Operation(summary = "저장한 학교", description = "최근에 저장한 학교부터 준다.")
+    @GetMapping
+    public List<SavedSchoolResponse> getAll(@RequestAttribute(TokenInterceptor.USER) User user) {
+        return savedSchoolService.getAll(user);
+    }
 
     @Operation(summary = "학교 저장")
     @PutMapping("/{schoolId}")
