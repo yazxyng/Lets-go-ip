@@ -2,6 +2,9 @@ package com.letsgoip.grade;
 
 import static com.letsgoip.global.FixedClock.TODAY;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.hasSize;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -70,6 +73,20 @@ class GradeApiTest {
         send(post("/grades"), body(2, 1, "수학", "A", "93"));
         send(post("/grades"), body(2, 1, "수학", "B", "85")).andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message").value("이 학기에 같은 과목이 이미 있어요."));
+    }
+
+    @Test
+    void 내_성적만_학기별로_모아_보여준다() throws Exception {
+        User other = testUsers.save("other", SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30));
+        gradeRepository.save(new Grade(other, new GradeRequest(1, 1, "국어", Achievement.B, null)));
+        send(post("/grades"), body(2, 2, "국어", "B", "88"));
+        send(post("/grades"), body(2, 1, "수학", "A", "93"));
+        send(post("/grades"), body(2, 1, "영어", "C", "null"));
+
+        send(get("/grades"), "").andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].schoolYear").value(2)).andExpect(jsonPath("$[0].semester").value(1))
+                .andExpect(jsonPath("$[0].grades[*].subject").value(contains("수학", "영어")))
+                .andExpect(jsonPath("$[1].grades[*].subject").value(contains("국어")));
     }
 
     private String body(int schoolYear, int semester, String subject, String achievement, String score) {

@@ -4,8 +4,10 @@ import com.letsgoip.global.TokenInterceptor;
 import com.letsgoip.user.User;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,6 +21,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class GradeController {
 
     private final GradeService gradeService;
+
+    @Operation(summary = "성적 모아보기", description = "학기별로 묶어서 준다.")
+    @GetMapping
+    public List<SemesterResponse> getAll(@RequestAttribute(TokenInterceptor.USER) User user) {
+        return gradeService.getAll(user);
+    }
 
     @Operation(summary = "성적 적기")
     @PostMapping
