@@ -1,1 +1,9 @@
+pluginManagement {
+	repositories {
+		// Render에서 Maven Central이 요청이 많다고 막을 때가 있어서 구글이 운영하는 복사본에서 먼저 받는다.
+		maven { url = 'https://maven-central-asia.storage-download.googleapis.com/maven2/' }
+		gradlePluginPortal()
+	}
+}
+
 rootProject.name = 'server'
