@@ -53,6 +53,20 @@ SPRING_PROFILES_ACTIVE=prod ./gradlew bootRun
 
 무료 요금제는 15분 동안 요청이 없으면 서버가 꺼지고, 다음 요청 때 다시 켜집니다. API 문서는 로컬에서만 열립니다.
 
+## 선배 후기 공개하기
+후기는 팀이 읽어본 뒤에만 보입니다. Neon의 **SQL Editor**에서 처리합니다.
+```sql
+-- 확인을 기다리는 후기
+select id, school_name, topic, admission_year, content from app.reviews where not approved order by id;
+
+-- 공개 (숫자는 위에서 본 id)
+update app.reviews set approved = true where id = 1;
+
+-- 공개하지 않을 후기 삭제 (되돌릴 수 없음)
+delete from app.reviews where id = 1;
+```
+욕설, 광고, 이름·연락처, 실제 면접 문제가 들어 있으면 공개하지 않습니다.
+
 ## 진행 상황
 - [x] DB 설계 및 카드 데이터
 - [x] 초기 설정 API
@@ -61,6 +75,7 @@ SPRING_PROFILES_ACTIVE=prod ./gradlew bootRun
 - [x] 재료함
 - [x] 학교 검색 (이름·지역·유형·계열)
 - [x] 목표 학교 저장, 설정 수정
+- [x] 선배 후기
 - [ ] 학과 검색
 - [ ] 서버 배포
 - [ ] 프론트엔드
