@@ -4,8 +4,10 @@ import static com.letsgoip.global.FixedClock.TODAY;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.hasSize;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -87,6 +89,27 @@ class GradeApiTest {
                 .andExpect(jsonPath("$[0].schoolYear").value(2)).andExpect(jsonPath("$[0].semester").value(1))
                 .andExpect(jsonPath("$[0].grades[*].subject").value(contains("수학", "영어")))
                 .andExpect(jsonPath("$[1].grades[*].subject").value(contains("국어")));
+    }
+
+    @Test
+    void 내_성적을_고치고_지운다() throws Exception {
+        Grade grade = gradeRepository.save(new Grade(user, new GradeRequest(2, 1, "수학", Achievement.B, 88)));
+        String path = "/grades/" + grade.getId();
+        send(put(path), body(2, 1, "수학", "A", "null")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.achievement").value("A")).andExpect(jsonPath("$.score").isEmpty());
+        send(delete(path), "").andExpect(status().isNoContent());
+        send(delete(path), "").andExpect(status().isNoContent());
+        assertThat(gradeRepository.count()).isZero();
+    }
+
+    @Test
+    void 다른_사용자의_성적은_고치거나_지울_수_없다() throws Exception {
+        User other = testUsers.save("other", SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30));
+        Grade grade = gradeRepository.save(new Grade(other, new GradeRequest(2, 1, "수학", Achievement.B, 88)));
+        String path = "/grades/" + grade.getId();
+        send(put(path), body(2, 1, "수학", "A", "100")).andExpect(status().isNotFound());
+        send(delete(path), "").andExpect(status().isNoContent());
+        assertThat(gradeRepository.findAll()).extracting(Grade::getScore).containsExactly(88);
     }
 
     private String body(int schoolYear, int semester, String subject, String achievement, String score) {

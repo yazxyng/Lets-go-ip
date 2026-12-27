@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -29,6 +30,19 @@ public class GradeService {
 
     public GradeResponse add(User user, GradeRequest request) {
         return save(new Grade(user, request));
+    }
+
+    public GradeResponse change(User user, Long id, GradeRequest request) {
+        Grade grade = gradeRepository.findByIdAndUserId(id, user.getId())
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "성적을 찾지 못했어요."));
+        grade.change(request);
+        return save(grade);
+    }
+
+    /** 여러 번 지워도 결과가 같다. */
+    @Transactional
+    public void remove(User user, Long id) {
+        gradeRepository.deleteByIdAndUserId(id, user.getId());
     }
 
     private GradeResponse save(Grade grade) {
