@@ -1,6 +1,7 @@
 package com.letsgoip.saved;
 
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -8,6 +9,8 @@ import org.springframework.data.jpa.repository.Query;
 public interface SavedSchoolRepository extends JpaRepository<SavedSchool, Long> {
 
     List<SavedSchool> findAllByUserIdOrderByIdDesc(Long userId);
+
+    Optional<SavedSchool> findByUserIdAndSchoolId(Long userId, Long schoolId);
 
     boolean existsByUserIdAndSchoolId(Long userId, Long schoolId);
 
