@@ -1,5 +1,6 @@
 package com.letsgoip.user;
 
+import com.letsgoip.auth.AuthService;
 import com.letsgoip.auth.SessionService;
 import com.letsgoip.global.ApiException;
 import com.letsgoip.school.School;
@@ -20,6 +21,7 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final SchoolStore schoolStore;
+    private final AuthService authService;
     private final SessionService sessionService;
     private final PasswordEncoder passwordEncoder;
     private final Clock clock;
@@ -31,12 +33,13 @@ public class UserService {
         checkDeadline(request.deadline(), today);
         User user = new User(signup.loginId(), passwordEncoder.encode(signup.password()), schoolType(request),
                 request.schoolId(), department(request), today, request.deadline());
+        String recoveryCode = authService.issueRecoveryCode(user);
         try {
             userRepository.saveAndFlush(user);
         } catch (DataIntegrityViolationException e) {
             throw new ApiException(HttpStatus.CONFLICT, "이미 쓰고 있는 아이디예요. 다른 아이디를 골라주세요.");
         }
-        return UserCreateResponse.of(sessionService.issue(user), user, school(user));
+        return UserCreateResponse.of(sessionService.issue(user), recoveryCode, user, school(user));
     }
 
     public UserResponse get(User user) {
