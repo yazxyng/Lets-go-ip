@@ -42,6 +42,14 @@ public class AuthController {
         }
     }
 
+    @Operation(summary = "복구 코드로 비밀번호 새로 정하기",
+            description = "모든 기기에서 로그아웃되고, 새 토큰과 새 복구 코드를 준다. 쓴 코드는 다시 쓸 수 없다.")
+    @SecurityRequirements
+    @PostMapping("/password-reset")
+    public PasswordResetResponse resetPassword(@Valid @RequestBody PasswordResetRequest request) {
+        return authService.resetPassword(request);
+    }
+
     @Operation(summary = "아이디를 쓸 수 있는지 확인")
     @SecurityRequirements
     @GetMapping("/login-ids/{loginId}")

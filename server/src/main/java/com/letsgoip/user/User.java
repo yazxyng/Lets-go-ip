@@ -29,6 +29,8 @@ public class User {
 
     private String passwordHash;
 
+    private String recoveryCodeHash;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private SchoolType schoolType;
@@ -55,6 +57,14 @@ public class User {
         this.department = department;
         this.startDate = startDate;
         this.deadline = deadline;
+    }
+
+    public void changePassword(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
+    public void changeRecoveryCode(String recoveryCodeHash) {
+        this.recoveryCodeHash = recoveryCodeHash;
     }
 
     public void changeSettings(SchoolType schoolType, Long schoolId, String department, LocalDate deadline) {

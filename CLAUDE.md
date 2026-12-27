@@ -35,7 +35,7 @@ lets-go-ip/
 ## DB
 | 테이블 | 주요 컬럼 |
 |---|---|
-| users | id, login_id, password_hash, school_id, school_type, department, start_date, deadline |
+| users | id, login_id, password_hash, recovery_code_hash, school_id, school_type, department, start_date, deadline |
 | login_sessions | user_id, token_hash, expires_on |
 | cards | id, track, priority, d_day, title, done_criteria, merge_group, tip |
 | completions | user_id, card_id, done_date |
@@ -51,9 +51,16 @@ lets-go-ip/
 | POST | /users | 회원가입과 초기 설정, 토큰 발급 |
 | POST | /auth/login, /auth/logout | 로그인, 로그아웃 |
 | GET | /auth/login-ids/{loginId} | 아이디 중복 확인 |
+| POST | /auth/password-reset | 복구 코드로 비밀번호 새로 정하기 |
 | GET, PUT | /users/me | 내 설정 보기, 수정 |
+| POST | /users/me/recovery-code | 복구 코드 새로 받기 |
+| POST | /users/me/withdrawal | 회원 탈퇴 |
 | GET | /plans/today | 오늘의 카드 (컨디션은 쿼리) |
 | GET | /plans | 전체 일정 |
+| GET | /plans/summary | 홈의 원서·면접 준비 요약 |
+| GET | /interview-tips | 면접 꿀팁 |
+| GET | /schools, /schools/{id}, /schools/fields | 학교 검색, 상세, 분야 목록 |
+| GET, POST | /schools/{id}/reviews | 선배 후기 보기, 쓰기 |
 | PUT, DELETE | /cards/{id}/completion | 완료, 취소 |
 | PUT, DELETE | /busy-days/{date} | 쉬는 날 지정, 해제 |
 | PUT | /cards/{id}/note | 메모 저장 |

@@ -48,6 +48,12 @@ public class SessionService {
         sessionRepository.deleteByTokenHash(hash(token));
     }
 
+    /** 모든 기기에서 로그아웃한다. */
+    @Transactional
+    public void removeAll(User user) {
+        sessionRepository.deleteAllByUserId(user.getId());
+    }
+
     public static String hash(String token) {
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8));

@@ -102,6 +102,39 @@ class PlanApiTest {
                 .andExpect(jsonPath("$.days[*].bundles[*].cards[*].id").value(contains(1, 2)));
     }
 
+    @Test
+    void 원서와_면접_준비를_나눠서_요약한다() throws Exception {
+        User user = user(TODAY.minusDays(3), TODAY.plusDays(27));
+        complete(user, 1, TODAY.minusDays(3));
+        complete(user, 2, TODAY);
+        complete(user, 24, TODAY);
+
+        summary().andExpect(status().isOk())
+                .andExpect(jsonPath("$.deadline").value("2026-10-28"))
+                .andExpect(jsonPath("$.application.doneCount").value(2))
+                .andExpect(jsonPath("$.application.totalCount").value(33))
+                .andExpect(jsonPath("$.application.nextCard.id").value(3))
+                .andExpect(jsonPath("$.interview.doneCount").value(1))
+                .andExpect(jsonPath("$.interview.totalCount").value(8))
+                .andExpect(jsonPath("$.interview.nextCard.track").value("INTERVIEW"));
+    }
+
+    @Test
+    void 요약에서_접은_카드는_세지_않는다() throws Exception {
+        user(TODAY, TODAY.plusDays(5));
+        summary().andExpect(jsonPath("$.interview.totalCount").value(3));
+    }
+
+    @Test
+    void 마감이_지나면_요약에_완료한_카드만_남는다() throws Exception {
+        User user = user(TODAY.minusDays(30), TODAY.minusDays(1));
+        complete(user, 1, TODAY.minusDays(20));
+
+        summary().andExpect(jsonPath("$.application.doneCount").value(1))
+                .andExpect(jsonPath("$.application.totalCount").value(1))
+                .andExpect(jsonPath("$.application.nextCard").isEmpty());
+    }
+
     private User user(LocalDate startDate, LocalDate deadline) {
         return testUsers.save("test-token", SchoolType.MEISTER, null, null, startDate, deadline);
     }
@@ -112,5 +145,9 @@ class PlanApiTest {
 
     private ResultActions plans() throws Exception {
         return mockMvc.perform(get("/plans").header("X-User-Token", "test-token"));
+    }
+
+    private ResultActions summary() throws Exception {
+        return mockMvc.perform(get("/plans/summary").header("X-User-Token", "test-token"));
     }
 }

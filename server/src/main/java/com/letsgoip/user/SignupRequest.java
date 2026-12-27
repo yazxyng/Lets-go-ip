@@ -10,7 +10,7 @@ public record SignupRequest(
         @NotNull(message = LOGIN_ID_MESSAGE)
         @Pattern(regexp = LOGIN_ID, message = LOGIN_ID_MESSAGE) String loginId,
         @NotNull(message = PASSWORD_MESSAGE)
-        @Pattern(regexp = "[!-~]{8,64}", message = PASSWORD_MESSAGE) String password,
+        @Pattern(regexp = PASSWORD, message = PASSWORD_MESSAGE) String password,
         Long schoolId,
         SchoolType schoolType,
         @Size(max = 50, message = "학과는 50자까지 쓸 수 있어요.") String department,
@@ -18,7 +18,8 @@ public record SignupRequest(
 
     public static final String LOGIN_ID = "[a-z0-9_]{4,20}";
     public static final String LOGIN_ID_MESSAGE = "아이디는 영어 소문자, 숫자, _로 4~20자까지 쓸 수 있어요.";
-    private static final String PASSWORD_MESSAGE = "비밀번호는 영어, 숫자, 특수문자로 8자 이상 써주세요.";
+    public static final String PASSWORD = "[!-~]{8,64}";
+    public static final String PASSWORD_MESSAGE = "비밀번호는 영어, 숫자, 특수문자로 8자 이상 써주세요.";
 
     UserSettingRequest settings() {
         return new UserSettingRequest(schoolId, schoolType, department, deadline);
