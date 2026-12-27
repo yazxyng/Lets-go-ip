@@ -11,6 +11,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import java.time.LocalDate;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -34,8 +35,15 @@ public class SavedSchool {
     @Column(name = "school_id", nullable = false)
     private Long schoolId;
 
+    /** 원서 접수 마감일. 사용자가 직접 넣으며, 아직 모르면 null */
+    private LocalDate deadline;
+
     public SavedSchool(User user, Long schoolId) {
         this.user = user;
         this.schoolId = schoolId;
+    }
+
+    public void changeDeadline(LocalDate deadline) {
+        this.deadline = deadline;
     }
 }

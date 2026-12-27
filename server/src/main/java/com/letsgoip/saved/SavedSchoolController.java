@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -33,6 +34,14 @@ public class SavedSchoolController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void save(@RequestAttribute(TokenInterceptor.USER) User user, @PathVariable Long schoolId) {
         savedSchoolService.save(user, schoolId);
+    }
+
+    @Operation(summary = "저장한 학교의 원서 마감일 입력", description = "비워서 보내면 지워진다. 목표 학교는 내 설정에서 바꾼다.")
+    @PutMapping("/{schoolId}/deadline")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void changeDeadline(@RequestAttribute(TokenInterceptor.USER) User user, @PathVariable Long schoolId,
+                               @RequestBody DeadlineRequest request) {
+        savedSchoolService.changeDeadline(user, schoolId, request.deadline());
     }
 
     @Operation(summary = "학교 저장 해제")

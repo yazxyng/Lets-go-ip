@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
@@ -80,6 +81,30 @@ class SavedSchoolApiTest {
                 .andExpect(jsonPath("$[*].school.id").value(contains(1, 137)))
                 .andExpect(jsonPath("$[*].target").value(contains(false, true)))
                 .andExpect(jsonPath("$[0].school.name").isNotEmpty());
+    }
+
+    @Test
+    void 마감일을_넣고_지울_수_있다() throws Exception {
+        send(put("/saved-schools/1"));
+        deadline(1, "\"2026-10-01\"").andExpect(status().isNoContent());
+        assertThat(savedSchoolRepository.findAll()).extracting(SavedSchool::getDeadline).containsExactly(TODAY);
+        deadline(1, "null").andExpect(status().isNoContent());
+        assertThat(savedSchoolRepository.findAll()).extracting(SavedSchool::getDeadline).containsOnlyNulls();
+    }
+
+    @Test
+    void 지난_날짜나_저장하지_않은_학교나_목표_학교의_마감일은_받지_않는다() throws Exception {
+        send(put("/saved-schools/1"));
+        send(put("/saved-schools/137"));
+        deadline(1, "\"2026-09-30\"").andExpect(status().isBadRequest());
+        deadline(2, "\"2026-10-20\"").andExpect(status().isNotFound());
+        deadline(137, "\"2026-10-20\"").andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("목표 학교의 마감일은 내 설정에서 바꿔주세요."));
+    }
+
+    private ResultActions deadline(long schoolId, String deadline) throws Exception {
+        return send(put("/saved-schools/" + schoolId + "/deadline").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"deadline\": " + deadline + "}"));
     }
 
     private ResultActions send(MockHttpServletRequestBuilder request) throws Exception {

@@ -1,12 +1,16 @@
 package com.letsgoip.saved;
 
+import com.letsgoip.global.ApiException;
 import com.letsgoip.school.SchoolService;
 import com.letsgoip.school.SchoolStore;
 import com.letsgoip.school.SchoolSummary;
 import com.letsgoip.user.User;
+import java.time.Clock;
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,6 +22,7 @@ public class SavedSchoolService {
     private final SavedSchoolRepository savedSchoolRepository;
     private final SchoolService schoolService;
     private final SchoolStore schoolStore;
+    private final Clock clock;
 
     /** 최근에 저장한 학교부터 보여준다. */
     public List<SavedSchoolResponse> getAll(User user) {
@@ -38,6 +43,20 @@ public class SavedSchoolService {
         } catch (DataIntegrityViolationException e) {
             // 버튼을 연달아 눌러 이미 저장됨
         }
+    }
+
+    /** 목표 학교는 플래너 마감일을 그대로 쓴다. 마감일이 두 개가 되어 서로 달라지지 않게 하기 위해서다. */
+    @Transactional
+    public void changeDeadline(User user, Long schoolId, LocalDate deadline) {
+        if (schoolId.equals(user.getSchoolId())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "목표 학교의 마감일은 내 설정에서 바꿔주세요.");
+        }
+        if (deadline != null && deadline.isBefore(LocalDate.now(clock))) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "마감일은 오늘이나 그 이후로 골라주세요.");
+        }
+        savedSchoolRepository.findByUserIdAndSchoolId(user.getId(), schoolId)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "학교를 먼저 저장해 주세요."))
+                .changeDeadline(deadline);
     }
 
     @Transactional
