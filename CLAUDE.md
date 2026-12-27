@@ -42,7 +42,7 @@ lets-go-ip/
 | completions | user_id, card_id, done_date |
 | busy_days | user_id, date |
 | notes | user_id, card_id, text, photo_urls |
-| saved_schools | user_id, school_id |
+| saved_schools | user_id, school_id, deadline |
 
 - track: 전형 파악 / 자소서 / 포트폴리오 / 면접
 - priority: 필수(MUST) / 권장(SHOULD) / 여유(EXTRA)
@@ -62,8 +62,9 @@ lets-go-ip/
 | GET | /plans/summary | 홈의 원서·면접 준비 요약 |
 | GET | /interview-tips | 면접 꿀팁 |
 | GET | /schools, /schools/{id}, /schools/fields | 학교 검색, 상세, 분야 목록 |
-| GET | /saved-schools | 저장한 학교 |
+| GET | /saved-schools, /saved-schools/{schoolId} | 저장한 학교와 디데이, 학교 하나의 디데이 |
 | PUT, DELETE | /saved-schools/{schoolId} | 학교 저장, 해제 |
+| PUT | /saved-schools/{schoolId}/deadline | 저장한 학교의 원서 마감일 입력 |
 | GET, POST | /schools/{id}/reviews | 선배 후기 보기, 쓰기 |
 | PUT, DELETE | /cards/{id}/completion | 완료, 취소 |
 | PUT, DELETE | /busy-days/{date} | 쉬는 날 지정, 해제 |
