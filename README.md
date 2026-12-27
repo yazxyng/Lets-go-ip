@@ -80,6 +80,7 @@ delete from app.reviews where id = 1;
 - [x] 준비 요약, 면접 꿀팁
 - [x] 선배 후기
 - [x] 학과·분야 검색
+- [x] 저장한 학교
 - [ ] 서버 배포
 - [ ] 프론트엔드
 

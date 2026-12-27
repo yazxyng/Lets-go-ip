@@ -29,6 +29,7 @@ lets-go-ip/
     ├── plan/      # PlanController, PlanService, Scheduler
     ├── progress/  # 완료, 쉬는 날
     ├── note/      # 메모 (재료함)
+    ├── saved/     # 저장한 학교
     └── global/    # 예외 처리, 설정, 토큰 확인
 ```
 
@@ -41,6 +42,7 @@ lets-go-ip/
 | completions | user_id, card_id, done_date |
 | busy_days | user_id, date |
 | notes | user_id, card_id, text, photo_urls |
+| saved_schools | user_id, school_id |
 
 - track: 전형 파악 / 자소서 / 포트폴리오 / 면접
 - priority: 필수(MUST) / 권장(SHOULD) / 여유(EXTRA)
@@ -60,6 +62,8 @@ lets-go-ip/
 | GET | /plans/summary | 홈의 원서·면접 준비 요약 |
 | GET | /interview-tips | 면접 꿀팁 |
 | GET | /schools, /schools/{id}, /schools/fields | 학교 검색, 상세, 분야 목록 |
+| GET | /saved-schools | 저장한 학교 |
+| PUT, DELETE | /saved-schools/{schoolId} | 학교 저장, 해제 |
 | GET, POST | /schools/{id}/reviews | 선배 후기 보기, 쓰기 |
 | PUT, DELETE | /cards/{id}/completion | 완료, 취소 |
 | PUT, DELETE | /busy-days/{date} | 쉬는 날 지정, 해제 |
