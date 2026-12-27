@@ -14,7 +14,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(tokenInterceptor)
-                .excludePathPatterns("/users", "/schools/**", "/error", "/swagger-ui.html", "/swagger-ui/**",
-                        "/v3/api-docs/**");
+                .excludePathPatterns("/users", "/schools/**", "/health", "/error", "/swagger-ui.html",
+                        "/swagger-ui/**", "/v3/api-docs/**");
     }
 }

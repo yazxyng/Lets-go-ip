@@ -22,3 +22,10 @@ spring:
         default_schema: app
         hbm2ddl:
           create_namespaces: true
+
+# API 문서는 로컬에서만 연다.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
