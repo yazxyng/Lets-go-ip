@@ -44,6 +44,15 @@ cd server
 SPRING_PROFILES_ACTIVE=prod ./gradlew bootRun
 ```
 
+## 배포 (Render)
+`main`에 합쳐진 코드가 자동으로 배포됩니다. 설정은 `render.yaml`과 `server/Dockerfile`에 있습니다.
+1. Render에서 **New > Blueprint**를 누르고 이 저장소를 고릅니다.
+2. `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`에 `server/.env`와 같은 값을 넣습니다.
+3. 배포가 끝나면 `https://[서버 주소]/health`에서 `ok`가 나오는지 확인합니다.
+4. 화면을 배포하면 환경 변수 `CORS_ALLOWED_ORIGINS`에 화면 주소를 넣습니다.
+
+무료 요금제는 15분 동안 요청이 없으면 서버가 꺼지고, 다음 요청 때 다시 켜집니다. API 문서는 로컬에서만 열립니다.
+
 ## 진행 상황
 - [x] DB 설계 및 카드 데이터
 - [x] 초기 설정 API
@@ -53,6 +62,7 @@ SPRING_PROFILES_ACTIVE=prod ./gradlew bootRun
 - [x] 학교 검색 (이름·지역·유형·계열)
 - [x] 목표 학교 저장, 설정 수정
 - [ ] 학과 검색
+- [ ] 서버 배포
 - [ ] 프론트엔드
 
 ## 데이터 출처
