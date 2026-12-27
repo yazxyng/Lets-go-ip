@@ -12,6 +12,10 @@ import com.jayway.jsonpath.JsonPath;
 import com.letsgoip.card.Card;
 import com.letsgoip.card.CardRepository;
 import com.letsgoip.global.FixedClock;
+import com.letsgoip.grade.Achievement;
+import com.letsgoip.grade.Grade;
+import com.letsgoip.grade.GradeRepository;
+import com.letsgoip.grade.GradeRequest;
 import com.letsgoip.note.Note;
 import com.letsgoip.note.NoteRepository;
 import com.letsgoip.progress.BusyDay;
@@ -60,6 +64,8 @@ class AccountRecoveryApiTest {
     LoginSessionRepository sessionRepository;
     @Autowired
     SavedSchoolRepository savedSchoolRepository;
+    @Autowired
+    GradeRepository gradeRepository;
     @Autowired
     EntityManager entityManager;
 
@@ -138,6 +144,7 @@ class AccountRecoveryApiTest {
         assertThat(busyDayRepository.count()).isEqualTo(1);
         assertThat(noteRepository.count()).isEqualTo(1);
         assertThat(savedSchoolRepository.count()).isEqualTo(1);
+        assertThat(gradeRepository.count()).isEqualTo(1);
         assertThat(sessionRepository.count()).isEqualTo(1);
         me(token).andExpect(status().isUnauthorized());
         signup("minji_07").andExpect(status().isCreated());
@@ -149,6 +156,7 @@ class AccountRecoveryApiTest {
         busyDayRepository.save(new BusyDay(user, TODAY));
         noteRepository.save(new Note(user, card, "메모"));
         savedSchoolRepository.save(new SavedSchool(user, 1L));
+        gradeRepository.save(new Grade(user, new GradeRequest(2, 1, "수학", Achievement.A, 93)));
     }
 
     private ResultActions signup(String loginId) throws Exception {
