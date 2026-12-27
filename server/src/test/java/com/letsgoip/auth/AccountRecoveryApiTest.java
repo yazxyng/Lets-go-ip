@@ -18,6 +18,8 @@ import com.letsgoip.progress.BusyDay;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.Completion;
 import com.letsgoip.progress.CompletionRepository;
+import com.letsgoip.saved.SavedSchool;
+import com.letsgoip.saved.SavedSchoolRepository;
 import com.letsgoip.user.User;
 import com.letsgoip.user.UserRepository;
 import jakarta.persistence.EntityManager;
@@ -56,6 +58,8 @@ class AccountRecoveryApiTest {
     NoteRepository noteRepository;
     @Autowired
     LoginSessionRepository sessionRepository;
+    @Autowired
+    SavedSchoolRepository savedSchoolRepository;
     @Autowired
     EntityManager entityManager;
 
@@ -133,6 +137,7 @@ class AccountRecoveryApiTest {
         assertThat(completionRepository.count()).isEqualTo(1);
         assertThat(busyDayRepository.count()).isEqualTo(1);
         assertThat(noteRepository.count()).isEqualTo(1);
+        assertThat(savedSchoolRepository.count()).isEqualTo(1);
         assertThat(sessionRepository.count()).isEqualTo(1);
         me(token).andExpect(status().isUnauthorized());
         signup("minji_07").andExpect(status().isCreated());
@@ -143,6 +148,7 @@ class AccountRecoveryApiTest {
         completionRepository.save(new Completion(user, card, TODAY));
         busyDayRepository.save(new BusyDay(user, TODAY));
         noteRepository.save(new Note(user, card, "메모"));
+        savedSchoolRepository.save(new SavedSchool(user, 1L));
     }
 
     private ResultActions signup(String loginId) throws Exception {
