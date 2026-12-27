@@ -30,6 +30,7 @@ lets-go-ip/
     ├── progress/  # 완료, 쉬는 날
     ├── note/      # 메모 (재료함)
     ├── saved/     # 저장한 학교
+    ├── grade/     # 성적 기록장 (환산 점수는 만들지 않는다)
     └── global/    # 예외 처리, 설정, 토큰 확인
 ```
 
@@ -42,6 +43,7 @@ lets-go-ip/
 | completions | user_id, card_id, done_date |
 | busy_days | user_id, date |
 | notes | user_id, card_id, text, photo_urls |
+| grades | user_id, school_year, semester, subject, achievement, score |
 | reviews | school_id, school_name, topic, content, admission_year, created_date, approved |
 | saved_schools | user_id, school_id, deadline |
 
@@ -72,6 +74,8 @@ lets-go-ip/
 | PUT, DELETE | /busy-days/{date} | 쉬는 날 지정, 해제 |
 | PUT | /cards/{id}/note | 메모 저장 |
 | GET | /notes | 재료함 |
+| GET, POST | /grades | 성적 모아보기, 적기 |
+| PUT, DELETE | /grades/{id} | 성적 고치기, 지우기 |
 
 ## 재역산 규칙
 일정은 저장하지 않고 완료 기록과 쉬는 날로 요청마다 계산한다.
