@@ -1,7 +1,7 @@
 package com.letsgoip.global;
 
+import com.letsgoip.auth.SessionService;
 import com.letsgoip.user.User;
-import com.letsgoip.user.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.Optional;
@@ -18,13 +18,13 @@ public class TokenInterceptor implements HandlerInterceptor {
     public static final String HEADER = "X-User-Token";
     public static final String USER = "user";
 
-    private final UserRepository userRepository;
+    private final SessionService sessionService;
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
         User user = Optional.ofNullable(request.getHeader(HEADER))
-                .flatMap(userRepository::findByToken)
-                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "처음 설정부터 다시 시작해 주세요."));
+                .flatMap(sessionService::findUser)
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "로그인해 주세요."));
         request.setAttribute(USER, user);
         return true;
     }

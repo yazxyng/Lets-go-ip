@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.letsgoip.card.CardRepository;
 import com.letsgoip.global.FixedClock;
+import com.letsgoip.global.TestUsers;
 import com.letsgoip.progress.BusyDay;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.Completion;
@@ -30,7 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(FixedClock.class)
+@Import({FixedClock.class, TestUsers.class})
 @Transactional
 class UserSettingApiTest {
 
@@ -38,6 +39,8 @@ class UserSettingApiTest {
     MockMvc mockMvc;
     @Autowired
     UserRepository userRepository;
+    @Autowired
+    TestUsers testUsers;
     @Autowired
     CardRepository cardRepository;
     @Autowired
@@ -51,7 +54,8 @@ class UserSettingApiTest {
     void 처음부터_목표_학교를_고르면_유형도_채워진다() throws Exception {
         School school = school(SchoolType.SPECIALIZED);
         mockMvc.perform(post("/users").contentType(MediaType.APPLICATION_JSON).content("""
-                        {"schoolId": %d, "schoolType": "MEISTER", "deadline": "2026-10-31"}""".formatted(school.id())))
+                        {"loginId": "minji_07", "password": "planner!2026",
+                         "schoolId": %d, "schoolType": "MEISTER", "deadline": "2026-10-31"}""".formatted(school.id())))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.token").isNotEmpty())
                 .andExpect(jsonPath("$.schoolType").value("SPECIALIZED"))
@@ -69,6 +73,8 @@ class UserSettingApiTest {
         userRepository.flush();
         mockMvc.perform(get("/users/me").header("X-User-Token", "test-token")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.token").doesNotExist())
+                .andExpect(jsonPath("$.passwordHash").doesNotExist())
+                .andExpect(jsonPath("$.loginId").value("test_token"))
                 .andExpect(jsonPath("$.schoolType").value("SPECIALIZED"))
                 .andExpect(jsonPath("$.school.id").value(school.id()))
                 .andExpect(jsonPath("$.department").value("디자인과"))
@@ -135,8 +141,7 @@ class UserSettingApiTest {
     }
 
     private User save(LocalDate startDate, LocalDate deadline) {
-        return userRepository.saveAndFlush(
-                new User("test-token", SchoolType.MEISTER, null, null, startDate, deadline));
+        return testUsers.save("test-token", SchoolType.MEISTER, null, null, startDate, deadline);
     }
 
     private ResultActions update(String body) throws Exception {

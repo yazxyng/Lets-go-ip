@@ -23,8 +23,11 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
-    private String token;
+    /** 로그인을 넣기 전에 만든 사용자는 null */
+    @Column(unique = true)
+    private String loginId;
+
+    private String passwordHash;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -43,9 +46,10 @@ public class User {
     @Column(nullable = false)
     private LocalDate deadline;
 
-    public User(String token, SchoolType schoolType, Long schoolId, String department, LocalDate startDate,
-                LocalDate deadline) {
-        this.token = token;
+    public User(String loginId, String passwordHash, SchoolType schoolType, Long schoolId, String department,
+                LocalDate startDate, LocalDate deadline) {
+        this.loginId = loginId;
+        this.passwordHash = passwordHash;
         this.schoolType = schoolType;
         this.schoolId = schoolId;
         this.department = department;

@@ -23,7 +23,8 @@
 lets-go-ip/
 ├── client/        # 디자인 나온 뒤
 └── server/src/main/java/com/letsgoip/
-    ├── user/      # 익명 사용자, 목표 학교·마감일
+    ├── user/      # 회원가입, 목표 학교·마감일
+    ├── auth/      # 로그인, 로그아웃, 토큰
     ├── card/      # 카드 원본
     ├── plan/      # PlanController, PlanService, Scheduler
     ├── progress/  # 완료, 쉬는 날
@@ -34,7 +35,8 @@ lets-go-ip/
 ## DB
 | 테이블 | 주요 컬럼 |
 |---|---|
-| users | id, token, school_type, department, deadline |
+| users | id, login_id, password_hash, school_id, school_type, department, start_date, deadline |
+| login_sessions | user_id, token_hash, expires_on |
 | cards | id, track, priority, d_day, title, done_criteria, merge_group, tip |
 | completions | user_id, card_id, done_date |
 | busy_days | user_id, date |
@@ -46,7 +48,10 @@ lets-go-ip/
 ## API
 | 메서드 | 경로 | 역할 |
 |---|---|---|
-| POST | /users | 초기 설정, 토큰 발급 |
+| POST | /users | 회원가입과 초기 설정, 토큰 발급 |
+| POST | /auth/login, /auth/logout | 로그인, 로그아웃 |
+| GET | /auth/login-ids/{loginId} | 아이디 중복 확인 |
+| GET, PUT | /users/me | 내 설정 보기, 수정 |
 | GET | /plans/today | 오늘의 카드 (컨디션은 쿼리) |
 | GET | /plans | 전체 일정 |
 | PUT, DELETE | /cards/{id}/completion | 완료, 취소 |
@@ -72,6 +77,6 @@ lets-go-ip/
 - 비밀번호·DB 접속 정보는 커밋하지 않고 환경 변수로 주입한다.
 
 ## MVP에서 하지 않는 것
-- 로그인, Spring Security (토큰 헤더 확인 인터셉터만 사용)
-- 이름·연락처 등 개인정보 수집 (타깃에 만 14세 미만이 포함될 수 있음)
+- 소셜 로그인, Spring Security 필터 (토큰 헤더 확인 인터셉터만 사용, 비밀번호 암호화는 `spring-security-crypto`)
+- 이름·연락처·이메일 등 개인정보 수집. 로그인은 아이디와 비밀번호만 받는다. (타깃에 만 14세 미만이 포함될 수 있음)
 - 사진 업로드 (텍스트 메모 먼저)

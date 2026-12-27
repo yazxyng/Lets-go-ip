@@ -10,9 +10,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.letsgoip.card.CardRepository;
 import com.letsgoip.global.FixedClock;
+import com.letsgoip.global.TestUsers;
 import com.letsgoip.user.SchoolType;
 import com.letsgoip.user.User;
-import com.letsgoip.user.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,14 +26,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(FixedClock.class)
+@Import({FixedClock.class, TestUsers.class})
 @Transactional
 class ProgressApiTest {
 
     @Autowired
     MockMvc mockMvc;
     @Autowired
-    UserRepository userRepository;
+    TestUsers testUsers;
     @Autowired
     CardRepository cardRepository;
     @Autowired
@@ -45,7 +45,7 @@ class ProgressApiTest {
 
     @BeforeEach
     void setUp() {
-        user = userRepository.save(new User("test-token", SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30)));
+        user = testUsers.save("test-token", SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30));
     }
 
     @Test
@@ -101,7 +101,7 @@ class ProgressApiTest {
 
     @Test
     void 다른_사용자의_기록은_지우지_않는다() throws Exception {
-        User other = userRepository.save(new User("other", SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30)));
+        User other = testUsers.save("other", SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30));
         completionRepository.save(new Completion(other, cardRepository.findById(1L).orElseThrow(), TODAY));
         busyDayRepository.save(new BusyDay(other, TODAY));
 
