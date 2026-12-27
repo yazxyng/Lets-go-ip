@@ -23,7 +23,7 @@ public class SavedSchoolController {
 
     private final SavedSchoolService savedSchoolService;
 
-    @Operation(summary = "저장한 학교", description = "최근에 저장한 학교부터 준다.")
+    @Operation(summary = "저장한 학교", description = "마감이 가까운 학교부터 준다. 마감일을 모르거나 지난 학교는 뒤에 온다.")
     @GetMapping
     public List<SavedSchoolResponse> getAll(@RequestAttribute(TokenInterceptor.USER) User user) {
         return savedSchoolService.getAll(user);

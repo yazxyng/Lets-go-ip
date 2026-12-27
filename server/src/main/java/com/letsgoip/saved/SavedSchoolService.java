@@ -1,12 +1,15 @@
 package com.letsgoip.saved;
 
 import com.letsgoip.global.ApiException;
+import com.letsgoip.school.School;
 import com.letsgoip.school.SchoolService;
 import com.letsgoip.school.SchoolStore;
 import com.letsgoip.school.SchoolSummary;
 import com.letsgoip.user.User;
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.Comparator;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -24,13 +27,21 @@ public class SavedSchoolService {
     private final SchoolStore schoolStore;
     private final Clock clock;
 
-    /** 최근에 저장한 학교부터 보여준다. */
+    /** 마감이 가까운 학교부터, 마감일을 모르거나 지난 학교는 뒤에 최근에 저장한 순서로 보여준다. */
     public List<SavedSchoolResponse> getAll(User user) {
         return savedSchoolRepository.findAllByUserIdOrderByIdDesc(user.getId()).stream()
-                .flatMap(saved -> schoolStore.findById(saved.getSchoolId()).stream())
-                .map(school -> new SavedSchoolResponse(SchoolSummary.from(school),
-                        school.id().equals(user.getSchoolId())))
+                .flatMap(saved -> schoolStore.findById(saved.getSchoolId())
+                        .map(school -> toResponse(user, school, saved.getDeadline())).stream())
+                .sorted(Comparator.comparingLong(saved ->
+                        saved.daysLeft() == null || saved.daysLeft() < 0 ? Long.MAX_VALUE : saved.daysLeft()))
                 .toList();
+    }
+
+    private SavedSchoolResponse toResponse(User user, School school, LocalDate savedDeadline) {
+        boolean target = school.id().equals(user.getSchoolId());
+        LocalDate deadline = target ? user.getDeadline() : savedDeadline;
+        Long daysLeft = deadline == null ? null : ChronoUnit.DAYS.between(LocalDate.now(clock), deadline);
+        return new SavedSchoolResponse(SchoolSummary.from(school), target, deadline, daysLeft);
     }
 
     public void save(User user, Long schoolId) {

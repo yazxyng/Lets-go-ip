@@ -71,15 +71,21 @@ class SavedSchoolApiTest {
     }
 
     @Test
-    void 저장한_학교를_최근_순서로_보여주고_목표_학교를_표시한다() throws Exception {
+    void 저장한_학교를_마감이_가까운_순서로_보여준다() throws Exception {
         User other = testUsers.save("other", SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30));
         savedSchoolRepository.save(new SavedSchool(other, 5L));
-        send(put("/saved-schools/137"));
-        send(put("/saved-schools/1"));
+        for (long id : new long[]{1, 2, 3, 4, 137}) {
+            send(put("/saved-schools/" + id));
+        }
+        deadline(2, "\"2026-10-01\"");
+        savedSchoolRepository.findByUserIdAndSchoolId(user.getId(), 3L).orElseThrow()
+                .changeDeadline(TODAY.minusDays(2));
 
         send(get("/saved-schools")).andExpect(status().isOk())
-                .andExpect(jsonPath("$[*].school.id").value(contains(1, 137)))
-                .andExpect(jsonPath("$[*].target").value(contains(false, true)))
+                .andExpect(jsonPath("$[*].school.id").value(contains(2, 137, 4, 3, 1)))
+                .andExpect(jsonPath("$[*].target").value(contains(false, true, false, false, false)))
+                .andExpect(jsonPath("$[*].daysLeft").value(contains(0, 30, null, -2, null)))
+                .andExpect(jsonPath("$[1].deadline").value("2026-10-31"))
                 .andExpect(jsonPath("$[0].school.name").isNotEmpty());
     }
 
