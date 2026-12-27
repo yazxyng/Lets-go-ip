@@ -1,7 +1,6 @@
 package com.letsgoip.school;
 
 import com.letsgoip.global.ApiException;
-import com.letsgoip.school.SchoolSearchResponse.SchoolSummary;
 import com.letsgoip.user.SchoolType;
 import java.util.List;
 import java.util.Locale;

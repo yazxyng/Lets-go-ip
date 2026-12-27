@@ -51,6 +51,7 @@ SPRING_PROFILES_ACTIVE=prod ./gradlew bootRun
 - [x] 완료·쉬는 날 처리
 - [x] 재료함
 - [x] 학교 검색 (이름·지역·유형·계열)
+- [x] 목표 학교 저장, 설정 수정
 - [ ] 학과 검색
 - [ ] 프론트엔드
 

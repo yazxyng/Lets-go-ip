@@ -116,7 +116,7 @@ class TodayApiTest {
     @Test
     void 다른_사용자의_완료는_섞이지_않는다() throws Exception {
         user(TODAY, TODAY.plusDays(30));
-        User other = userRepository.save(new User("other", SchoolType.MEISTER, null, TODAY, TODAY.plusDays(30)));
+        User other = userRepository.save(new User("other", SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30)));
         complete(other, 1, TODAY.minusDays(1));
 
         today("").andExpect(jsonPath("$.bundles[*].cards[*].id").value(contains(1, 2)));
@@ -130,7 +130,7 @@ class TodayApiTest {
     }
 
     private User user(LocalDate startDate, LocalDate deadline) {
-        return userRepository.save(new User("test-token", SchoolType.MEISTER, null, startDate, deadline));
+        return userRepository.save(new User("test-token", SchoolType.MEISTER, null, null, startDate, deadline));
     }
 
     private void complete(User user, long cardId, LocalDate date) {
