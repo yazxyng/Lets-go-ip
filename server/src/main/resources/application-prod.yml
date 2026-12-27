@@ -1,9 +1,24 @@
-# 운영: SPRING_PROFILES_ACTIVE=prod 로 실행하고 접속 정보는 환경 변수로 넣는다
+# 운영(Neon): SPRING_PROFILES_ACTIVE=prod 로 실행한다.
+# 접속 정보는 환경 변수나 server/.env에 넣는다. (.env.example 참고)
 spring:
+  config:
+    import: optional:file:.env[.properties]
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      # Neon은 5분 동안 안 쓰면 잠들어 무료 사용 시간을 아낀다. 쓰지 않는 연결을 닫아 DB를 계속 깨우지 않게 한다.
+      minimum-idle: 0
+      idle-timeout: 60000
+      keepalive-time: 0
   jpa:
     hibernate:
       ddl-auto: update
+    properties:
+      hibernate:
+        # 앱 테이블은 public이 아닌 전용 스키마에 만든다.
+        default_schema: app
+        hbm2ddl:
+          create_namespaces: true
