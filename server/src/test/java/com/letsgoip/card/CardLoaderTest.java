@@ -27,11 +27,11 @@ class CardLoaderTest {
     }
 
     @Test
-    void 다시_불러오면_늘어나지_않고_파일_내용으로_돌아온다() throws Exception {
+    void 다시_불러오면_늘어나지_않고_파일_내용으로_돌아온다() {
         String title = cardRepository.findById(1L).orElseThrow().getTitle();
         cardRepository.saveAndFlush(new Card(1L, Track.ESSAY, Priority.EXTRA, 1, "바뀐 제목", "기준", null, null));
 
-        cardLoader.run(null);
+        cardLoader.load();
 
         assertThat(cardRepository.count()).isEqualTo(41);
         assertThat(cardRepository.findById(1L).orElseThrow().getTitle()).isEqualTo(title);
