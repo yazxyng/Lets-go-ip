@@ -122,6 +122,8 @@ class ReviewApiTest {
                 .andExpect(jsonPath("$.reviews[0].schoolName").value(schoolStore.findById(3L).orElseThrow().name()));
         collection("?page=1&size=2").andExpect(jsonPath("$.totalCount").value(3))
                 .andExpect(jsonPath("$.reviews[*].content", contains("하나")));
+        collection("?topic=INTERVIEW&size=1").andExpect(jsonPath("$.totalCount").value(2))
+                .andExpect(jsonPath("$.reviews[*].content", contains("셋")));
         collection("?size=51").andExpect(status().isBadRequest());
     }
 

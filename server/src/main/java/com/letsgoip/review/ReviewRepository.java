@@ -11,5 +11,7 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
 
     Page<Review> findAllByApprovedTrueOrderByIdDesc(Pageable pageable);
 
+    Page<Review> findAllByApprovedTrueAndTopicOrderByIdDesc(ReviewTopic topic, Pageable pageable);
+
     long countBySchoolIdAndApprovedFalse(Long schoolId);
 }

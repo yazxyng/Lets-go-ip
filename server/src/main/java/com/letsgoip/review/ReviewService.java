@@ -36,11 +36,14 @@ public class ReviewService {
     }
 
     /** 모든 학교의 공개된 후기를 최신순으로 나눠서 보여준다. */
-    public ReviewCollectionResponse getAllApproved(int page, int size) {
+    public ReviewCollectionResponse getAllApproved(ReviewTopic topic, int page, int size) {
         if (page < 0 || size < 1 || size > MAX_PAGE_SIZE) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "한 번에 " + MAX_PAGE_SIZE + "개까지 볼 수 있어요.");
         }
-        Page<Review> reviews = reviewRepository.findAllByApprovedTrueOrderByIdDesc(PageRequest.of(page, size));
+        PageRequest pageRequest = PageRequest.of(page, size);
+        Page<Review> reviews = topic == null
+                ? reviewRepository.findAllByApprovedTrueOrderByIdDesc(pageRequest)
+                : reviewRepository.findAllByApprovedTrueAndTopicOrderByIdDesc(topic, pageRequest);
         return new ReviewCollectionResponse(reviews.getTotalElements(),
                 reviews.stream().map(SchoolReview::from).toList());
     }
