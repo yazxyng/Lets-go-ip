@@ -30,6 +30,9 @@ public class User {
     @Column(nullable = false)
     private SchoolType schoolType;
 
+    /** 목표 학교. schools.json의 id이며, 정하지 않았으면 null */
+    private Long schoolId;
+
     private String department;
 
     /** 플래너를 시작한 날. 마감이 멀면 이날부터 카드 간격을 넓힌다. */
@@ -40,12 +43,20 @@ public class User {
     @Column(nullable = false)
     private LocalDate deadline;
 
-    public User(String token, SchoolType schoolType, String department, LocalDate startDate,
+    public User(String token, SchoolType schoolType, Long schoolId, String department, LocalDate startDate,
                 LocalDate deadline) {
         this.token = token;
         this.schoolType = schoolType;
+        this.schoolId = schoolId;
         this.department = department;
         this.startDate = startDate;
+        this.deadline = deadline;
+    }
+
+    public void changeSettings(SchoolType schoolType, Long schoolId, String department, LocalDate deadline) {
+        this.schoolType = schoolType;
+        this.schoolId = schoolId;
+        this.department = department;
         this.deadline = deadline;
     }
 }

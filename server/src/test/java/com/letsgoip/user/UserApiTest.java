@@ -70,7 +70,7 @@ class UserApiTest {
 
     @Test
     void 토큰이_없거나_틀리면_막고_맞으면_통과시킨다() throws Exception {
-        userRepository.saveAndFlush(new User("test-token", SchoolType.MEISTER, null, LocalDate.of(2026, 10, 1),
+        userRepository.saveAndFlush(new User("test-token", SchoolType.MEISTER, null, null, LocalDate.of(2026, 10, 1),
                 LocalDate.of(2026, 10, 31)));
 
         mockMvc.perform(get("/no-such-path")).andExpect(status().isUnauthorized())

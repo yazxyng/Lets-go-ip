@@ -96,7 +96,7 @@ class NoteApiTest {
     }
 
     private User user(String token) {
-        return userRepository.save(new User(token, SchoolType.MEISTER, null, TODAY, TODAY.plusDays(30)));
+        return userRepository.save(new User(token, SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30)));
     }
 
     private ResultActions save(long cardId, String text) throws Exception {

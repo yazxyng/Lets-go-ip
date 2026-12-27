@@ -47,8 +47,13 @@ public class PlanService {
                         schedule.days().stream().map(day -> new DayResponse(day.date(), plan.toResponses(day.bundles()))))
                 .toList();
         return new PlanResponse(plan.today(), user.getStartDate(), user.getDeadline(), schedule.closed(),
-                schedule.limitRaised(), days, plan.busyDays().stream().sorted().toList(),
+                schedule.limitRaised(), days, busyDays(plan, user),
                 schedule.foldedCardIds().stream().map(plan::toResponse).toList());
+    }
+
+    /** 마감일을 앞당기면 마감 뒤에 남는 쉬는 날은 보여주지 않는다. */
+    private List<LocalDate> busyDays(Plan plan, User user) {
+        return plan.busyDays().stream().filter(date -> !date.isAfter(user.getDeadline())).sorted().toList();
     }
 
     private Plan calculate(User user) {

@@ -103,7 +103,7 @@ class PlanApiTest {
     }
 
     private User user(LocalDate startDate, LocalDate deadline) {
-        return userRepository.save(new User("test-token", SchoolType.MEISTER, null, startDate, deadline));
+        return userRepository.save(new User("test-token", SchoolType.MEISTER, null, null, startDate, deadline));
     }
 
     private void complete(User user, long cardId, LocalDate date) {

@@ -45,7 +45,7 @@ class ProgressApiTest {
 
     @BeforeEach
     void setUp() {
-        user = userRepository.save(new User("test-token", SchoolType.MEISTER, null, TODAY, TODAY.plusDays(30)));
+        user = userRepository.save(new User("test-token", SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30)));
     }
 
     @Test
@@ -101,7 +101,7 @@ class ProgressApiTest {
 
     @Test
     void 다른_사용자의_기록은_지우지_않는다() throws Exception {
-        User other = userRepository.save(new User("other", SchoolType.MEISTER, null, TODAY, TODAY.plusDays(30)));
+        User other = userRepository.save(new User("other", SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30)));
         completionRepository.save(new Completion(other, cardRepository.findById(1L).orElseThrow(), TODAY));
         busyDayRepository.save(new BusyDay(other, TODAY));
 
