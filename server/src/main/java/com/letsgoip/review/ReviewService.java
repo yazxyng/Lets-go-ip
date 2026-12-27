@@ -1,12 +1,15 @@
 package com.letsgoip.review;
 
 import com.letsgoip.global.ApiException;
+import com.letsgoip.review.ReviewCollectionResponse.SchoolReview;
 import com.letsgoip.school.School;
 import com.letsgoip.school.SchoolService;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +19,7 @@ public class ReviewService {
 
     /** 로그인 없이 쓸 수 있어서, 장난으로 DB가 가득 차지 않도록 학교마다 확인을 기다리는 후기 수를 제한한다. */
     static final int MAX_WAITING = 30;
+    static final int MAX_PAGE_SIZE = 50;
     static final int FIRST_ADMISSION_YEAR = 1950;
 
     private final ReviewRepository reviewRepository;
@@ -29,6 +33,16 @@ public class ReviewService {
                 .filter(review -> topic == null || review.getTopic() == topic)
                 .map(ReviewResponse::from)
                 .toList();
+    }
+
+    /** 모든 학교의 공개된 후기를 최신순으로 나눠서 보여준다. */
+    public ReviewCollectionResponse getAllApproved(int page, int size) {
+        if (page < 0 || size < 1 || size > MAX_PAGE_SIZE) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "한 번에 " + MAX_PAGE_SIZE + "개까지 볼 수 있어요.");
+        }
+        Page<Review> reviews = reviewRepository.findAllByApprovedTrueOrderByIdDesc(PageRequest.of(page, size));
+        return new ReviewCollectionResponse(reviews.getTotalElements(),
+                reviews.stream().map(SchoolReview::from).toList());
     }
 
     public void create(Long schoolId, ReviewCreateRequest request) {

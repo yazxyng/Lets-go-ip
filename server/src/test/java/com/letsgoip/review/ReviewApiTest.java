@@ -104,6 +104,31 @@ class ReviewApiTest {
         write(1, body).andExpect(status().isCreated());
     }
 
+    @Test
+    void 모든_학교의_공개된_후기를_모아서_나눠_보여준다() throws Exception {
+        write(1, """
+                {"topic": "INTERVIEW", "content": "하나"}""");
+        write(2, """
+                {"topic": "SCHOOL_LIFE", "content": "둘"}""");
+        write(3, """
+                {"topic": "INTERVIEW", "content": "셋"}""");
+        approveAll();
+        write(1, """
+                {"topic": "INTERVIEW", "content": "확인 전"}""");
+
+        collection("").andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(3))
+                .andExpect(jsonPath("$.reviews[*].content", contains("셋", "둘", "하나")))
+                .andExpect(jsonPath("$.reviews[0].schoolId").value(3))
+                .andExpect(jsonPath("$.reviews[0].schoolName").value(schoolStore.findById(3L).orElseThrow().name()));
+        collection("?page=1&size=2").andExpect(jsonPath("$.totalCount").value(3))
+                .andExpect(jsonPath("$.reviews[*].content", contains("하나")));
+        collection("?size=51").andExpect(status().isBadRequest());
+    }
+
+    private ResultActions collection(String query) throws Exception {
+        return mockMvc.perform(get("/reviews" + query));
+    }
+
     /** 팀이 Neon에서 직접 바꾸는 것과 같은 방법 */
     private void approveAll() {
         reviewRepository.flush();
