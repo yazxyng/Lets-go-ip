@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
 /**
- * 초기 설정과 설정 수정에 함께 쓴다.
+ * 설정 수정에 쓴다. 초기 설정은 SignupRequest로 받는다.
  *
  * @param schoolId   목표 학교. 아직 정하지 않았으면 비운다.
  * @param schoolType 목표 학교를 고르면 그 학교의 유형을 쓰므로 비워도 된다.

@@ -7,8 +7,8 @@ import java.time.LocalDate;
 public record UserCreateResponse(String token, SchoolType schoolType, SchoolSummary school, String department,
                                  LocalDate startDate, LocalDate deadline) {
 
-    static UserCreateResponse of(User user, SchoolSummary school) {
-        return new UserCreateResponse(user.getToken(), user.getSchoolType(), school, user.getDepartment(),
+    static UserCreateResponse of(String token, User user, SchoolSummary school) {
+        return new UserCreateResponse(token, user.getSchoolType(), school, user.getDepartment(),
                 user.getStartDate(), user.getDeadline());
     }
 }

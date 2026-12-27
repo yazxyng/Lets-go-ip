@@ -20,11 +20,11 @@ public class UserController {
 
     private final UserService userService;
 
-    @Operation(summary = "초기 설정, 토큰 발급", description = "schoolId와 schoolType 중 하나는 있어야 한다.")
+    @Operation(summary = "회원가입과 초기 설정, 토큰 발급", description = "schoolId와 schoolType 중 하나는 있어야 한다.")
     @SecurityRequirements
     @PostMapping("/users")
     @ResponseStatus(HttpStatus.CREATED)
-    public UserCreateResponse create(@Valid @RequestBody UserSettingRequest request) {
+    public UserCreateResponse create(@Valid @RequestBody SignupRequest request) {
         return userService.create(request);
     }
 

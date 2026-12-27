@@ -10,9 +10,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.letsgoip.card.CardRepository;
 import com.letsgoip.global.FixedClock;
+import com.letsgoip.global.TestUsers;
 import com.letsgoip.user.SchoolType;
 import com.letsgoip.user.User;
-import com.letsgoip.user.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,14 +26,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(FixedClock.class)
+@Import({FixedClock.class, TestUsers.class})
 @Transactional
 class NoteApiTest {
 
     @Autowired
     MockMvc mockMvc;
     @Autowired
-    UserRepository userRepository;
+    TestUsers testUsers;
     @Autowired
     CardRepository cardRepository;
     @Autowired
@@ -96,7 +96,7 @@ class NoteApiTest {
     }
 
     private User user(String token) {
-        return userRepository.save(new User(token, SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30)));
+        return testUsers.save(token, SchoolType.MEISTER, null, null, TODAY, TODAY.plusDays(30));
     }
 
     private ResultActions save(long cardId, String text) throws Exception {

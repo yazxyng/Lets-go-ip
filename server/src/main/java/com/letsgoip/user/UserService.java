@@ -1,15 +1,16 @@
 package com.letsgoip.user;
 
+import com.letsgoip.auth.SessionService;
 import com.letsgoip.global.ApiException;
 import com.letsgoip.school.School;
 import com.letsgoip.school.SchoolStore;
 import com.letsgoip.school.SchoolSummary;
-import java.security.SecureRandom;
 import java.time.Clock;
 import java.time.LocalDate;
-import java.util.Base64;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,19 +18,25 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class UserService {
 
-    private static final SecureRandom RANDOM = new SecureRandom();
-
     private final UserRepository userRepository;
     private final SchoolStore schoolStore;
+    private final SessionService sessionService;
+    private final PasswordEncoder passwordEncoder;
     private final Clock clock;
 
     @Transactional
-    public UserCreateResponse create(UserSettingRequest request) {
+    public UserCreateResponse create(SignupRequest signup) {
+        UserSettingRequest request = signup.settings();
         LocalDate today = LocalDate.now(clock);
         checkDeadline(request.deadline(), today);
-        User user = userRepository.save(new User(newToken(), schoolType(request), request.schoolId(),
-                department(request), today, request.deadline()));
-        return UserCreateResponse.of(user, school(user));
+        User user = new User(signup.loginId(), passwordEncoder.encode(signup.password()), schoolType(request),
+                request.schoolId(), department(request), today, request.deadline());
+        try {
+            userRepository.saveAndFlush(user);
+        } catch (DataIntegrityViolationException e) {
+            throw new ApiException(HttpStatus.CONFLICT, "이미 쓰고 있는 아이디예요. 다른 아이디를 골라주세요.");
+        }
+        return UserCreateResponse.of(sessionService.issue(user), user, school(user));
     }
 
     public UserResponse get(User user) {
@@ -72,11 +79,5 @@ public class UserService {
     private SchoolSummary school(User user) {
         return user.getSchoolId() == null ? null
                 : schoolStore.findById(user.getSchoolId()).map(SchoolSummary::from).orElse(null);
-    }
-
-    private String newToken() {
-        byte[] bytes = new byte[32];
-        RANDOM.nextBytes(bytes);
-        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 }

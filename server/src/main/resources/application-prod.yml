@@ -13,6 +13,10 @@ spring:
       minimum-idle: 0
       idle-timeout: 60000
       keepalive-time: 0
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/upgrade.sql
   jpa:
     hibernate:
       ddl-auto: update
