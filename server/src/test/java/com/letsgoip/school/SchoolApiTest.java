@@ -2,6 +2,7 @@ package com.letsgoip.school;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.everyItem;
+import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
@@ -10,6 +11,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.letsgoip.user.SchoolType;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,6 +54,36 @@ class SchoolApiTest {
                 .andExpect(jsonPath("$.schools[0].type").value("MEISTER"));
         mockMvc.perform(get("/schools").param("keyword", "경민it"))
                 .andExpect(jsonPath("$.schools[*].name").value(hasItem("경민IT고등학교")));
+    }
+
+    @Test
+    void 학과_이름으로도_찾는다() throws Exception {
+        mockMvc.perform(get("/schools").param("keyword", "임베디드 소프트웨어").param("region", "대전"))
+                .andExpect(jsonPath("$.schools[*].name").value(hasItem("대덕소프트웨어마이스터고등학교")))
+                .andExpect(jsonPath("$.schools[0].departments").isNotEmpty());
+    }
+
+    @Test
+    void 분야로_찾는다() throws Exception {
+        long expected = schoolStore.findAll().stream().filter(school -> school.hasField(Field.ROBOT)).count();
+        mockMvc.perform(get("/schools").param("field", "ROBOT")).andExpect(jsonPath("$.totalCount").value(expected));
+        mockMvc.perform(get("/schools").param("field", "없는 분야")).andExpect(status().isBadRequest());
+
+        mockMvc.perform(get("/schools/fields")).andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(Field.values().length)))
+                .andExpect(jsonPath("$[0].field").value("SOFTWARE"))
+                .andExpect(jsonPath("$[0].label").value("SW·AI"))
+                .andExpect(jsonPath("$[*].schoolCount").value(everyItem(greaterThan(0))));
+    }
+
+    @Test
+    void 학과_자료가_거의_모든_학교에_있고_대부분_분야가_정해진다() {
+        assertThat(schoolStore.findAll()).filteredOn(school -> school.departments().isEmpty()).hasSizeLessThan(5);
+        List<String> names = schoolStore.findAll().stream().flatMap(school -> school.departments().stream())
+                .distinct().toList();
+        assertThat(names).noneMatch(name -> name.contains("공통과정"));
+        assertThat(names).filteredOn(name -> Arrays.stream(Field.values()).noneMatch(field -> field.matches(name)))
+                .hasSizeLessThan(names.size() / 50);
     }
 
     @Test
