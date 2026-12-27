@@ -42,6 +42,7 @@ lets-go-ip/
 | completions | user_id, card_id, done_date |
 | busy_days | user_id, date |
 | notes | user_id, card_id, text, photo_urls |
+| reviews | school_id, school_name, topic, content, admission_year, created_date, approved |
 | saved_schools | user_id, school_id, deadline |
 
 - track: 전형 파악 / 자소서 / 포트폴리오 / 면접
@@ -66,6 +67,7 @@ lets-go-ip/
 | PUT, DELETE | /saved-schools/{schoolId} | 학교 저장, 해제 |
 | PUT | /saved-schools/{schoolId}/deadline | 저장한 학교의 원서 마감일 입력 |
 | GET, POST | /schools/{id}/reviews | 선배 후기 보기, 쓰기 |
+| GET | /reviews | 모든 학교의 선배 후기 모아보기 |
 | PUT, DELETE | /cards/{id}/completion | 완료, 취소 |
 | PUT, DELETE | /busy-days/{date} | 쉬는 날 지정, 해제 |
 | PUT | /cards/{id}/note | 메모 저장 |
