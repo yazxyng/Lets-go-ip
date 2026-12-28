@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { request, saveToken } from '../../api.js'
 import Logo from '../../components/Logo/Logo.jsx'
 import './Login.css'
+import { Link } from 'react-router-dom'
 
 function Login() {
   const navigate = useNavigate()
@@ -41,6 +42,9 @@ function Login() {
         <button className="big-button yellow login-button" disabled={sending}>
           {sending ? '로그인하고 있어요' : '로그인하기'}
         </button>
+        <div className="signup-login">
+          계정이 없나요? <Link to="/signup">회원가입하기</Link>
+        </div>
       </form>
     </main>
   )
