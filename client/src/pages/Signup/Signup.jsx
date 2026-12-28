@@ -14,15 +14,32 @@ const twoDigits = (count) => Array.from({ length: count }, (_, i) => String(i + 
 
 function findErrors(form) {
   const errors = {}
-  if (form.checkedLoginId !== form.loginId || !form.loginId) errors.loginId = '아이디 중복 확인을 해주세요.'
-  if (!/^[!-~]{8,64}$/.test(form.password)) errors.password = '비밀번호는 영어, 숫자, 특수문자로 8자 이상 써주세요.'
-  if (!form.passwordConfirm || form.password !== form.passwordConfirm) errors.passwordConfirm = '비밀번호가 서로 달라요.'
-  if (!form.name.trim()) errors.name = '이름을 적어주세요.'
-  if (!form.year || !form.month || !form.day) errors.birthDate = '생년월일을 골라주세요.'
-  else if (isTooYoung(form)) errors.birthDate = `만 ${MIN_AGE}세부터 가입할 수 있어요.`
-  if (!form.region) errors.region = '거주 지역을 골라주세요.'
-  if (form.checkedEmail !== form.email || !form.email) errors.email = '이메일 중복 확인을 해주세요.'
-  if (!form.termsAgreed) errors.termsAgreed = '필수 약관에 동의해야 가입할 수 있어요.'
+  if (form.checkedLoginId !== form.loginId || !form.loginId)
+    errors.loginId = '아이디 중복 확인을 해주세요.'
+
+  if (!/^[!-~]{8,64}$/.test(form.password))
+    errors.password = '비밀번호는 영어, 숫자, 특수문자로 8자 이상 써주세요.'
+
+  if (!form.passwordConfirm || form.password !== form.passwordConfirm)
+    errors.passwordConfirm = '비밀번호가 서로 달라요.'
+
+  if (!form.name.trim())
+    errors.name = '이름을 적어주세요.'
+
+  if (!form.year || !form.month || !form.day)
+    errors.birthDate = '생년월일을 골라주세요.'
+  else if (isTooYoung(form))
+    errors.birthDate = `만 ${MIN_AGE}세부터 가입할 수 있어요.`
+
+  if (!form.region)
+    errors.region = '거주 지역을 골라주세요.'
+
+  if (form.checkedEmail !== form.email || !form.email)
+    errors.email = '이메일 중복 확인을 해주세요.'
+
+  if (!form.termsAgreed)
+    errors.termsAgreed = '필수 약관에 동의해야 가입할 수 있어요.'
+
   return errors
 }
 
