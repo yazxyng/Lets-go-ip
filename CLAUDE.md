@@ -37,7 +37,7 @@ lets-go-ip/
 ## DB
 | 테이블 | 주요 컬럼 |
 |---|---|
-| users | id, login_id, password_hash, recovery_code_hash, school_id, school_type, department, start_date, deadline |
+| users | id, login_id, password_hash, recovery_code_hash, name, birth_date, region, email, terms_agreed_date, school_id, school_type, department, start_date, deadline |
 | login_sessions | user_id, token_hash, expires_on |
 | cards | id, track, priority, d_day, title, done_criteria, merge_group, tip |
 | completions | user_id, card_id, done_date |
@@ -56,6 +56,7 @@ lets-go-ip/
 | POST | /users | 회원가입과 초기 설정, 토큰 발급 |
 | POST | /auth/login, /auth/logout | 로그인, 로그아웃 |
 | GET | /auth/login-ids/{loginId} | 아이디 중복 확인 |
+| POST | /auth/email-check | 이메일 중복 확인 |
 | POST | /auth/password-reset | 복구 코드로 비밀번호 새로 정하기 |
 | GET, PUT | /users/me | 내 설정 보기, 수정 |
 | POST | /users/me/recovery-code | 복구 코드 새로 받기 |
@@ -96,5 +97,6 @@ lets-go-ip/
 
 ## MVP에서 하지 않는 것
 - 소셜 로그인, Spring Security 필터 (토큰 헤더 확인 인터셉터만 사용, 비밀번호 암호화는 `spring-security-crypto`)
-- 이름·연락처·이메일 등 개인정보 수집. 로그인은 아이디와 비밀번호만 받는다. (타깃에 만 14세 미만이 포함될 수 있음)
+- 만 14세 미만 가입 (보호자 동의를 확인할 방법이 아직 없음)
+- 이름, 생년월일, 거주 지역, 이메일 외의 개인정보 수집. 로그인은 아이디와 비밀번호로 한다.
 - 사진 업로드 (텍스트 메모 먼저)

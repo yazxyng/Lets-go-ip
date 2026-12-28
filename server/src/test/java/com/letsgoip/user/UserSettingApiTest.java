@@ -55,6 +55,7 @@ class UserSettingApiTest {
         School school = school(SchoolType.SPECIALIZED);
         mockMvc.perform(post("/users").contentType(MediaType.APPLICATION_JSON).content("""
                         {"loginId": "minji_07", "password": "planner!2026",
+                         "name": "김민지", "birthDate": "2011-05-01", "region": "서울", "email": "minji@example.com", "termsAgreed": true,
                          "schoolId": %d, "schoolType": "MEISTER", "deadline": "2026-10-31"}""".formatted(school.id())))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.token").isNotEmpty())

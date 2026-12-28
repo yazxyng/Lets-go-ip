@@ -8,6 +8,7 @@ import com.letsgoip.school.SchoolStore;
 import com.letsgoip.school.SchoolSummary;
 import java.time.Clock;
 import java.time.LocalDate;
+import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -18,6 +19,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @RequiredArgsConstructor
 public class UserService {
+
+    static final int MIN_AGE = 14;
+    static final int FIRST_BIRTH_YEAR = 1900;
 
     private final UserRepository userRepository;
     private final SchoolStore schoolStore;
@@ -31,13 +35,19 @@ public class UserService {
         UserSettingRequest request = signup.settings();
         LocalDate today = LocalDate.now(clock);
         checkDeadline(request.deadline(), today);
+        checkAge(signup.birthDate(), today);
+        String email = signup.email().toLowerCase(Locale.ROOT);
+        if (userRepository.existsByEmail(email)) {
+            throw new ApiException(HttpStatus.CONFLICT, "이미 가입한 이메일이에요.");
+        }
         User user = new User(signup.loginId(), passwordEncoder.encode(signup.password()), schoolType(request),
                 request.schoolId(), department(request), today, request.deadline());
+        user.changeProfile(signup.name().strip(), signup.birthDate(), signup.region(), email, today);
         String recoveryCode = authService.issueRecoveryCode(user);
         try {
             userRepository.saveAndFlush(user);
         } catch (DataIntegrityViolationException e) {
-            throw new ApiException(HttpStatus.CONFLICT, "이미 쓰고 있는 아이디예요. 다른 아이디를 골라주세요.");
+            throw new ApiException(HttpStatus.CONFLICT, "이미 쓰고 있는 아이디나 이메일이에요. 다시 확인해 주세요.");
         }
         return UserCreateResponse.of(sessionService.issue(user), recoveryCode, user, school(user));
     }
@@ -56,6 +66,16 @@ public class UserService {
         }
         user.changeSettings(schoolType(request), request.schoolId(), department(request), request.deadline());
         return UserResponse.of(user, school(user));
+    }
+
+    /** 만 14세 미만의 개인정보는 보호자 동의를 확인해야 받을 수 있는데, 아직 확인할 방법이 없다. */
+    private void checkAge(LocalDate birthDate, LocalDate today) {
+        if (birthDate.isAfter(today) || birthDate.getYear() < FIRST_BIRTH_YEAR) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "생년월일을 다시 확인해 주세요.");
+        }
+        if (birthDate.isAfter(today.minusYears(MIN_AGE))) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "만 " + MIN_AGE + "세부터 가입할 수 있어요.");
+        }
     }
 
     private void checkDeadline(LocalDate deadline, LocalDate today) {

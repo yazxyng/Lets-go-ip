@@ -12,6 +12,7 @@ import com.jayway.jsonpath.JsonPath;
 import com.letsgoip.card.Card;
 import com.letsgoip.card.CardRepository;
 import com.letsgoip.global.FixedClock;
+import com.letsgoip.global.TestUsers;
 import com.letsgoip.grade.Achievement;
 import com.letsgoip.grade.Grade;
 import com.letsgoip.grade.GradeRepository;
@@ -27,6 +28,7 @@ import com.letsgoip.saved.SavedSchoolRepository;
 import com.letsgoip.user.User;
 import com.letsgoip.user.UserRepository;
 import jakarta.persistence.EntityManager;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -161,8 +163,9 @@ class AccountRecoveryApiTest {
 
     private ResultActions signup(String loginId) throws Exception {
         return send(post("/users").content("""
-                {"loginId": "%s", "password": "%s", "schoolType": "MEISTER", "deadline": "2026-10-31"}"""
-                .formatted(loginId, PASSWORD)));
+                {"loginId": "%s", "password": "%s", "email": "%s@example.com", %s,
+                 "schoolType": "MEISTER", "deadline": "2026-10-31"}"""
+                .formatted(loginId, PASSWORD, UUID.randomUUID(), TestUsers.PROFILE)));
     }
 
     private ResultActions login(String password) throws Exception {

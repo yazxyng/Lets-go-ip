@@ -29,8 +29,12 @@ public class AuthService {
         return new LoginResponse(sessionService.issue(user));
     }
 
-    public LoginIdResponse checkLoginId(String loginId) {
-        return new LoginIdResponse(!userRepository.existsByLoginId(loginId));
+    public AvailabilityResponse checkLoginId(String loginId) {
+        return new AvailabilityResponse(!userRepository.existsByLoginId(loginId));
+    }
+
+    public AvailabilityResponse checkEmail(String email) {
+        return new AvailabilityResponse(!userRepository.existsByEmail(email.toLowerCase(Locale.ROOT)));
     }
 
     /** 비밀번호를 바꾸고 모든 기기에서 로그아웃한 뒤 새로 로그인한다. 복구 코드는 한 번만 쓸 수 있다. */

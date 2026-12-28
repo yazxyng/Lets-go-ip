@@ -31,6 +31,19 @@ public class User {
 
     private String recoveryCodeHash;
 
+    /** 아래 가입 정보는 받기 전에 만든 사용자라면 null */
+    private String name;
+
+    private LocalDate birthDate;
+
+    private String region;
+
+    @Column(unique = true)
+    private String email;
+
+    /** 필수 약관에 동의한 날 */
+    private LocalDate termsAgreedDate;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private SchoolType schoolType;
@@ -57,6 +70,15 @@ public class User {
         this.department = department;
         this.startDate = startDate;
         this.deadline = deadline;
+    }
+
+    public void changeProfile(String name, LocalDate birthDate, String region, String email,
+                              LocalDate termsAgreedDate) {
+        this.name = name;
+        this.birthDate = birthDate;
+        this.region = region;
+        this.email = email;
+        this.termsAgreedDate = termsAgreedDate;
     }
 
     public void changePassword(String passwordHash) {

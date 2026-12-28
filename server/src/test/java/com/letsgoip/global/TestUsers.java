@@ -14,6 +14,10 @@ import org.springframework.boot.test.context.TestComponent;
 @TestComponent
 public class TestUsers {
 
+    /** 회원가입 요청에 넣을 가입 정보. 이메일은 따로 넣는다. */
+    public static final String PROFILE = """
+            "name": "김민지", "birthDate": "2011-05-01", "region": "서울", "termsAgreed": true""";
+
     @Autowired
     UserRepository userRepository;
     @Autowired
