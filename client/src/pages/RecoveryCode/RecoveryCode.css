@@ -1,0 +1,52 @@
+.recovery {
+  padding-top: 120px;
+}
+
+.recovery-card {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.recovery-card h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.recovery-card p {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.recovery-code {
+  display: block;
+  margin: 24px 0 16px;
+  color: var(--blue);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.recovery-copy {
+  padding: 0 20px;
+}
+
+.recovery-saved {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.recovery-saved input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue);
+}
+
+.recovery-button {
+  margin-top: 36px;
+}

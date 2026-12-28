@@ -1,0 +1,159 @@
+/* 시작, 로그인, 회원가입에서 같이 쓰는 모양. 한 화면만 바꾸려면 그 화면 폴더의 css를 고친다. */
+
+/* 위는 노랑, 아래는 흰색인 배경. PC에서도 끊기지 않게 화면 전체에 칠한다. */
+body:has(.gradient-page) {
+  background: linear-gradient(var(--yellow), #ffffff);
+}
+
+body:has(.gradient-page) #root {
+  background: none;
+}
+
+.gradient-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 0 20px 48px;
+}
+
+/* 큰 버튼 */
+.big-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 64px;
+  border: none;
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.big-button.yellow {
+  background: var(--yellow);
+  color: var(--blue);
+}
+
+.big-button.blue {
+  background: var(--blue);
+  color: var(--yellow);
+}
+
+.big-button:disabled {
+  cursor: default;
+  filter: saturate(0.5);
+}
+
+/* 노란 테두리의 흰 카드 */
+.form-card {
+  padding: 32px 24px;
+  border: 3px solid var(--yellow);
+  border-radius: 50px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+/* 이름표 + 입력칸 한 묶음 */
+.field {
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 21px;
+}
+
+.field-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 12px 0 24px;
+  border: 3px solid var(--yellow-light);
+  border-radius: 27px;
+  background: #ffffff;
+}
+
+.field-box:focus-within {
+  border-color: var(--yellow);
+}
+
+.field-box input,
+.field-box select {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field-box input::placeholder,
+.field-box select.empty {
+  color: var(--gray-light);
+}
+
+/* 작은 알약 버튼 (중복 확인, 동의) */
+.small-button {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 16px;
+  background: var(--yellow-light);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.small-button.on {
+  background: var(--yellow);
+}
+
+/* 확인 표시. 확인되면 진해진다. */
+.check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--yellow-light);
+  color: #ffffff;
+}
+
+.check.on {
+  background: var(--yellow);
+}
+
+/* 안내 문구 */
+.message {
+  margin: 6px 0 0;
+  padding-left: 4px;
+  color: var(--gray);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.message:empty {
+  display: none;
+}
+
+.message.error {
+  color: var(--red);
+}
+
+:is(a, button, select, input[type='checkbox']):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}

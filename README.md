@@ -14,12 +14,12 @@
 ## 기술 스택
 - Backend: Java, Spring Boot, Spring Data JPA
 - Database: PostgreSQL
-- Frontend: React, JavaScript (예정)
+- Frontend: React, JavaScript
 
 ## 폴더 구조
 ```
 ├── server/   # Spring Boot API
-└── client/   # 웹 (예정)
+└── client/   # 웹 (화면마다 src/pages 안에 폴더 하나)
 ```
 
 ## 실행 방법
@@ -83,8 +83,9 @@ delete from app.reviews where id = 1;
 - [x] 학과·분야 검색
 - [x] 저장한 학교, 학교별 디데이
 - [x] 성적 기록장
-- [ ] 서버 배포
-- [ ] 프론트엔드
+- [x] 서버 배포
+- [x] 시작, 로그인, 회원가입 화면
+- [ ] 홈, 학교찾기, 플래너, 마이페이지 화면
 
 ## 데이터 출처
 - 학교 정보: [교육부 하이파이브 특성화고·마이스터고 학교현황](https://www.data.go.kr/data/15174574/fileData.do) (공공데이터포털, 2026년 12월 27일 내려받음)

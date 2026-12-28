@@ -3,7 +3,7 @@
 마이스터고·특성화고 입시를 준비하는 중학생용 플래너. 마감일 기준으로 작은 행동 카드를 거꾸로 배치하고, 밀리면 남은 기간에 맞춰 다시 짠다.
 
 - 마감: 12월 30일 (MVP)
-- 현재 단계: **백엔드 먼저.** 디자인이 아직 없으므로 프론트엔드는 만들지 않는다.
+- 현재 단계: **화면 만들기.** 백엔드는 배포까지 끝났다. 디자인이 나온 화면만 만든다.
 
 ## 제품 원칙
 - 타이머를 쓰지 않는다. 행동의 크기를 작게 한다.
@@ -16,12 +16,17 @@
 - Spring Web, Spring Data JPA, Validation, Lombok
 - DB: PostgreSQL (로컬·테스트는 H2)
 - API 문서: springdoc-openapi (Swagger)
-- 프론트(나중에): React + JavaScript. TypeScript는 쓰지 않는다.
+- 프론트: React + JavaScript, react-router-dom. TypeScript는 쓰지 않는다.
 
 ## 구조
 ```
 lets-go-ip/
-├── client/        # 디자인 나온 뒤
+├── client/src/
+│   ├── pages/        # 화면마다 폴더 하나 (Login/Login.jsx, Login.css)
+│   ├── components/   # 여러 화면에서 쓰는 조각
+│   ├── styles/       # 여러 화면에서 쓰는 버튼, 입력칸 모양
+│   ├── index.css     # 색, 글꼴, PC 바깥 배경
+│   └── api.js        # 서버 요청, 로그인 토큰
 └── server/src/main/java/com/letsgoip/
     ├── user/      # 회원가입, 목표 학교·마감일
     ├── auth/      # 로그인, 로그아웃, 토큰
@@ -94,6 +99,12 @@ lets-go-ip/
 - 엔티티를 API 응답으로 직접 반환하지 않고 DTO를 쓴다.
 - `Scheduler`를 바꾸면 JUnit 테스트를 함께 고친다. (여유 있음, 늦게 시작, 쉬는 날, 마감 지남)
 - 비밀번호·DB 접속 정보는 커밋하지 않고 환경 변수로 주입한다.
+
+## 화면 규칙
+- 휴대폰 너비로만 만들고 PC에서는 가운데에 보여준다. (최대 430px, 바깥은 베이지)
+- 그라데이션 배경은 PC에서도 끊기지 않게 양옆 끝까지 이어서 칠한다. (`common.css`의 `.gradient-page` 사용)
+- css는 화면 폴더 안에 두고, 클래스 이름은 화면 이름으로 시작한다. (`.login-input`)
+- 색은 `index.css`의 변수를 쓴다.
 
 ## MVP에서 하지 않는 것
 - 소셜 로그인, Spring Security 필터 (토큰 헤더 확인 인터셉터만 사용, 비밀번호 암호화는 `spring-security-crypto`)

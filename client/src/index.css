@@ -1,8 +1,46 @@
+/* 모든 화면에 쓰는 색, 글꼴, 바깥 배경 */
+:root {
+  --yellow: #ffd900;
+  --yellow-light: #fff4bf;
+  --yellow-dark: #8a7500;
+  --blue: #0033ff;
+  --beige: #fffdee;
+  --black: #141410;
+  --gray: #69675f;
+  --gray-light: #b2b0a5;
+  --red: #d92d20;
+  --outside: #f3ebd3; /* PC에서 휴대폰 화면 바깥쪽 색 */
+  --shadow: 0 3px 4px rgb(0 0 0 / 25%);
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  background: var(--outside);
+  color: var(--black);
+  font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', sans-serif;
+  word-break: keep-all; /* 단어 중간에서 줄이 바뀌지 않게 */
+}
+
+/* 휴대폰 화면. PC에서는 가운데에 나온다. */
+#root {
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--beige);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
 }
