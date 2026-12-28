@@ -44,7 +44,7 @@ cd server
 SPRING_PROFILES_ACTIVE=prod ./gradlew bootRun
 ```
 
-## 배포 (Render)
+## 서버 배포 (Render)
 `main`에 합쳐진 코드가 자동으로 배포됩니다. 설정은 `render.yaml`과 `server/Dockerfile`에 있습니다.
 1. Render에서 **New > Blueprint**를 누르고 이 저장소를 고릅니다.
 2. `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`에 `server/.env`와 같은 값을 넣습니다.
@@ -52,6 +52,13 @@ SPRING_PROFILES_ACTIVE=prod ./gradlew bootRun
 4. 화면을 배포하면 환경 변수 `CORS_ALLOWED_ORIGINS`에 화면 주소를 넣습니다.
 
 무료 요금제는 15분 동안 요청이 없으면 서버가 꺼지고, 다음 요청 때 다시 켜집니다. API 문서는 로컬에서만 열립니다.
+
+## 화면 배포 (Vercel)
+`main`에 합쳐진 코드가 자동으로 배포됩니다. 설정은 `client/vercel.json`에 있습니다.
+1. Vercel에서 이 저장소를 가져옵니다.
+2. **Root Directory**를 `client`로 고르고 배포합니다. 환경 변수는 없습니다.
+
+`/api/*` 요청은 Render 서버로 전달됩니다. 서버 주소가 바뀌면 `client/vercel.json`도 고칩니다.
 
 ## 선배 후기 공개하기
 후기는 팀이 읽어본 뒤에만 보입니다. Neon의 **SQL Editor**에서 처리합니다.
