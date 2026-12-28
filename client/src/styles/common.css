@@ -1,12 +1,19 @@
 /* 시작, 로그인, 회원가입에서 같이 쓰는 모양. 한 화면만 바꾸려면 그 화면 폴더의 css를 고친다. */
 
-/* 위는 노랑, 아래는 흰색인 배경 */
+/* 위는 노랑, 아래는 흰색인 배경. PC에서도 끊기지 않게 화면 전체에 칠한다. */
+body:has(.gradient-page) {
+  background: linear-gradient(var(--yellow), #ffffff);
+}
+
+body:has(.gradient-page) #root {
+  background: none;
+}
+
 .gradient-page {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
   padding: 0 20px 48px;
-  background: linear-gradient(var(--yellow), #ffffff);
 }
 
 /* 큰 버튼 */
