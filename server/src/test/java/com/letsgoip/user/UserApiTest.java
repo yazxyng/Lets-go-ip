@@ -37,6 +37,7 @@ class UserApiTest {
     void 초기_설정을_하면_토큰을_받는다() throws Exception {
         create("""
                 {"loginId": "minji_07", "password": "planner!2026",
+                 "name": "김민지", "birthDate": "2011-05-01", "region": "서울", "email": "minji@example.com", "termsAgreed": true,
                  "schoolType": "MEISTER", "department": "소프트웨어과", "deadline": "2026-10-31"}""")
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.token").value(hasLength(43)))
@@ -54,6 +55,7 @@ class UserApiTest {
     void 학과는_비워도_되고_마감일은_오늘부터_된다() throws Exception {
         create("""
                 {"loginId": "minji_07", "password": "planner!2026",
+                 "name": "김민지", "birthDate": "2011-05-01", "region": "서울", "email": "minji@example.com", "termsAgreed": true,
                  "schoolType": "SPECIALIZED", "deadline": "2026-10-01"}""").andExpect(status().isCreated());
     }
 
@@ -61,6 +63,7 @@ class UserApiTest {
     void 지난_마감일은_받지_않는다() throws Exception {
         create("""
                 {"loginId": "minji_07", "password": "planner!2026",
+                 "name": "김민지", "birthDate": "2011-05-01", "region": "서울", "email": "minji@example.com", "termsAgreed": true,
                  "schoolType": "MEISTER", "deadline": "2026-09-30"}""")
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("마감일은 오늘이나 그 이후로 골라주세요."));
@@ -70,11 +73,13 @@ class UserApiTest {
     void 빠지거나_잘못된_값은_안내_메시지를_준다() throws Exception {
         create("""
                 {"loginId": "minji_07", "password": "planner!2026",
+                 "name": "김민지", "birthDate": "2011-05-01", "region": "서울", "email": "minji@example.com", "termsAgreed": true,
                  "schoolType": "MEISTER"}""")
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("원서 접수 마감일을 알려주세요."));
         create("""
                 {"loginId": "minji_07", "password": "planner!2026",
+                 "name": "김민지", "birthDate": "2011-05-01", "region": "서울", "email": "minji@example.com", "termsAgreed": true,
                  "schoolType": "없는 유형", "deadline": "2026-10-31"}""")
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").isNotEmpty());

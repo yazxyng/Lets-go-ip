@@ -53,9 +53,16 @@ public class AuthController {
     @Operation(summary = "아이디를 쓸 수 있는지 확인")
     @SecurityRequirements
     @GetMapping("/login-ids/{loginId}")
-    public LoginIdResponse checkLoginId(
+    public AvailabilityResponse checkLoginId(
             @PathVariable @Pattern(regexp = SignupRequest.LOGIN_ID, message = SignupRequest.LOGIN_ID_MESSAGE)
             String loginId) {
         return authService.checkLoginId(loginId);
+    }
+
+    @Operation(summary = "이메일을 쓸 수 있는지 확인", description = "이메일이 주소 기록에 남지 않도록 본문으로 받는다.")
+    @SecurityRequirements
+    @PostMapping("/email-check")
+    public AvailabilityResponse checkEmail(@Valid @RequestBody EmailRequest request) {
+        return authService.checkEmail(request.email());
     }
 }

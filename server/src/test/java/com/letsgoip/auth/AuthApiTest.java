@@ -10,8 +10,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.jayway.jsonpath.JsonPath;
 import com.letsgoip.global.FixedClock;
+import com.letsgoip.global.TestUsers;
 import com.letsgoip.user.User;
 import com.letsgoip.user.UserRepository;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -120,8 +122,9 @@ class AuthApiTest {
 
     private ResultActions signup(String loginId, String password) throws Exception {
         return send("/users", """
-                {"loginId": "%s", "password": "%s", "schoolType": "MEISTER", "deadline": "2026-10-31"}"""
-                .formatted(loginId, password));
+                {"loginId": "%s", "password": "%s", "email": "%s@example.com", %s,
+                 "schoolType": "MEISTER", "deadline": "2026-10-31"}"""
+                .formatted(loginId, password, UUID.randomUUID(), TestUsers.PROFILE));
     }
 
     private ResultActions login(String loginId, String password) throws Exception {
