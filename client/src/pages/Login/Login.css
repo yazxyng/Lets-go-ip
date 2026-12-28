@@ -41,3 +41,15 @@
 .login-button {
   margin-top: 6px;
 }
+
+/* 회원가입 버튼 아래의 로그인 링크 */
+.signup-login {
+  margin-top: 16px;
+  text-align: center;
+  margin: 6px 0 0;
+  padding-left: 4px;
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}

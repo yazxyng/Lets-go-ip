@@ -211,7 +211,7 @@ function Signup({ form, setForm, onNext }) {
         </div>
         <button className="big-button blue signup-button">회원가입하기</button>
         <div className="signup-login">
-          <Link to="/login">로그인하기</Link>
+          이미 계정이 있나요? <Link to="/login">로그인하기</Link>
         </div>
       </form>
       {showTerms && <Terms onClose={() => setShowTerms(false)} />}
