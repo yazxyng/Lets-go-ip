@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { request } from '../../api.js'
 import CheckIcon from '../../components/CheckIcon.jsx'
 import Logo from '../../components/Logo/Logo.jsx'
@@ -209,6 +210,9 @@ function Signup({ form, setForm, onNext }) {
           {message('termsAgreed')}
         </div>
         <button className="big-button blue signup-button">회원가입하기</button>
+        <div className="signup-login">
+          <Link to="/login">로그인하기</Link>
+        </div>
       </form>
       {showTerms && <Terms onClose={() => setShowTerms(false)} />}
     </main>

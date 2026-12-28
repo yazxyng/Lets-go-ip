@@ -18,6 +18,18 @@
   margin-top: 36px;
 }
 
+/* 회원가입 버튼 아래의 로그인 링크 */
+.signup-login {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.signup-login a {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+}
+
 /* 생년월일 */
 .signup-birth {
   display: flex;
