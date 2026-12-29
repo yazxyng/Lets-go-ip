@@ -5,6 +5,7 @@ import com.letsgoip.auth.PasswordRequest;
 import com.letsgoip.auth.RecoveryCodeResponse;
 import com.letsgoip.global.TokenInterceptor;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -46,11 +48,12 @@ public class UserController {
         return userService.update(user, request);
     }
 
-    @Operation(summary = "이름과 거주 지역 수정", description = "생년월일과 이메일은 고칠 수 없다.")
+    @Operation(summary = "정보 수정", description = "아이디, 비밀번호, 이메일을 바꿀 때는 지금 비밀번호가 필요하다.")
     @PutMapping("/users/me/profile")
     public UserResponse updateProfile(@RequestAttribute(TokenInterceptor.USER) User user,
+                                      @Parameter(hidden = true) @RequestHeader(TokenInterceptor.HEADER) String token,
                                       @Valid @RequestBody ProfileRequest request) {
-        return userService.updateProfile(user, request);
+        return userService.updateProfile(user, token, request);
     }
 
     @Operation(summary = "내 플랜 관리", description = "하루 권장 카드 수(1~5장)를 바꾸면 일정을 다시 짠다.")

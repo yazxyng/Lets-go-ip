@@ -60,19 +60,53 @@ public class UserService {
     @Transactional
     public UserResponse update(User loginUser, UserSettingRequest request) {
         User user = userRepository.findById(loginUser.getId()).orElseThrow();
+        changeSettings(user, request);
+        return UserResponse.of(user, school(user));
+    }
+
+    private void changeSettings(User user, UserSettingRequest request) {
         // 마감이 지난 뒤에도 학교나 학과는 고칠 수 있다.
         if (!request.deadline().equals(user.getDeadline())) {
             checkDeadline(request.deadline(), LocalDate.now(clock));
         }
         user.changeSettings(schoolType(request), request.schoolId(), department(request), request.deadline());
-        return UserResponse.of(user, school(user));
     }
 
+    /** 비밀번호를 바꾸면 지금 쓰는 기기만 빼고 모두 로그아웃한다. */
     @Transactional
-    public UserResponse updateProfile(User loginUser, ProfileRequest request) {
+    public UserResponse updateProfile(User loginUser, String token, ProfileRequest request) {
         User user = userRepository.findById(loginUser.getId()).orElseThrow();
-        user.changeNameAndRegion(request.name().strip(), request.region());
-        return UserResponse.of(user, school(user));
+        String email = request.email().toLowerCase(Locale.ROOT);
+        boolean loginIdChanged = !request.loginId().equals(user.getLoginId());
+        boolean emailChanged = !email.equals(user.getEmail());
+        if (loginIdChanged || emailChanged || request.newPassword() != null) {
+            if (request.currentPassword() == null || request.currentPassword().isEmpty()) {
+                throw new ApiException(HttpStatus.BAD_REQUEST, "지금 비밀번호를 적어주세요.");
+            }
+            authService.checkPassword(user, request.currentPassword());
+        }
+        if (loginIdChanged && userRepository.existsByLoginId(request.loginId())) {
+            throw new ApiException(HttpStatus.CONFLICT, "이미 쓰고 있는 아이디예요.");
+        }
+        if (emailChanged && userRepository.existsByEmail(email)) {
+            throw new ApiException(HttpStatus.CONFLICT, "이미 가입한 이메일이에요.");
+        }
+        checkAge(request.birthDate(), LocalDate.now(clock));
+        changeSettings(user, request.settings());
+        user.changeAccount(request.loginId(), request.name().strip(), request.birthDate(), request.region(), email);
+        if (request.newPassword() != null) {
+            user.changePassword(passwordEncoder.encode(request.newPassword()));
+        }
+        try {
+            userRepository.saveAndFlush(user);
+        } catch (DataIntegrityViolationException e) {
+            throw new ApiException(HttpStatus.CONFLICT, "이미 쓰고 있는 아이디나 이메일이에요. 다시 확인해 주세요.");
+        }
+        UserResponse response = UserResponse.of(user, school(user));
+        if (request.newPassword() != null) {
+            sessionService.removeOthers(user, token);
+        }
+        return response;
     }
 
     @Transactional
@@ -110,11 +144,7 @@ public class UserService {
     }
 
     private String department(UserSettingRequest request) {
-        return blankToNull(request.department());
-    }
-
-    private String blankToNull(String text) {
-        return text == null || text.isBlank() ? null : text.strip();
+        return request.department() == null || request.department().isBlank() ? null : request.department().strip();
     }
 
     private SchoolSummary school(User user) {

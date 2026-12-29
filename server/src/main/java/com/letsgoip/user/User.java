@@ -90,9 +90,12 @@ public class User {
         this.termsAgreedDate = termsAgreedDate;
     }
 
-    public void changeNameAndRegion(String name, String region) {
+    public void changeAccount(String loginId, String name, LocalDate birthDate, String region, String email) {
+        this.loginId = loginId;
         this.name = name;
+        this.birthDate = birthDate;
         this.region = region;
+        this.email = email;
     }
 
     public Stage getStage() {

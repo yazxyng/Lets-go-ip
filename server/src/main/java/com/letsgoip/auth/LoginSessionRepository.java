@@ -19,4 +19,6 @@ public interface LoginSessionRepository extends JpaRepository<LoginSession, Long
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("delete from LoginSession x where x.user.id = :userId")
     void deleteAllByUserId(Long userId);
+
+    void deleteByUserIdAndTokenHashNot(Long userId, String tokenHash);
 }

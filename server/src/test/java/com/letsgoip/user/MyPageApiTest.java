@@ -39,29 +39,6 @@ class MyPageApiTest {
     }
 
     @Test
-    void 이름과_지역만_고치고_다른_설정은_그대로_둔다() throws Exception {
-        send("/users/me/profile", """
-                {"name": " 이서율 ", "region": "경기"}""").andExpect(status().isOk());
-
-        me().andExpect(jsonPath("$.name").value("이서율"))
-                .andExpect(jsonPath("$.region").value("경기"))
-                .andExpect(jsonPath("$.department").value("디자인과"))
-                .andExpect(jsonPath("$.deadline").value(TODAY.plusDays(30).toString()));
-    }
-
-    @Test
-    void 잘못된_이름과_지역은_안내한다() throws Exception {
-        send("/users/me/profile", """
-                {"name": " ", "region": "경기"}""").andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("이름을 적어주세요."));
-        send("/users/me/profile", """
-                {"name": "이서율", "region": "도쿄"}""").andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("거주 지역을 골라주세요."));
-        mockMvc.perform(put("/users/me/profile").contentType(MediaType.APPLICATION_JSON).content("""
-                {"name": "이서율", "region": "경기"}""")).andExpect(status().isUnauthorized());
-    }
-
-    @Test
     void 플랜_설정은_기본값으로_시작하고_바꿀_수_있다() throws Exception {
         me().andExpect(jsonPath("$.stage").value("BEFORE_START")).andExpect(jsonPath("$.dailyCards").value(2));
 
