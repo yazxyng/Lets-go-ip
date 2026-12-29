@@ -46,6 +46,13 @@ public class UserController {
         return userService.update(user, request);
     }
 
+    @Operation(summary = "이름과 거주 지역 수정", description = "생년월일과 이메일은 고칠 수 없다.")
+    @PutMapping("/users/me/profile")
+    public UserResponse updateProfile(@RequestAttribute(TokenInterceptor.USER) User user,
+                                      @Valid @RequestBody ProfileRequest request) {
+        return userService.updateProfile(user, request);
+    }
+
     @Operation(summary = "복구 코드 새로 받기", description = "전에 받은 코드는 쓸 수 없게 된다.")
     @PostMapping("/users/me/recovery-code")
     public RecoveryCodeResponse renewRecoveryCode(@RequestAttribute(TokenInterceptor.USER) User user,

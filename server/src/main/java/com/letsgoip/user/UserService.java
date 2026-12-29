@@ -68,6 +68,13 @@ public class UserService {
         return UserResponse.of(user, school(user));
     }
 
+    @Transactional
+    public UserResponse updateProfile(User loginUser, ProfileRequest request) {
+        User user = userRepository.findById(loginUser.getId()).orElseThrow();
+        user.changeNameAndRegion(request.name().strip(), request.region());
+        return UserResponse.of(user, school(user));
+    }
+
     /** 만 14세 미만의 개인정보는 보호자 동의를 확인해야 받을 수 있는데, 아직 확인할 방법이 없다. */
     private void checkAge(LocalDate birthDate, LocalDate today) {
         if (birthDate.isAfter(today) || birthDate.getYear() < FIRST_BIRTH_YEAR) {

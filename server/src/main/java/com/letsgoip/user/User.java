@@ -81,6 +81,11 @@ public class User {
         this.termsAgreedDate = termsAgreedDate;
     }
 
+    public void changeNameAndRegion(String name, String region) {
+        this.name = name;
+        this.region = region;
+    }
+
     public void changePassword(String passwordHash) {
         this.passwordHash = passwordHash;
     }
