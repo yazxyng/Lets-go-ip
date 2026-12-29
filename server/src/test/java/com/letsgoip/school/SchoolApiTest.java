@@ -65,14 +65,14 @@ class SchoolApiTest {
 
     @Test
     void 분야로_찾는다() throws Exception {
-        long expected = schoolStore.findAll().stream().filter(school -> school.hasField(Field.ROBOT)).count();
-        mockMvc.perform(get("/schools").param("field", "ROBOT")).andExpect(jsonPath("$.totalCount").value(expected));
+        long expected = schoolStore.findAll().stream().filter(school -> school.hasField(Field.CRAFT)).count();
+        mockMvc.perform(get("/schools").param("field", "CRAFT")).andExpect(jsonPath("$.totalCount").value(expected));
         mockMvc.perform(get("/schools").param("field", "없는 분야")).andExpect(status().isBadRequest());
 
         mockMvc.perform(get("/schools/fields")).andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(Field.values().length)))
-                .andExpect(jsonPath("$[0].field").value("SOFTWARE"))
-                .andExpect(jsonPath("$[0].label").value("SW·AI"))
+                .andExpect(jsonPath("$[0].field").value("FOOD"))
+                .andExpect(jsonPath("$[0].label").value("식품가공"))
                 .andExpect(jsonPath("$[*].schoolCount").value(everyItem(greaterThan(0))));
     }
 
@@ -82,7 +82,7 @@ class SchoolApiTest {
         List<String> names = schoolStore.findAll().stream().flatMap(school -> school.departments().stream())
                 .distinct().toList();
         assertThat(names).noneMatch(name -> name.contains("공통과정"));
-        assertThat(names).filteredOn(name -> Arrays.stream(Field.values()).noneMatch(field -> field.matches(name)))
+        assertThat(names).filteredOn(Field.ETC::matches)
                 .hasSizeLessThan(names.size() / 50);
     }
 
