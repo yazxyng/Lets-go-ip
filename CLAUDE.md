@@ -34,6 +34,7 @@ lets-go-ip/
     ├── card/      # 카드 원본
     ├── plan/      # PlanController, PlanService, Scheduler
     ├── progress/  # 완료, 쉬는 날
+    ├── special/   # 특수 일정 (시험 기간처럼 쉬거나 한 장만 하는 기간)
     ├── note/      # 메모 (재료함)
     ├── saved/     # 저장한 학교
     ├── photo/     # 프로필 사진
@@ -51,6 +52,7 @@ lets-go-ip/
 | cards | id, track, priority, d_day, title, done_criteria, merge_group, tip |
 | completions | user_id, card_id, done_date |
 | busy_days | user_id, date |
+| special_periods | user_id, name, start_date, end_date, daily_cards |
 | notes | user_id, card_id, text, photo_urls |
 | grades | user_id, school_year, semester, subject, achievement, score |
 | reviews | school_id, school_name, topic, content, admission_year, created_date, approved |
@@ -77,7 +79,7 @@ lets-go-ip/
 | POST | /users/me/withdrawal | 회원 탈퇴 |
 | GET | /plans/today | 오늘의 카드 (컨디션은 쿼리) |
 | GET | /plans | 전체 일정 |
-| GET | /plans/summary | 원서·면접 준비 요약, 별 |
+| GET | /plans/summary | 원서·면접 준비 요약, 별, 오늘의 특수 일정 이름 |
 | GET | /interview-tips | 면접 꿀팁 |
 | GET | /faqs | 자주 묻는 질문 |
 | POST | /inquiries | 오류 제보, 문의 (지금 화면은 이메일로 받아서 쓰지 않는다) |
@@ -89,19 +91,22 @@ lets-go-ip/
 | GET | /reviews | 모든 학교의 선배 후기 모아보기 |
 | PUT, DELETE | /cards/{id}/completion | 완료, 취소 |
 | PUT, DELETE | /busy-days/{date} | 쉬는 날 지정, 해제 |
-| PUT, DELETE | /busy-days?from=&to= | 쉬는 날을 기간으로 지정, 해제 (특수 일정) |
+| PUT, DELETE | /busy-days?from=&to= | 쉬는 날을 기간으로 지정, 해제 |
+| GET, POST | /special-periods | 특수 일정 보기, 등록 (하루 0장이나 1장) |
+| DELETE | /special-periods/{id} | 특수 일정 지우기 |
 | PUT | /cards/{id}/note | 메모 저장 |
 | GET | /notes | 재료함 |
 | GET, POST | /grades | 성적 모아보기, 적기 |
 | PUT, DELETE | /grades/{id} | 성적 고치기, 지우기 |
 
 ## 재역산 규칙
-일정은 저장하지 않고 완료 기록과 쉬는 날로 요청마다 계산한다.
+일정은 저장하지 않고 완료 기록과 쉬는 날, 특수 일정으로 요청마다 계산한다.
 
 1. 하루 최대 2장. 마이페이지에서 1~5장으로 바꿀 수 있다
 2. 넘치면 여유 카드, 그다음 권장 카드를 접는다
 3. 그래도 넘치면 같은 merge_group의 필수 카드를 최대 3개까지 묶는다
 4. 그래도 넘치면 하루 장수를 늘리고 응답에 표시한다
+5. 특수 일정에서 한 장만 하기로 한 날은 늘리지 않는다. 남은 날이 모두 그런 날일 때만 늘린다
 
 필수 카드는 접지 않는다. 오늘 완료한 카드는 오늘 분량에 포함해, 다음 카드가 계속 밀려오지 않게 한다.
 
