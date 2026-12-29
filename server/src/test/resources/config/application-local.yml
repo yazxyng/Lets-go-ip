@@ -1,0 +1,4 @@
+# 테스트끼리 DB를 같이 쓰면 사용자 번호가 겹쳐서, 비밀번호를 틀린 횟수 같은 기록이 섞인다.
+spring:
+  datasource:
+    url: jdbc:h2:mem:${random.uuid};MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
