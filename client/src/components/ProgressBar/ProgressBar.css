@@ -1,0 +1,30 @@
+.progress-count {
+  margin: 0 0 14px;
+  padding-left: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.progress-count span {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--brown);
+  font-size: 12px;
+}
+
+.progress-bar {
+  height: 32px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fef4a3;
+}
+
+.progress-bar div {
+  height: 100%;
+  background: var(--yellow);
+  transition: width 0.3s;
+}

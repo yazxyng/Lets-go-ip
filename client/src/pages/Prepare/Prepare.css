@@ -1,0 +1,53 @@
+.prepare {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 64px;
+}
+
+/* 서류철 모양: 뒤쪽 노란 판, 왼쪽 위 이름표, 앞쪽 판 */
+.prepare-folder {
+  position: relative;
+  display: block;
+  padding-top: 44px;
+  color: var(--brown);
+  font-size: 23px;
+  font-weight: 700;
+  text-decoration: none;
+  filter: drop-shadow(0 3px 3px rgb(255 217 0 / 30%));
+}
+
+.prepare-folder::before {
+  position: absolute;
+  inset: 21px 0 24px 24px;
+  border-radius: 24px;
+  background: var(--yellow);
+  content: '';
+}
+
+.prepare-folder::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 146px;
+  height: 80px;
+  border-radius: 24px 24px 0 0;
+  background: var(--beige);
+  content: '';
+}
+
+.prepare-front {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 202px;
+  padding: 46px 28px 32px;
+  border-radius: 0 24px 24px;
+  background: var(--beige);
+}
+
+.prepare-front .icon {
+  align-self: flex-end;
+}

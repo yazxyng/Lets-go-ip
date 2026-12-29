@@ -1,0 +1,53 @@
+.tips-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tips-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tips-tip,
+.tips-bookmark {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.tips-tip {
+  flex: 1;
+  text-align: left;
+}
+
+.tips-tip strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tips-tip span {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tips-tip p {
+  margin: 6px 0 0;
+  color: var(--gray);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.tips-bookmark {
+  display: flex;
+  margin-right: -3px;
+  color: var(--yellow);
+}

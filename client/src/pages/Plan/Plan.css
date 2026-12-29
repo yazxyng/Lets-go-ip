@@ -1,0 +1,219 @@
+/* 단계별 일정, 달력 고르기 */
+.plan-views {
+  display: flex;
+  height: 56px;
+  overflow: hidden;
+  border: 3px solid var(--yellow);
+  border-radius: 28px;
+  background: var(--beige);
+}
+
+.plan-views button {
+  flex: 1;
+  border: none;
+  background: none;
+  color: var(--brown);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.plan-views button.on {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.plan-views button:first-child {
+  border-radius: 0 28px 28px 0;
+}
+
+.plan-views button:last-child {
+  border-radius: 28px 0 0 28px;
+}
+
+.plan-views button:focus-visible {
+  outline-offset: -5px;
+}
+
+/* 카드 제목과 아래 노란 줄 */
+.plan-title {
+  margin-bottom: 16px;
+  padding: 6px 0 20px;
+  border-bottom: 2px solid var(--yellow);
+}
+
+.card h2.plan-title {
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.plan-mover {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 0;
+  color: var(--brown);
+}
+
+.plan-mover h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.plan-mover button {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.plan-mover .back {
+  margin-left: -6px;
+  transform: rotate(180deg);
+}
+
+.plan-empty {
+  margin: 0;
+  padding: 0 8px;
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 단계 네 칸 */
+.plan-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.plan-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 233px;
+  padding: 20px 0 16px;
+  border: 3px solid var(--yellow);
+  border-radius: 20px;
+  background: var(--yellow);
+  color: var(--brown);
+}
+
+.plan-step.on {
+  border-color: var(--brown);
+}
+
+/* 칸이 좁아서 이름을 세로로 쓴다. */
+.plan-step strong {
+  font-size: 18px;
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+}
+
+.plan-step span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.plan-row {
+  display: flex;
+  align-items: center;
+}
+
+.plan-row time {
+  flex: none;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 달력 */
+.plan-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.plan-week {
+  padding: 8px 0 12px;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.plan-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--yellow);
+  border-radius: 10px;
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.plan-day.other {
+  color: var(--gold);
+}
+
+.plan-day.on {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.plan-day .icon,
+.plan-marks .icon {
+  margin: -2px;
+  color: var(--yellow);
+}
+
+.plan-day.on .icon {
+  color: #ffffff;
+}
+
+.plan-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+
+.plan-dot.left {
+  border-color: var(--yellow);
+}
+
+.plan-dot.done {
+  background: var(--yellow);
+}
+
+.plan-day.on .plan-dot.left {
+  border-color: #ffffff;
+}
+
+.plan-day.on .plan-dot.done {
+  background: #ffffff;
+}
+
+.plan-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 20px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.plan-marks > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
