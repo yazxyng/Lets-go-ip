@@ -1,0 +1,171 @@
+.card.search-card {
+  padding: 24px;
+}
+
+.search-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--yellow);
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.search-card h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 분야별 찾기 */
+.search-fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px 8px;
+  margin-top: 24px;
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 90px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.search-field:last-child {
+  grid-column: 1 / -1;
+}
+
+.search-field.red {
+  background: #ffac99;
+  color: #7a2917;
+}
+
+.search-field.orange {
+  background: #ffe092;
+  color: #7a601d;
+}
+
+.search-field.green {
+  background: #c5f0a2;
+  color: #314c1c;
+}
+
+.search-field.blue {
+  background: #accdf6;
+  color: #163760;
+}
+
+.search-field.purple {
+  background: #c5baff;
+  color: #1d154a;
+}
+
+.search-field.pink {
+  background: #ffcce6;
+  color: #46172f;
+}
+
+.search-field.gray {
+  background: #d5d5d5;
+  color: #000000;
+}
+
+/* 검색 결과 */
+.search-message {
+  margin: 24px 0 0;
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.search-schools {
+  display: grid;
+  gap: 24px;
+}
+
+.search-school:first-child {
+  margin-top: 24px;
+}
+
+.search-photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  margin-bottom: 12px;
+  border: 3px solid var(--yellow);
+  border-radius: 24px;
+  background: var(--yellow-light);
+  color: var(--yellow);
+}
+
+.search-photo button {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--gold);
+}
+
+.search-school h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.search-school h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.search-school p {
+  margin: 6px 0 8px;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.search-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-tags li {
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: #fef9db;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.search-tags li:first-child {
+  background: var(--yellow);
+  color: var(--brown);
+}
+
+.big-button.search-homepage {
+  margin-top: 24px;
+  box-shadow: none;
+}
+
+.search-more {
+  display: block;
+  margin: 24px auto 0;
+}
