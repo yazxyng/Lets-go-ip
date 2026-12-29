@@ -1,0 +1,22 @@
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin-bottom: 12px;
+  color: var(--brown);
+}
+
+.card-title a,
+.card-more {
+  display: flex;
+  margin: 0 -4px 0 auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.card-more.open {
+  transform: rotate(90deg);
+}

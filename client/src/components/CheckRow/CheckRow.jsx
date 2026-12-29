@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import Icon from '../../components/Icon/Icon.jsx'
+import Icon from '../Icon/Icon.jsx'
+import './CheckRow.css'
 
 /** 누르면 완료하거나 취소하는 한 줄 */
 function CheckRow({ card, onToggle }) {
@@ -12,8 +13,8 @@ function CheckRow({ card, onToggle }) {
   }
 
   return (
-    <button type="button" role="checkbox" aria-checked={card.done} className="home-check" disabled={sending} onClick={toggle}>
-      <span className="home-check-box">{card.done && <Icon name="check" size={14} />}</span>
+    <button type="button" role="checkbox" aria-checked={card.done} className="check-row" disabled={sending} onClick={toggle}>
+      <span className="check-row-box">{card.done && <Icon name="check" size={14} />}</span>
       {card.title}
     </button>
   )

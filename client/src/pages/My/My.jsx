@@ -42,7 +42,7 @@ function My() {
           <button type="button" className="my-box" onClick={() => notify('성적 기록은 준비하고 있어요.')}>
             성적 기록<strong>{counts.grades ?? '-'}건</strong>
           </button>
-          <Link className="my-box" to="/home">스크랩<strong>{readSavedTips().length}개</strong></Link>
+          <Link className="my-box" to="/prepare/interview">스크랩<strong>{readSavedTips().length}개</strong></Link>
         </div>
       </section>
 

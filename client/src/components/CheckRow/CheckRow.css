@@ -1,0 +1,32 @@
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.check-row[aria-checked='true'] {
+  color: var(--brown);
+}
+
+.check-row-box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: #fff4a3;
+  color: #ffffff;
+}
+
+.check-row[aria-checked='true'] .check-row-box {
+  background: var(--yellow);
+}

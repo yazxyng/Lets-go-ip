@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { request } from '../../api.js'
-import Icon from '../../components/Icon/Icon.jsx'
 import { today } from '../../date.js'
 import { readSavedTips, saveTips } from '../../savedTips.js'
+import CardTitle from '../CardTitle/CardTitle.jsx'
+import Icon from '../Icon/Icon.jsx'
+import './Tips.css'
 
 const CATEGORIES = { PREPARE: '미리 준비하기', ANSWER: '답변하기', ATTITUDE: '말하기와 태도', TODAY: '면접 당일' }
 const COUNT = 3
@@ -36,23 +38,17 @@ function Tips() {
 
   return (
     <section className="card">
-      <div className="home-title">
-        <h2>면접 꿀 TIP</h2>
-        <button type="button" className={showAll ? 'home-more open' : 'home-more'} aria-expanded={showAll}
-          aria-label="면접 꿀 TIP 모두 보기" onClick={() => setShowAll(!showAll)}>
-          <Icon name="arrow" size={26} />
-        </button>
-      </div>
-      <ul className="home-tips">
+      <CardTitle title="면접 꿀 TIP" open={showAll} onToggle={() => setShowAll(!showAll)} />
+      <ul className="tips-list">
         {(showAll ? tips : tips.slice(0, COUNT)).map((tip) => (
           <li key={tip.id}>
-            <button type="button" className="home-tip" aria-expanded={openId === tip.id}
+            <button type="button" className="tips-tip" aria-expanded={openId === tip.id}
               onClick={() => setOpenId(openId === tip.id ? null : tip.id)}>
               <strong>{tip.title}</strong>
               <span>{CATEGORIES[tip.category]}</span>
               {openId === tip.id && <p>{tip.content}</p>}
             </button>
-            <button type="button" className="home-bookmark" aria-pressed={saved.includes(tip.id)} aria-label={`${tip.title} 저장`}
+            <button type="button" className="tips-bookmark" aria-pressed={saved.includes(tip.id)} aria-label={`${tip.title} 저장`}
               onClick={() => toggleSaved(tip.id)}>
               <Icon name={saved.includes(tip.id) ? 'bookmark-on' : 'bookmark'} size={32} />
             </button>

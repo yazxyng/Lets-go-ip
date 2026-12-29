@@ -7,6 +7,8 @@ import Home from './pages/Home/Home.jsx'
 import Login from './pages/Login/Login.jsx'
 import My from './pages/My/My.jsx'
 import MyEdit from './pages/MyEdit/MyEdit.jsx'
+import Prepare from './pages/Prepare/Prepare.jsx'
+import PrepareTrack from './pages/Prepare/PrepareTrack.jsx'
 import Search from './pages/Search/Search.jsx'
 import SignupFlow from './pages/Signup/SignupFlow.jsx'
 import Soon from './pages/Soon/Soon.jsx'
@@ -24,7 +26,9 @@ function App() {
           <Route path="/home" element={<Home />} />
           <Route path="/search" element={<Search />} />
           <Route path="/plan" element={<Soon title="플랜" />} />
-          <Route path="/prepare" element={<Soon title="준비" />} />
+          <Route path="/prepare" element={<Prepare />} />
+          <Route path="/prepare/application" element={<PrepareTrack key="application" title="원서" />} />
+          <Route path="/prepare/interview" element={<PrepareTrack key="interview" title="면접" interview />} />
           <Route path="/my" element={<My />} />
           <Route path="/my/edit" element={<MyEdit />} />
           <Route path="/my/faq" element={<Faq />} />

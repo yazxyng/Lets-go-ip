@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { request } from '../../api.js'
 import MyCard from '../../components/MyCard/MyCard.jsx'
+import Tips from '../../components/Tips/Tips.jsx'
 import SearchBar from '../../components/SearchBar/SearchBar.jsx'
 import '../../styles/card.css'
 import './Home.css'
 import Progress from './Progress.jsx'
-import Tips from './Tips.jsx'
 import TodayPlan from './TodayPlan.jsx'
 
 async function fetchPlans(condition) {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import CardTitle from './CardTitle.jsx'
-import CheckRow from './CheckRow.jsx'
+import CardTitle from '../../components/CardTitle/CardTitle.jsx'
+import CheckRow from '../../components/CheckRow/CheckRow.jsx'
 
 const KINDS = ['원서', '면접']
 const kindOf = (card) => (card.track === 'INTERVIEW' ? '면접' : '원서')
