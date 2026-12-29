@@ -1,0 +1,26 @@
+.contact-emails {
+  display: grid;
+  gap: 8px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 24px 36px;
+  border: 3px solid var(--yellow);
+  border-radius: 28px;
+  background: #ffffff;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.contact-emails a {
+  color: var(--black);
+  text-decoration: none;
+}
+
+.contact-guide {
+  margin: 14px 0 4px;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
