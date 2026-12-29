@@ -5,9 +5,14 @@ export const getToken = () => localStorage.getItem(TOKEN_KEY)
 export const saveToken = (token) => localStorage.setItem(TOKEN_KEY, token)
 export const removeToken = () => localStorage.removeItem(TOKEN_KEY)
 
-/** 무료 서버는 한동안 안 쓰면 꺼진다. 앱을 열자마자 불러서 미리 켜 둔다. */
-export function wakeServer() {
-  fetch(`${BASE_URL}/health`).catch(() => {})
+/** 서버가 켜져 있는지 확인한다. 꺼져 있으면 이 요청이 서버를 켜고, 켜질 때까지 응답이 늦어진다. */
+export async function checkServer() {
+  try {
+    const response = await fetch(`${BASE_URL}/health`, { signal: AbortSignal.timeout(90000) })
+    return response.ok
+  } catch {
+    return false
+  }
 }
 
 // 오래 걸리는 요청 수. 하나라도 있으면 ServerNotice가 안내를 보여준다.
