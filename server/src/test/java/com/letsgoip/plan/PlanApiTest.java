@@ -7,16 +7,20 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.letsgoip.card.Card;
 import com.letsgoip.card.CardRepository;
+import com.letsgoip.card.Priority;
 import com.letsgoip.global.FixedClock;
 import com.letsgoip.global.TestUsers;
 import com.letsgoip.progress.BusyDay;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.Completion;
 import com.letsgoip.progress.CompletionRepository;
+import com.letsgoip.user.Pace;
 import com.letsgoip.user.SchoolType;
 import com.letsgoip.user.User;
 import java.time.LocalDate;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -133,6 +137,34 @@ class PlanApiTest {
         summary().andExpect(jsonPath("$.application.doneCount").value(1))
                 .andExpect(jsonPath("$.application.totalCount").value(1))
                 .andExpect(jsonPath("$.application.nextCard").isEmpty());
+    }
+
+    @Test
+    void 별은_한_개부터_시작해_필수_카드를_모두_하면_다섯_개가_된다() throws Exception {
+        User user = user(TODAY.minusDays(30), TODAY.plusDays(10));
+        summary().andExpect(jsonPath("$.stars").value(1));
+
+        List<Card> must = cardRepository.findAll().stream().filter(card -> card.getPriority() == Priority.MUST).toList();
+        must.stream().skip(1).forEach(card -> complete(user, card.getId(), TODAY.minusDays(1)));
+        summary().andExpect(jsonPath("$.stars").value(4));
+
+        complete(user, must.get(0).getId(), TODAY);
+        summary().andExpect(jsonPath("$.stars").value(5));
+    }
+
+    @Test
+    void 가볍게로_바꾸면_컨디션과_상관없이_하루_한_장이고_되돌리면_원래대로다() throws Exception {
+        User user = user(TODAY, TODAY.plusDays(60));
+        plans().andExpect(jsonPath("$.days[0].bundles", hasSize(2)));
+
+        user.changePace(Pace.LIGHT, "시험 기간");
+        plans().andExpect(jsonPath("$.days[?(@.bundles.length() > 1)]", hasSize(0)))
+                .andExpect(jsonPath("$.limitRaised").value(false));
+        mockMvc.perform(get("/plans/today?condition=NORMAL").header("X-User-Token", "test-token"))
+                .andExpect(jsonPath("$.bundles", hasSize(1)));
+
+        user.changePace(Pace.NORMAL, null);
+        plans().andExpect(jsonPath("$.days[0].bundles", hasSize(2)));
     }
 
     private User user(LocalDate startDate, LocalDate deadline) {

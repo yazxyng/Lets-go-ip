@@ -20,6 +20,8 @@ import java.util.TreeMap;
 public class Scheduler {
 
     static final int DAILY_LIMIT = 2;
+    /** 준비 상태가 가볍게일 때 */
+    static final int LIGHT_DAILY_LIMIT = 1;
     static final int MAX_BUNDLE_SIZE = 3;
     /** 마감 직전의 이 기간은 간격을 넓히지 않는다. 제출 카드가 접수 시작 전으로 당겨지면 안 되기 때문이다. */
     static final int FIXED_DAYS = 7;
@@ -28,11 +30,13 @@ public class Scheduler {
      * @param startDate   사용자가 플래너를 시작한 날
      * @param completions 카드 id별 완료 날짜
      * @param busyDays    쉬는 날
+     * @param usualLimit  평소 하루 최대 장수. 필수 카드가 넘치면 이보다 늘어날 수 있다.
      */
     public Schedule schedule(Collection<ScheduleCard> cards, LocalDate startDate, LocalDate deadline,
-                             LocalDate today, Map<Long, LocalDate> completions, Set<LocalDate> busyDays) {
+                             LocalDate today, Map<Long, LocalDate> completions, Set<LocalDate> busyDays,
+                             int usualLimit) {
         if (today.isAfter(deadline)) {
-            return new Schedule(List.of(), List.of(), DAILY_LIMIT, true);
+            return new Schedule(List.of(), List.of(), usualLimit, false, true);
         }
 
         List<Unit> units = new ArrayList<>(stretch(cards, startDate, deadline).stream()
@@ -44,15 +48,16 @@ public class Scheduler {
         List<LocalDate> days = availableDays(deadline, today, busyDays);
 
         List<Long> folded = new ArrayList<>();
-        fold(units, Priority.EXTRA, days, today, folded);
-        fold(units, Priority.SHOULD, days, today, folded);
-        merge(units, days, today);
-        int limit = DAILY_LIMIT;
+        fold(units, Priority.EXTRA, days, today, usualLimit, folded);
+        fold(units, Priority.SHOULD, days, today, usualLimit, folded);
+        merge(units, days, today, usualLimit);
+        int limit = usualLimit;
         while (!fits(units, days, today, limit)) {
             limit++;
         }
 
-        return new Schedule(place(units, days, deadline, today, limit), List.copyOf(folded), limit, false);
+        return new Schedule(place(units, days, deadline, today, limit), List.copyOf(folded), limit,
+                limit > usualLimit, false);
     }
 
     /** 카드가 시작되는 날보다 일찍 시작했으면, 시작한 날부터 카드가 나오도록 간격을 고르게 넓힌다. */
@@ -86,9 +91,10 @@ public class Scheduler {
     }
 
     /** 자리가 맞을 때까지 원래 날짜가 이른 카드부터 접는다. */
-    private void fold(List<Unit> units, Priority priority, List<LocalDate> days, LocalDate today, List<Long> folded) {
+    private void fold(List<Unit> units, Priority priority, List<LocalDate> days, LocalDate today, int limit,
+                      List<Long> folded) {
         for (Unit unit : List.copyOf(units)) {
-            if (fits(units, days, today, DAILY_LIMIT)) {
+            if (fits(units, days, today, limit)) {
                 return;
             }
             ScheduleCard card = unit.cards().get(0);
@@ -100,9 +106,9 @@ public class Scheduler {
     }
 
     /** 자리가 맞을 때까지 같은 그룹의 필수 카드를 앞에서부터 묶는다. */
-    private void merge(List<Unit> units, List<LocalDate> days, LocalDate today) {
+    private void merge(List<Unit> units, List<LocalDate> days, LocalDate today, int limit) {
         int i = 0;
-        while (i < units.size() && !fits(units, days, today, DAILY_LIMIT)) {
+        while (i < units.size() && !fits(units, days, today, limit)) {
             int next = findMergeable(units, i);
             if (next < 0) {
                 i++;

@@ -61,6 +61,25 @@ class MyPageApiTest {
                 {"name": "이서율", "region": "경기"}""")).andExpect(status().isUnauthorized());
     }
 
+    @Test
+    void 준비_상태는_평소처럼으로_시작하고_바꿀_수_있다() throws Exception {
+        me().andExpect(jsonPath("$.pace").value("NORMAL")).andExpect(jsonPath("$.paceNote").isEmpty());
+
+        send("/users/me/pace", """
+                {"pace": "LIGHT", "note": " 시험 기간 "}""").andExpect(status().isOk());
+        me().andExpect(jsonPath("$.pace").value("LIGHT")).andExpect(jsonPath("$.paceNote").value("시험 기간"));
+
+        send("/users/me/pace", """
+                {"pace": "NORMAL", "note": " "}""").andExpect(status().isOk());
+        me().andExpect(jsonPath("$.pace").value("NORMAL")).andExpect(jsonPath("$.paceNote").isEmpty());
+
+        send("/users/me/pace", """
+                {"note": "시험 기간"}""").andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("준비 상태를 골라주세요."));
+        send("/users/me/pace", """
+                {"pace": "LIGHT", "note": "%s"}""".formatted("가".repeat(21))).andExpect(status().isBadRequest());
+    }
+
     /** DB에 저장된 값을 다시 읽는다. */
     private ResultActions me() throws Exception {
         entityManager.flush();
