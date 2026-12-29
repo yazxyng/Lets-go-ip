@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { request } from '../../api.js'
+import MyCard from '../../components/MyCard/MyCard.jsx'
 import SearchBar from '../../components/SearchBar/SearchBar.jsx'
 import '../../styles/card.css'
 import './Home.css'
-import MyCard from './MyCard.jsx'
 import Progress from './Progress.jsx'
 import Tips from './Tips.jsx'
 import TodayPlan from './TodayPlan.jsx'
@@ -41,7 +41,7 @@ function Home() {
   return (
     <>
       <SearchBar />
-      {user && <MyCard user={user} summary={plans?.summary} />}
+      {user && <MyCard user={user} stars={plans?.summary.stars} to="/my" icon="arrow" label="마이페이지 보기" />}
       {plans && <TodayPlan today={plans.today} condition={plans.condition} onChangeCondition={changeCondition} onToggle={toggle} />}
       {plans && <Progress preparation={plans.summary.application} days={plans.all.days} onToggle={toggle} />}
       <Tips />

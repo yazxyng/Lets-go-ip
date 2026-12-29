@@ -1,0 +1,80 @@
+.my-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  margin-bottom: 12px;
+  color: var(--brown);
+}
+
+.my-card-title a {
+  display: flex;
+  margin-right: -4px;
+  color: inherit;
+}
+
+.my-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.my-card p {
+  margin: 0 0 8px;
+}
+
+.my-card-photo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 120px;
+  border: 3px solid var(--yellow);
+  border-radius: 12px;
+  background: var(--yellow-light);
+  color: var(--yellow);
+}
+
+.my-card-region {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.my-card-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.my-card-name span {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.my-card-goal {
+  width: fit-content;
+  padding: 4px 8px;
+  border: 1px solid var(--yellow);
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.my-card-stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+  color: #fff4a3;
+}
+
+.my-card-stars .on {
+  color: var(--yellow);
+}
+
+.my-card .my-card-stage {
+  margin: 0;
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 600;
+}

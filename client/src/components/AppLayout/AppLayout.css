@@ -85,7 +85,7 @@ body:has(.app) #root {
 }
 
 .app-nav a.active {
-  color: var(--gray);
+  color: var(--brown);
 }
 
 .app-notice {

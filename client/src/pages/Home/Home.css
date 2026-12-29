@@ -29,62 +29,6 @@
   margin-top: 14px;
 }
 
-/* 마이 */
-.home-my {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.home-my p {
-  margin: 0 0 8px;
-}
-
-.home-photo {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 90px;
-  height: 120px;
-  border: 3px solid var(--yellow);
-  border-radius: 12px;
-  background: var(--yellow-light);
-  color: var(--yellow);
-}
-
-.home-region {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.home-name {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.home-name span {
-  color: var(--gold);
-  font-size: 14px;
-}
-
-.home-goal {
-  width: fit-content;
-  padding: 4px 8px;
-  border: 1px solid var(--yellow);
-  border-radius: 12px;
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.home-my .home-state {
-  margin: 0;
-  color: var(--brown);
-  font-size: 12px;
-  font-weight: 600;
-}
-
 /* 오늘의 플랜 */
 .home-kind {
   padding: 4px 8px;
