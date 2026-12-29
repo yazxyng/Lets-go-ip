@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import CardTitle from '../../components/CardTitle/CardTitle.jsx'
 import CheckRow from '../../components/CheckRow/CheckRow.jsx'
+import MockInterview from '../../components/MockInterview/MockInterview.jsx'
 import ProgressBar from '../../components/ProgressBar/ProgressBar.jsx'
 import Tips from '../../components/Tips/Tips.jsx'
 import '../../styles/card.css'
@@ -8,7 +9,7 @@ import { cardsOf, usePlans } from '../../usePlans.js'
 
 const COUNT = 5
 
-/** 원서 준비와 면접 준비. 면접이면 면접 꿀팁도 보여준다. */
+/** 원서 준비와 면접 준비. 면접이면 모의 질문과 꿀팁도 보여준다. */
 function PrepareTrack({ title, interview = false }) {
   const { plans, toggle } = usePlans()
   const [open, setOpen] = useState(false)
@@ -29,6 +30,7 @@ function PrepareTrack({ title, interview = false }) {
         <ProgressBar label={`${title} 카드`} done={doneCount} total={cards.length} />
         {shown.map((card) => <CheckRow key={card.id} card={card} onToggle={toggle} />)}
       </section>
+      {interview && <MockInterview />}
       {interview && <Tips />}
     </>
   )
