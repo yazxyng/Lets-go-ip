@@ -1,17 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { request } from '../../api.js'
+import BirthSelect from '../../components/BirthSelect/BirthSelect.jsx'
 import CheckIcon from '../../components/CheckIcon.jsx'
 import Logo from '../../components/Logo/Logo.jsx'
-import Terms from './Terms.jsx'
+import RegionSelect from '../../components/RegionSelect/RegionSelect.jsx'
+import TermsAgree from '../../components/TermsAgree/TermsAgree.jsx'
+import { changeBirth, isTooYoung, MIN_AGE } from '../../date.js'
 import './Signup.css'
-
-const REGIONS = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북',
-  '전남', '경북', '경남', '제주']
-const MIN_AGE = 14
-const LAST_YEAR = new Date().getFullYear() - MIN_AGE
-const YEARS = Array.from({ length: 80 }, (_, i) => String(LAST_YEAR - i))
-const twoDigits = (count) => Array.from({ length: count }, (_, i) => String(i + 1).padStart(2, '0'))
 
 function findErrors(form) {
   const errors = {}
@@ -44,26 +40,13 @@ function findErrors(form) {
   return errors
 }
 
-function isTooYoung({ year, month, day }) {
-  const today = new Date()
-  return new Date(Number(year) + MIN_AGE, month - 1, day) > today
-}
-
 function Signup({ form, setForm, onNext }) {
   const [errors, setErrors] = useState({})
-  const [showTerms, setShowTerms] = useState(false)
 
   const change = (name, value) => {
-    setForm((form) => {
-      const next = { ...form, [name]: value }
-      // 2월 31일처럼 없는 날짜가 되면 날을 다시 고르게 한다.
-      if (name === 'year' || name === 'month') {
-        if (Number(next.day) > lastDay(next)) next.day = ''
-      }
-      return next
-    })
-    const errorName = ['year', 'month', 'day'].includes(name) ? 'birthDate' : name
-    setErrors((errors) => ({ ...errors, [errorName]: '' }))
+    const isBirth = ['year', 'month', 'day'].includes(name)
+    setForm((form) => (isBirth ? changeBirth(form, name, value) : { ...form, [name]: value }))
+    setErrors((errors) => ({ ...errors, [isBirth ? 'birthDate' : name]: '' }))
   }
 
   const checkLoginId = async () => {
@@ -159,27 +142,14 @@ function Signup({ form, setForm, onNext }) {
 
           <fieldset className="field">
             <legend className="field-label">생년월일</legend>
-            <div className="signup-birth">
-              <BirthSelect id="signup-birthDate" label="태어난 해" empty="년도" options={YEARS} value={form.year}
-                onChange={(value) => change('year', value)} />
-              <BirthSelect label="태어난 달" empty="월" options={twoDigits(12)} value={form.month}
-                onChange={(value) => change('month', value)} />
-              <BirthSelect label="태어난 날" empty="일" options={twoDigits(lastDay(form))} value={form.day}
-                onChange={(value) => change('day', value)} />
-            </div>
+            <BirthSelect id="signup-birthDate" value={form} onChange={change} describedBy="signup-birthDate-message" />
             {message('birthDate')}
           </fieldset>
 
           <div className="field">
             <label className="field-label" htmlFor="signup-region">거주 지역</label>
-            <div className="field-box signup-region">
-              <select id="signup-region" className={form.region ? '' : 'empty'} value={form.region}
-                onChange={(e) => change('region', e.target.value)} aria-describedby="signup-region-message">
-                <option value="" disabled>거주 지역을 선택해주세요</option>
-                {REGIONS.map((region) => <option key={region}>{region}</option>)}
-              </select>
-              <ArrowIcon />
-            </div>
+            <RegionSelect id="signup-region" value={form.region} onChange={(value) => change('region', value)}
+              describedBy="signup-region-message" />
             {message('region')}
           </div>
 
@@ -193,20 +163,7 @@ function Signup({ form, setForm, onNext }) {
             {message('email', emailChecked && '쓸 수 있는 이메일이에요.')}
           </div>
 
-          <div className="signup-terms">
-            <span className="signup-terms-title">필수 약관 동의</span>
-            <button type="button" className="signup-terms-info" aria-label="약관 내용 보기" onClick={() => setShowTerms(true)}>
-              i
-            </button>
-            <button type="button" className={form.termsAgreed === false ? 'small-button on' : 'small-button'}
-              aria-pressed={form.termsAgreed === false} onClick={() => change('termsAgreed', false)}>
-              비동의
-            </button>
-            <button id="signup-termsAgreed" type="button" className={form.termsAgreed ? 'small-button on' : 'small-button'}
-              aria-pressed={form.termsAgreed === true} onClick={() => change('termsAgreed', true)}>
-              동의
-            </button>
-          </div>
+          <TermsAgree id="signup-termsAgreed" agreed={form.termsAgreed} onChange={(value) => change('termsAgreed', value)} />
           {message('termsAgreed')}
         </div>
         <button className="big-button blue signup-button">회원가입하기</button>
@@ -214,33 +171,7 @@ function Signup({ form, setForm, onNext }) {
           이미 계정이 있나요? <Link to="/login">로그인하기</Link>
         </div>
       </form>
-      {showTerms && <Terms onClose={() => setShowTerms(false)} />}
     </main>
-  )
-}
-
-function lastDay({ year, month }) {
-  return month ? new Date(Number(year) || 2000, Number(month), 0).getDate() : 31
-}
-
-function BirthSelect({ id, label, empty, options, value, onChange }) {
-  return (
-    <span className="signup-birth-select">
-      <select id={id} aria-label={label} aria-describedby="signup-birthDate-message" value={value}
-        onChange={(e) => onChange(e.target.value)}>
-        <option value="" disabled>{empty}</option>
-        {options.map((option) => <option key={option}>{option}</option>)}
-      </select>
-      <ArrowIcon />
-    </span>
-  )
-}
-
-function ArrowIcon() {
-  return (
-    <svg className="signup-arrow" viewBox="0 0 14 14" aria-hidden="true">
-      <path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   )
 }
 

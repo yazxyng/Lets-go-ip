@@ -1,0 +1,27 @@
+/* 생년월일 */
+.birth {
+  display: flex;
+  gap: 8px;
+}
+
+.birth-select {
+  position: relative;
+  color: var(--yellow-dark);
+}
+
+.birth-select select {
+  height: 32px;
+  padding: 0 32px 0 12px;
+  border: none;
+  border-radius: 16px;
+  appearance: none;
+  background: var(--yellow-light);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.birth-select .select-arrow {
+  position: absolute;
+  top: 9px;
+  right: 12px;
+}

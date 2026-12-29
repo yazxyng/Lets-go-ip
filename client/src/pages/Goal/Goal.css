@@ -23,38 +23,6 @@
   font-weight: 700;
 }
 
-/* 학교 검색 결과 */
-.goal-results {
-  margin: 8px 0 0;
-  padding: 6px;
-  border: 3px solid var(--yellow-light);
-  border-radius: 24px;
-  list-style: none;
-}
-
-.goal-results button {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  padding: 12px 14px;
-  border: none;
-  border-radius: 18px;
-  background: none;
-  font-size: 14px;
-  font-weight: 600;
-  text-align: left;
-}
-
-.goal-results button:hover {
-  background: var(--yellow-light);
-}
-
-.goal-results span {
-  flex: none;
-  color: var(--gray);
-}
-
 /* 마이스터고 / 특성화고 */
 .goal-types {
   display: flex;

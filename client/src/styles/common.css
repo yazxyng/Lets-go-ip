@@ -105,6 +105,14 @@ body:has(.gradient-page) #root {
   color: var(--gray-light);
 }
 
+/* 고르는 칸의 화살표 */
+.select-arrow {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
 /* 작은 알약 버튼 (중복 확인, 동의) */
 .small-button {
   flex: none;
