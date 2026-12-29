@@ -11,7 +11,7 @@ const CARDS = [1, 2]
 const MORE_CARDS = [3, 4, 5]
 
 /** 내 플랜 관리. 누르면 바로 저장한다. */
-function PlanSetting() {
+function PlanSetting({ onChangePeriod }) {
   const { user, setUser, notify, onError } = useOutletContext()
   const [saving, setSaving] = useState(false)
 
@@ -51,7 +51,7 @@ function PlanSetting() {
           {MORE_CARDS.map((count) => <option key={count} value={count}>{count}장</option>)}
         </select>
       </div>
-      <SpecialDays deadline={user.deadline} />
+      <SpecialDays deadline={user.deadline} onChange={onChangePeriod} />
     </section>
   )
 }

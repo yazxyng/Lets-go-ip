@@ -41,7 +41,7 @@ function Home() {
   return (
     <>
       <SearchBar />
-      {user && <MyCard user={user} photo={photo} stars={plans?.summary.stars} to="/my" icon="arrow" label="마이페이지 보기" />}
+      {user && <MyCard user={user} photo={photo} summary={plans?.summary} to="/my" icon="arrow" label="마이페이지 보기" />}
       {plans && <TodayPlan today={plans.today} condition={plans.condition} onChangeCondition={changeCondition} onToggle={toggle} />}
       {plans && <Progress preparation={plans.summary.application} days={plans.all.days} onToggle={toggle} />}
       <Tips />

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { request } from '../../api.js'
 import MyCard from '../../components/MyCard/MyCard.jsx'
@@ -11,25 +11,27 @@ import PlanSetting from './PlanSetting.jsx'
 
 function My() {
   const { user, photo, notify, onError } = useOutletContext()
-  const [stars, setStars] = useState()
+  const [summary, setSummary] = useState()
   const [counts, setCounts] = useState({})
 
+  const loadSummary = useCallback(() => request('GET', '/plans/summary').then(setSummary).catch(onError), [onError])
+
   useEffect(() => {
-    request('GET', '/plans/summary').then((summary) => setStars(summary.stars)).catch(onError)
+    loadSummary()
     Promise.all([request('GET', '/saved-schools'), request('GET', '/grades')])
       .then(([schools, semesters]) => setCounts({
         schools: schools.length,
         grades: semesters.reduce((sum, semester) => sum + semester.grades.length, 0),
       }))
       .catch(onError)
-  }, [onError])
+  }, [loadSummary, onError])
 
   if (!user) return null
 
   return (
     <>
       <SearchBar />
-      <MyCard user={user} photo={photo} stars={stars} to="/my/edit" icon="edit" label="정보 수정" />
+      <MyCard user={user} photo={photo} summary={summary} to="/my/edit" icon="edit" label="정보 수정" />
 
       <section className="card">
         <h2>보관함</h2>
@@ -44,7 +46,7 @@ function My() {
         </div>
       </section>
 
-      <PlanSetting />
+      <PlanSetting onChangePeriod={loadSummary} />
 
       <section className="card">
         <h2>알림 및 이용 지원</h2>

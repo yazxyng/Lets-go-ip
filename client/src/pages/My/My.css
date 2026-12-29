@@ -71,35 +71,126 @@
   transform: rotate(180deg);
 }
 
-.my-days {
-  margin-top: 12px;
-  padding: 14px 16px;
-  border: 3px solid var(--yellow-light);
-  border-radius: 24px;
-  background: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
+/* 이름이 길면 줄인다. */
+.my-period > span {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.my-days p {
-  margin: 0 0 12px;
-  color: var(--gray);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
+/* 등록한 특수 일정 */
 .my-day {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.my-day strong {
+  overflow-wrap: anywhere;
+}
+
+.my-day p {
+  margin: 4px 0 0;
+  color: var(--gray);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.my-day .my-pill {
+  flex: none;
+}
+
+/* 특수 일정 적는 칸 */
+.my-days {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 24px 16px;
+  border-radius: 24px;
+  background: var(--yellow-light);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.my-days-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.my-days-row.top {
+  align-items: flex-start;
+}
+
+.my-days-row > :first-child {
+  flex: none;
+}
+
+.my-days-pill {
+  min-width: 0;
+  height: 28px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 14px;
+  background: var(--yellow);
+  color: var(--brown);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input.my-days-pill {
+  width: 160px;
+}
+
+input.my-days-pill::placeholder {
+  color: var(--gold);
+}
+
+.my-days-add {
+  align-self: center;
+  height: 34px;
+  padding: 0 24px;
+  border-radius: 17px;
+}
+
+.my-load {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 8px;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.my-load:last-child {
+  margin-bottom: 0;
+}
+
+.my-load input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 3px solid var(--brown);
+  border-radius: 50%;
+  appearance: none;
+  background: #ffffff;
+}
+
+.my-load input:checked {
+  background: var(--yellow);
 }
 
 .my-dates {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 12px;
 }
 
 .my-dates input {
@@ -107,7 +198,7 @@
   min-width: 0;
   height: 36px;
   padding: 0 8px;
-  border: 2px solid var(--yellow-light);
+  border: 2px solid var(--yellow);
   border-radius: 12px;
   background: #ffffff;
   font-size: 13px;
