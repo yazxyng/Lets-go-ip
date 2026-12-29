@@ -6,8 +6,9 @@ import java.time.LocalDate;
  * 홈과 마이페이지의 준비 요약. 남은 개수를 앞세우지 않도록 한 것과 다음 카드를 준다.
  *
  * @param stars 필수 카드를 해낸 만큼 채우는 별. 1~5개이고, 필수 카드를 모두 하면 5개다.
+ * @param specialPeriod 오늘이 들어 있는 특수 일정의 이름. 없으면 null
  */
-public record SummaryResponse(LocalDate today, LocalDate deadline, int stars, Preparation application, Preparation interview) {
+public record SummaryResponse(LocalDate today, LocalDate deadline, int stars, String specialPeriod, Preparation application, Preparation interview) {
 
     /**
      * @param doneCount  지금까지 완료한 카드 수

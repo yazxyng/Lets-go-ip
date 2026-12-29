@@ -30,6 +30,9 @@ import com.letsgoip.progress.Completion;
 import com.letsgoip.progress.CompletionRepository;
 import com.letsgoip.saved.SavedSchool;
 import com.letsgoip.saved.SavedSchoolRepository;
+import com.letsgoip.special.SpecialPeriod;
+import com.letsgoip.special.SpecialPeriodRepository;
+import com.letsgoip.special.SpecialPeriodRequest;
 import com.letsgoip.user.User;
 import com.letsgoip.user.UserRepository;
 import jakarta.persistence.EntityManager;
@@ -65,6 +68,8 @@ class AccountRecoveryApiTest {
     CompletionRepository completionRepository;
     @Autowired
     BusyDayRepository busyDayRepository;
+    @Autowired
+    SpecialPeriodRepository periodRepository;
     @Autowired
     NoteRepository noteRepository;
     @Autowired
@@ -153,6 +158,7 @@ class AccountRecoveryApiTest {
         assertThat(userRepository.findAll()).extracting(User::getLoginId).containsExactly("other_1");
         assertThat(completionRepository.count()).isEqualTo(1);
         assertThat(busyDayRepository.count()).isEqualTo(1);
+        assertThat(periodRepository.count()).isEqualTo(1);
         assertThat(noteRepository.count()).isEqualTo(1);
         assertThat(savedSchoolRepository.count()).isEqualTo(1);
         assertThat(gradeRepository.count()).isEqualTo(1);
@@ -167,6 +173,7 @@ class AccountRecoveryApiTest {
         Card card = cardRepository.findById(1L).orElseThrow();
         completionRepository.save(new Completion(user, card, TODAY));
         busyDayRepository.save(new BusyDay(user, TODAY));
+        periodRepository.save(new SpecialPeriod(user, new SpecialPeriodRequest("시험 기간", TODAY, TODAY, 0)));
         noteRepository.save(new Note(user, card, "메모"));
         savedSchoolRepository.save(new SavedSchool(user, 1L));
         gradeRepository.save(new Grade(user, new GradeRequest(2, 1, "수학", Achievement.A, 93)));
