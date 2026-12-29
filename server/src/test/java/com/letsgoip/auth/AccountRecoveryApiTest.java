@@ -22,6 +22,8 @@ import com.letsgoip.inquiry.InquiryRepository;
 import com.letsgoip.inquiry.InquiryType;
 import com.letsgoip.note.Note;
 import com.letsgoip.note.NoteRepository;
+import com.letsgoip.photo.UserPhoto;
+import com.letsgoip.photo.UserPhotoRepository;
 import com.letsgoip.progress.BusyDay;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.Completion;
@@ -73,6 +75,8 @@ class AccountRecoveryApiTest {
     GradeRepository gradeRepository;
     @Autowired
     InquiryRepository inquiryRepository;
+    @Autowired
+    UserPhotoRepository photoRepository;
     @Autowired
     EntityManager entityManager;
 
@@ -153,6 +157,7 @@ class AccountRecoveryApiTest {
         assertThat(savedSchoolRepository.count()).isEqualTo(1);
         assertThat(gradeRepository.count()).isEqualTo(1);
         assertThat(inquiryRepository.count()).isEqualTo(1);
+        assertThat(photoRepository.count()).isEqualTo(1);
         assertThat(sessionRepository.count()).isEqualTo(1);
         me(token).andExpect(status().isUnauthorized());
         signup("minji_07").andExpect(status().isCreated());
@@ -166,6 +171,7 @@ class AccountRecoveryApiTest {
         savedSchoolRepository.save(new SavedSchool(user, 1L));
         gradeRepository.save(new Grade(user, new GradeRequest(2, 1, "수학", Achievement.A, 93)));
         inquiryRepository.save(new Inquiry(user, InquiryType.QUESTION, null, "문의", TODAY));
+        photoRepository.save(new UserPhoto(user.getId(), new byte[]{1}));
     }
 
     private ResultActions signup(String loginId) throws Exception {
