@@ -32,3 +32,22 @@ export function changeBirth(form, name, value) {
 export function isTooYoung({ year, month, day }) {
   return new Date(Number(year) + MIN_AGE, month - 1, day) > new Date()
 }
+
+/** 날짜를 며칠 옮긴다. 예: addDays('2026-12-31', 1) → 2027-01-01 */
+export const addDays = (date, days) => new Date(Date.parse(date) + days * 86400000).toISOString().slice(0, 10)
+
+/** 달을 옮긴다. 예: addMonths('2026-12', 1) → 2027-01 */
+export function addMonths(month, count) {
+  const [year, number] = month.split('-').map(Number)
+  return new Date(Date.UTC(year, number - 1 + count, 1)).toISOString().slice(0, 7)
+}
+
+/** 달력에 놓을 날짜. 일요일부터 토요일까지 채우려고 앞뒤 달의 날짜도 넣는다. */
+export function calendarDays(month) {
+  const first = `${month}-01`
+  const last = addDays(`${addMonths(month, 1)}-01`, -1)
+  const start = addDays(first, -new Date(first).getUTCDay())
+  const end = addDays(last, 6 - new Date(last).getUTCDay())
+  const count = (Date.parse(end) - Date.parse(start)) / 86400000 + 1
+  return Array.from({ length: count }, (_, i) => addDays(start, i))
+}
