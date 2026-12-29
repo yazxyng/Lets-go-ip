@@ -1,0 +1,15 @@
+.back-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 4px 0 10px;
+  border-bottom: 2px solid var(--yellow);
+}
+
+.back-title a {
+  display: flex;
+  margin-right: -4px;
+  color: var(--gold);
+  transform: rotate(180deg);
+}

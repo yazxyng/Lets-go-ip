@@ -1,0 +1,61 @@
+/* 약관 동의 */
+.terms-agree {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.terms-agree-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.terms-agree-info {
+  width: 16px;
+  height: 16px;
+  margin-right: auto;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 16px;
+}
+
+/* 약관 내용 창 */
+.terms {
+  width: calc(100% - 40px);
+  max-width: 390px;
+  padding: 28px 24px 24px;
+  border: 3px solid var(--yellow);
+  border-radius: 32px;
+  color: var(--black);
+}
+
+.terms::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.terms h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.terms dt {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.terms dd {
+  margin: 2px 0 12px;
+}
+
+.terms dd,
+.terms p {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.6;
+}

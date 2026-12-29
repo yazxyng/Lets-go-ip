@@ -13,3 +13,22 @@ export function age(birthDate) {
   const years = Number(now.slice(0, 4)) - Number(birthDate.slice(0, 4))
   return now.slice(5) < birthDate.slice(5) ? years - 1 : years
 }
+
+/** 가입할 수 있는 만 나이 */
+export const MIN_AGE = 14
+
+/** 그 달의 마지막 날. 아직 달을 고르지 않았으면 31 */
+export function lastDay({ year, month }) {
+  return month ? new Date(Number(year) || 2000, Number(month), 0).getDate() : 31
+}
+
+/** 생년월일의 한 칸을 바꾼다. 2월 31일처럼 없는 날짜가 되면 날을 다시 고르게 한다. */
+export function changeBirth(form, name, value) {
+  const next = { ...form, [name]: value }
+  if (Number(next.day) > lastDay(next)) next.day = ''
+  return next
+}
+
+export function isTooYoung({ year, month, day }) {
+  return new Date(Number(year) + MIN_AGE, month - 1, day) > new Date()
+}

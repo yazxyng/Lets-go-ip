@@ -1,0 +1,44 @@
+.card.edit {
+  padding: 32px 24px;
+  border-radius: 50px;
+}
+
+.edit-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.edit-title button {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.edit-title .check {
+  width: 24px;
+  height: 24px;
+}
+
+.edit-line {
+  width: 96px;
+  height: 2px;
+  margin: 24px auto;
+  border: none;
+  background: var(--yellow);
+}
+
+/* 바로 위 칸에 붙는 칸 (학과, 학교 안내) */
+.edit-close {
+  margin-top: -8px;
+}
+
+.edit-current {
+  margin-top: 24px;
+}
+
+.edit-save {
+  margin-top: 24px;
+}

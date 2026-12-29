@@ -14,7 +14,7 @@ const MENUS = [
   { path: '/my', icon: 'my', label: '마이' },
 ]
 
-/** 로그인한 뒤의 화면이 같이 쓰는 위쪽 바와 아래 메뉴. 화면에서는 useOutletContext()로 user, notify, onError를 쓴다. */
+/** 로그인한 뒤의 화면이 같이 쓰는 위쪽 바와 아래 메뉴. 화면에서는 useOutletContext()로 user, setUser, notify, onError를 쓴다. */
 function AppLayout() {
   const navigate = useNavigate()
   const [user, setUser] = useState(null)
@@ -54,7 +54,7 @@ function AppLayout() {
       </header>
 
       <main className="app-main">
-        <Outlet context={{ user, notify, onError }} />
+        <Outlet context={{ user, setUser, notify, onError }} />
       </main>
 
       <div className="app-bottom">

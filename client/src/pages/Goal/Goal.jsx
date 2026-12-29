@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
-import { request } from '../../api.js'
+import { useState } from 'react'
 import Logo from '../../components/Logo/Logo.jsx'
+import SchoolSearch from '../../components/SchoolSearch/SchoolSearch.jsx'
 import { today } from '../../date.js'
 import './Goal.css'
 
@@ -65,7 +65,7 @@ function Goal({ onBack, onSubmit }) {
               </div>
             </fieldset>
           ) : (
-            <SchoolSearch school={school} onChoose={chooseSchool} />
+            <SchoolSearch id="goal-school" label="목표 학교" school={school} onChoose={chooseSchool} />
           )}
           <button type="button" className="goal-link" onClick={() => { setUndecided(!undecided); setError('') }}>
             {undecided ? '학교를 검색할래요' : '아직 못 정했어요'}
@@ -99,67 +99,6 @@ function Goal({ onBack, onSubmit }) {
         <button type="button" className="goal-link goal-back" onClick={onBack} disabled={sending}>이전으로</button>
       </form>
     </main>
-  )
-}
-
-function SchoolSearch({ school, onChoose }) {
-  const [keyword, setKeyword] = useState(school?.name ?? '')
-  const [results, setResults] = useState([])
-  const [message, setMessage] = useState('')
-
-  useEffect(() => {
-    if (!keyword.trim() || keyword === school?.name) return undefined
-    let ignore = false
-    // 글자를 다 칠 때까지 잠깐 기다렸다가 한 번만 찾는다.
-    const timer = setTimeout(async () => {
-      try {
-        const { schools } = await request('GET', `/schools?size=5&keyword=${encodeURIComponent(keyword)}`)
-        if (ignore) return
-        setResults(schools)
-        setMessage(schools.length ? '' : '찾는 학교가 없어요. 이름을 조금만 적어보세요.')
-      } catch (e) {
-        if (!ignore) setMessage(e.message)
-      }
-    }, 300)
-    return () => {
-      ignore = true
-      clearTimeout(timer)
-    }
-  }, [keyword, school])
-
-  const type = (value) => {
-    setKeyword(value)
-    setResults([])
-    setMessage('')
-    if (school) onChoose(null)
-  }
-
-  const choose = (school) => {
-    setKeyword(school.name)
-    setResults([])
-    onChoose(school)
-  }
-
-  return (
-    <div className="field goal-search">
-      <label className="field-label" htmlFor="goal-school">목표 학교</label>
-      <div className="field-box">
-        <input id="goal-school" placeholder="학교 이름이나 학과를 검색해주세요" autoComplete="off" value={keyword}
-          onChange={(e) => type(e.target.value)} />
-      </div>
-      {results.length > 0 && (
-        <ul className="goal-results">
-          {results.map((school) => (
-            <li key={school.id}>
-              <button type="button" onClick={() => choose(school)}>
-                {school.name}<span>{school.region}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <p className="message" aria-live="polite">{message}</p>
-    </div>
   )
 }
 

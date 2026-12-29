@@ -1,0 +1,178 @@
+/* 보관함 */
+.my-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.my-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 87px;
+  padding: 0;
+  border: 3px solid var(--yellow);
+  border-radius: 24px;
+  background: var(--yellow-light);
+  color: var(--brown);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.my-box strong {
+  color: var(--black);
+  font-size: 18px;
+}
+
+/* 내 플랜 관리 */
+.my-setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.my-setting > span {
+  margin-right: 8px;
+}
+
+.my-pill {
+  height: 26px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 13px;
+  appearance: none;
+  background: var(--yellow-light);
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.my-pill.on {
+  background: var(--yellow);
+  color: var(--brown);
+}
+
+.my-period {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.my-period.open .select-arrow {
+  transform: rotate(180deg);
+}
+
+.my-days {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 3px solid var(--yellow-light);
+  border-radius: 24px;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.my-days p {
+  margin: 0 0 12px;
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.my-day {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.my-dates {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.my-dates input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  border: 2px solid var(--yellow-light);
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+/* 알림 및 이용 지원 */
+.my-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 26px;
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--black);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* 로그아웃, 회원 탈퇴 */
+.my-account {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.my-account > button,
+.my-withdrawal-button {
+  padding: 6px;
+  border: none;
+  background: none;
+  color: var(--gray);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.my-withdrawal {
+  width: calc(100% - 40px);
+  max-width: 390px;
+  padding: 28px 24px 20px;
+  border: 3px solid var(--yellow);
+  border-radius: 32px;
+  color: var(--black);
+}
+
+.my-withdrawal::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.my-withdrawal h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.my-withdrawal p:not(.message) {
+  margin: 0 0 20px;
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.my-withdrawal-button {
+  display: block;
+  margin: 12px auto 0;
+}

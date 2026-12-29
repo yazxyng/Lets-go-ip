@@ -1,0 +1,31 @@
+/* 학교 검색 결과 */
+.school-search-results {
+  margin: 8px 0 0;
+  padding: 6px;
+  border: 3px solid var(--yellow-light);
+  border-radius: 24px;
+  list-style: none;
+}
+
+.school-search-results button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 18px;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.school-search-results button:hover {
+  background: var(--yellow-light);
+}
+
+.school-search-results span {
+  flex: none;
+  color: var(--gray);
+}

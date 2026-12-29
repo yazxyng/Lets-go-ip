@@ -75,7 +75,7 @@ delete from app.reviews where id = 1;
 욕설, 광고, 이름·연락처, 실제 면접 문제가 들어 있으면 공개하지 않습니다.
 
 ## 오류 제보와 문의 처리하기
-마이페이지에서 보낸 내용도 Neon의 **SQL Editor**에서 봅니다. 답은 가입한 이메일로 보냅니다.
+지금 화면은 팀 이메일로 문의를 받습니다. `POST /inquiries`로 받은 내용은 Neon의 **SQL Editor**에서 보고, 답은 가입한 이메일로 보냅니다.
 ```sql
 -- 확인을 기다리는 제보와 문의
 select i.id, i.type, i.school_name, i.content, i.created_date, u.email
@@ -104,9 +104,10 @@ update app.inquiries set resolved = true where id = 1;
 - [x] 저장한 학교, 학교별 디데이
 - [x] 성적 기록장
 - [x] 서버 배포
-- [x] 이름·지역 수정, 준비 상태, 오류 제보·문의, 자주 묻는 질문 API
+- [x] 정보 수정, 하루 권장 카드 수, 오류 제보·문의, 자주 묻는 질문 API
 - [x] 시작, 로그인, 회원가입 화면
-- [ ] 홈, 학교찾기, 플래너, 마이페이지 화면
+- [x] 홈, 학교찾기, 마이페이지 화면
+- [ ] 플래너, 준비 화면
 
 ## 데이터 출처
 - 학교 정보: [교육부 하이파이브 특성화고·마이스터고 학교현황](https://www.data.go.kr/data/15174574/fileData.do) (공공데이터포털, 2026년 12월 27일 내려받음)

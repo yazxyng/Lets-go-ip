@@ -1,0 +1,17 @@
+/* 거주 지역 */
+.region-select {
+  position: relative;
+  padding: 0;
+}
+
+.region-select select {
+  padding: 0 48px 0 24px;
+  border-radius: 24px;
+  appearance: none;
+}
+
+.region-select .select-arrow {
+  position: absolute;
+  right: 26px;
+  color: var(--gray-light);
+}

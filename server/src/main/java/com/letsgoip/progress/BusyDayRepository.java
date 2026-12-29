@@ -12,6 +12,8 @@ public interface BusyDayRepository extends JpaRepository<BusyDay, Long> {
 
     boolean existsByUserIdAndDate(Long userId, LocalDate date);
 
+    void deleteByUserIdAndDateBetween(Long userId, LocalDate from, LocalDate to);
+
     void deleteByUserIdAndDate(Long userId, LocalDate date);
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)

@@ -19,6 +19,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class User {
 
+    static final int DEFAULT_DAILY_CARDS = 2;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -61,12 +63,12 @@ public class User {
     @Column(nullable = false)
     private LocalDate deadline;
 
-    /** 준비 상태. 이 기능을 넣기 전에 가입했거나 고른 적이 없으면 null */
+    /** 현재 준비 상태. 고른 적이 없으면 null */
     @Enumerated(EnumType.STRING)
-    private Pace pace;
+    private Stage stage;
 
-    /** 준비 상태를 고른 이유. 쓰지 않았으면 null */
-    private String paceNote;
+    /** 하루 권장 카드 수. 고른 적이 없으면 null */
+    private Integer dailyCards;
 
     public User(String loginId, String passwordHash, SchoolType schoolType, Long schoolId, String department,
                 LocalDate startDate, LocalDate deadline) {
@@ -88,18 +90,25 @@ public class User {
         this.termsAgreedDate = termsAgreedDate;
     }
 
-    public void changeNameAndRegion(String name, String region) {
+    public void changeAccount(String loginId, String name, LocalDate birthDate, String region, String email) {
+        this.loginId = loginId;
         this.name = name;
+        this.birthDate = birthDate;
         this.region = region;
+        this.email = email;
     }
 
-    public Pace getPace() {
-        return pace == null ? Pace.NORMAL : pace;
+    public Stage getStage() {
+        return stage == null ? Stage.BEFORE_START : stage;
     }
 
-    public void changePace(Pace pace, String paceNote) {
-        this.pace = pace;
-        this.paceNote = paceNote;
+    public int getDailyCards() {
+        return dailyCards == null ? DEFAULT_DAILY_CARDS : dailyCards;
+    }
+
+    public void changePlanSetting(Stage stage, int dailyCards) {
+        this.stage = stage;
+        this.dailyCards = dailyCards;
     }
 
     public void changePassword(String passwordHash) {

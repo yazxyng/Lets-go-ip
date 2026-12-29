@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -38,6 +39,22 @@ public class ProgressController {
     public void addBusyDay(@RequestAttribute(TokenInterceptor.USER) User user,
                            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         progressService.addBusyDay(user, date);
+    }
+
+    @Operation(summary = "쉬는 날 여러 날 지정", description = "시험 기간처럼 이어진 날을 한 번에 넣는다. from과 to도 들어간다.")
+    @PutMapping("/busy-days")
+    public void addBusyDays(@RequestAttribute(TokenInterceptor.USER) User user,
+                            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+                            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
+        progressService.addBusyDays(user, from, to);
+    }
+
+    @Operation(summary = "쉬는 날 여러 날 해제")
+    @DeleteMapping("/busy-days")
+    public void removeBusyDays(@RequestAttribute(TokenInterceptor.USER) User user,
+                               @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+                               @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
+        progressService.removeBusyDays(user, from, to);
     }
 
     @Operation(summary = "쉬는 날 해제")

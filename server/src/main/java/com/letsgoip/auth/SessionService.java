@@ -54,6 +54,12 @@ public class SessionService {
         sessionRepository.deleteAllByUserId(user.getId());
     }
 
+    /** 지금 쓰는 기기만 남기고 로그아웃한다. */
+    @Transactional
+    public void removeOthers(User user, String token) {
+        sessionRepository.deleteByUserIdAndTokenHashNot(user.getId(), hash(token));
+    }
+
     public static String hash(String token) {
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8));
