@@ -24,6 +24,7 @@ lets-go-ip/
 ├── client/src/
 │   ├── pages/        # 화면마다 폴더 하나 (Login/Login.jsx, Login.css)
 │   ├── components/   # 여러 화면에서 쓰는 조각
+│   ├── img/icons/    # 아이콘 svg. Icon 컴포넌트에서 파일 이름으로 쓴다
 │   ├── styles/       # 여러 화면에서 쓰는 버튼, 입력칸 모양
 │   ├── index.css     # 색, 글꼴, PC 바깥 배경
 │   └── api.js        # 서버 요청, 로그인 토큰
@@ -103,6 +104,7 @@ lets-go-ip/
 ## 화면 규칙
 - 휴대폰 너비로만 만들고 PC에서는 가운데에 보여준다. (최대 430px, 바깥은 베이지)
 - 그라데이션 배경은 PC에서도 끊기지 않게 양옆 끝까지 이어서 칠한다. (`common.css`의 `.gradient-page` 사용)
+- 로그인한 뒤의 화면은 `AppLayout` 안에 넣는다. 아래 메뉴는 휴대폰 너비로 화면 맨 아래에 고정한다.
 - css는 화면 폴더 안에 두고, 클래스 이름은 화면 이름으로 시작한다. (`.login-input`)
 - 색은 `index.css`의 변수를 쓴다.
 

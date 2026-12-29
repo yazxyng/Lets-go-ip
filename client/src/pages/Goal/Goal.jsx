@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { request } from '../../api.js'
 import Logo from '../../components/Logo/Logo.jsx'
+import { today } from '../../date.js'
 import './Goal.css'
 
 const TYPES = [
   { value: 'MEISTER', label: '마이스터고' },
   { value: 'SPECIALIZED', label: '특성화고' },
 ]
-const today = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date())
 
 /** 플래너가 일정을 만들 때 쓰는 목표 학교와 원서 마감일 */
 function Goal({ onBack, onSubmit }) {

@@ -1,0 +1,40 @@
+/* 로고는 시작 화면과 같은 자리에 둔다. */
+.server-gate {
+  padding-top: 222px;
+}
+
+.server-gate-text {
+  margin-top: 56px;
+  text-align: center;
+}
+
+.server-gate-text strong {
+  display: block;
+  color: var(--blue);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.server-gate-text p {
+  margin: 8px 0 0;
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.server-gate-spinner {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 20px;
+  border: 6px solid #ffffff;
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: server-gate-spin 1s linear infinite;
+}
+
+@keyframes server-gate-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

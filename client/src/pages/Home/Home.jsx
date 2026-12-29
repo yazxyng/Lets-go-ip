@@ -1,43 +1,51 @@
 import { useEffect, useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
-import { getToken, removeToken, request } from '../../api.js'
-import Logo from '../../components/Logo/Logo.jsx'
+import { useOutletContext } from 'react-router-dom'
+import { request } from '../../api.js'
+import SearchBar from '../../components/SearchBar/SearchBar.jsx'
+import '../../styles/card.css'
 import './Home.css'
+import MyCard from './MyCard.jsx'
+import Progress from './Progress.jsx'
+import Tips from './Tips.jsx'
+import TodayPlan from './TodayPlan.jsx'
 
-/** 홈 디자인이 나오기 전까지 로그인됐는지 확인하는 임시 화면 */
+async function fetchPlans(condition) {
+  const [today, summary, all] = await Promise.all([
+    request('GET', `/plans/today?condition=${condition}`),
+    request('GET', '/plans/summary'),
+    request('GET', '/plans'),
+  ])
+  return { condition, today, summary, all }
+}
+
 function Home() {
-  const navigate = useNavigate()
-  const [message, setMessage] = useState('불러오고 있어요.')
+  const { user, onError } = useOutletContext()
+  const [plans, setPlans] = useState(null)
 
   useEffect(() => {
-    if (!getToken()) return
-    request('GET', '/users/me')
-      .then((user) => setMessage(`${user.name ?? user.loginId}님, 반가워요!`))
-      .catch((e) => {
-        if (e.status === 401) {
-          removeToken()
-          navigate('/', { replace: true })
-        } else {
-          setMessage(e.message)
-        }
-      })
-  }, [navigate])
+    fetchPlans('NORMAL').then(setPlans).catch(onError)
+  }, [onError])
 
-  if (!getToken()) return <Navigate to="/" replace />
+  const changeCondition = (condition) => fetchPlans(condition).then(setPlans).catch(onError)
 
-  const logout = async () => {
-    // 서버에 닿지 않아도 이 기기에서는 로그아웃한다.
-    await request('POST', '/auth/logout').catch(() => {})
-    removeToken()
-    navigate('/', { replace: true })
+  /** 완료하거나 취소하면 일정이 다시 짜이므로 새로 불러온다. */
+  const toggle = async (card) => {
+    try {
+      await request(card.done ? 'DELETE' : 'PUT', `/cards/${card.id}/completion`)
+      setPlans(await fetchPlans(plans.condition))
+    } catch (e) {
+      onError(e)
+    }
   }
 
   return (
-    <main className="gradient-page home">
-      <Logo />
-      <p className="home-message">{message}</p>
-      <button type="button" className="big-button yellow" onClick={logout}>로그아웃</button>
-    </main>
+    <>
+      <SearchBar />
+      {user && <MyCard user={user} summary={plans?.summary} />}
+      {plans && <TodayPlan today={plans.today} condition={plans.condition} onChangeCondition={changeCondition} onToggle={toggle} />}
+      {plans && <Progress preparation={plans.summary.application} days={plans.all.days} onToggle={toggle} />}
+      <Tips />
+    </>
   )
 }
 

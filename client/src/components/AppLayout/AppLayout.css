@@ -1,0 +1,105 @@
+/* 연한 노랑에서 흰색으로 이어지는 배경. PC에서도 양옆 끝까지 칠한다. */
+body:has(.app) {
+  background: linear-gradient(#fff7c7, #fffefa);
+}
+
+body:has(.app) #root {
+  background: none;
+}
+
+/* 아래 여백은 고정된 메뉴에 마지막 내용이 가려지지 않게 한다. */
+.app {
+  min-height: 100dvh;
+  padding-bottom: 102px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 64px;
+  padding: 0 38px 0 40px;
+  background: var(--yellow);
+  color: var(--brown);
+}
+
+.app-header a {
+  margin-right: auto;
+}
+
+.app-header img {
+  display: block;
+}
+
+.app-header button {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.app-dday {
+  padding: 5px 9px;
+  border: 2px solid var(--brown);
+  border-radius: 13px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 20px 0;
+}
+
+/* 휴대폰 너비에 맞춰 화면 맨 아래에 고정 */
+.app-bottom {
+  position: fixed;
+  z-index: 5;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  max-width: 430px;
+  transform: translateX(-50%);
+}
+
+.app-nav {
+  display: flex;
+  height: 78px;
+  padding: 0 22px;
+  background: #ffeb83;
+}
+
+.app-nav a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-nav a.active {
+  color: var(--gray);
+}
+
+.app-notice {
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  margin: 0 auto 12px;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: var(--brown);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.app-notice:empty {
+  display: none;
+}

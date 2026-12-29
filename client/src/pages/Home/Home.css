@@ -1,10 +1,252 @@
-.home {
-  padding-top: 222px;
+/* 카드 제목 줄 */
+.home-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin-bottom: 12px;
+  color: var(--brown);
 }
 
-.home-message {
-  margin: 40px 0;
+.home-title a,
+.home-more {
+  display: flex;
+  margin: 0 -4px 0 auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.home-more.open {
+  transform: rotate(90deg);
+}
+
+.home-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* 마이 */
+.home-my {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-my p {
+  margin: 0 0 8px;
+}
+
+.home-photo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 120px;
+  border: 3px solid var(--yellow);
+  border-radius: 12px;
+  background: var(--yellow-light);
+  color: var(--yellow);
+}
+
+.home-region {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.home-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.home-name span {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.home-goal {
+  width: fit-content;
+  padding: 4px 8px;
+  border: 1px solid var(--yellow);
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.home-my .home-state {
+  margin: 0;
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 오늘의 플랜 */
+.home-kind {
+  padding: 4px 8px;
+  border: 1px solid var(--yellow);
+  border-radius: 12px;
+  background: #fef9db;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.home-kind.on {
+  background: var(--yellow);
+  color: var(--brown);
+}
+
+.home-today {
+  margin: 0 0 8px;
   font-size: 18px;
   font-weight: 700;
-  text-align: center;
+  line-height: 1.4;
+}
+
+.home-detail {
+  margin-bottom: 16px;
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.home-detail p {
+  margin: 0 0 8px;
+}
+
+.home-detail .home-tip-line,
+.home-low {
+  color: var(--brown);
+}
+
+.home-low {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 원서 준비 진행도 */
+.home-count {
+  margin: 0 0 14px;
+  padding-left: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.home-count span {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--brown);
+  font-size: 12px;
+}
+
+.home-bar {
+  height: 32px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fef4a3;
+}
+
+.home-bar div {
+  height: 100%;
+  background: var(--yellow);
+  transition: width 0.3s;
+}
+
+.home-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.home-check[aria-checked='true'] {
+  color: var(--brown);
+}
+
+.home-check-box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: #fff4a3;
+  color: #ffffff;
+}
+
+.home-check[aria-checked='true'] .home-check-box {
+  background: var(--yellow);
+}
+
+/* 면접 꿀 TIP */
+.home-tips {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-tips li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-tip,
+.home-bookmark {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.home-tip {
+  flex: 1;
+  text-align: left;
+}
+
+.home-tip strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-tip span {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.home-tip p {
+  margin: 6px 0 0;
+  color: var(--gray);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.home-bookmark {
+  display: flex;
+  margin-right: -3px;
+  color: var(--yellow);
 }
