@@ -1,0 +1,24 @@
+.photo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 120px;
+  overflow: hidden;
+  border: 3px solid var(--yellow);
+  border-radius: 12px;
+  background: var(--yellow-light);
+  color: var(--yellow);
+}
+
+.photo.large {
+  width: 120px;
+  height: 160px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
