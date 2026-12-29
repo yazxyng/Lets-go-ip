@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { checkServer } from '../../api.js'
+import { checkServer, getToken } from '../../api.js'
 import Logo from '../Logo/Logo.jsx'
 import './ServerGate.css'
 
@@ -20,15 +20,24 @@ function ServerGate({ children }) {
     if (previewing) return undefined
     let stopped = false
     let retryTimer
+    let waited = false
     const check = async () => {
       const ok = await checkServer()
       if (stopped) return
       // 개발할 때는 백엔드가 꺼져 있어도 화면을 고칠 수 있게 지나간다.
-      if (ok || import.meta.env.DEV) setReady(true)
-      else retryTimer = setTimeout(check, RETRY_AFTER)
+      if (ok || import.meta.env.DEV) {
+        // 로딩 화면을 봤다면 시작 화면으로 보낸다. 로그인한 사람은 보던 화면으로 간다.
+        if (waited && !getToken()) window.history.replaceState(null, '', '/')
+        setReady(true)
+      } else {
+        retryTimer = setTimeout(check, RETRY_AFTER)
+      }
     }
     check()
-    const textTimer = setTimeout(() => setWaiting(true), SHOW_TEXT_AFTER)
+    const textTimer = setTimeout(() => {
+      waited = true
+      setWaiting(true)
+    }, SHOW_TEXT_AFTER)
     const longTimer = setTimeout(() => setLong(true), LONG_WAIT)
     return () => {
       stopped = true
