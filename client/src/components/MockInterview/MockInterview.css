@@ -1,0 +1,135 @@
+.mock-department {
+  min-width: 0;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mock-guide {
+  margin: 0 0 14px;
+  color: var(--gray);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.mock-guide a {
+  color: var(--brown);
+  font-weight: 700;
+}
+
+.mock-type {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mock-question {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.mock-tip {
+  margin: 8px 0 0;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* 글자가 16px보다 작으면 아이폰에서 누를 때 화면이 확대된다. */
+.mock-text {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 3px solid var(--yellow-light);
+  border-radius: 20px;
+  outline: none;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.mock-text:focus {
+  border-color: var(--yellow);
+}
+
+.mock-text::placeholder {
+  color: var(--gray-light);
+}
+
+.mock-notice {
+  margin: 8px 0 0;
+  color: var(--gray);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.mock-follow {
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--yellow-light);
+  color: var(--brown);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.mock-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.mock-buttons .pill:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* 적어 둔 답변 */
+.mock-answers {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 2px solid var(--yellow);
+  list-style: none;
+}
+
+.mock-answers button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.mock-answers strong {
+  display: block;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mock-answers span {
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

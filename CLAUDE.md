@@ -37,6 +37,7 @@ lets-go-ip/
     ├── progress/  # 완료, 쉬는 날
     ├── special/   # 특수 일정 (시험 기간처럼 쉬거나 한 장만 하는 기간)
     ├── note/      # 메모 (재료함)
+    ├── interview/ # 면접 모의 질문과 답변
     ├── saved/     # 저장한 학교
     ├── photo/     # 프로필 사진
     ├── inquiry/   # 오류 제보, 문의
@@ -55,6 +56,7 @@ lets-go-ip/
 | busy_days | user_id, date |
 | special_periods | user_id, name, start_date, end_date, daily_cards |
 | notes | user_id, card_id, text, photo_urls |
+| interview_answers | user_id, question_id, text |
 | grades | user_id, school_year, semester, subject, achievement, score |
 | reviews | school_id, school_name, topic, content, admission_year, created_date, approved |
 | saved_schools | user_id, school_id, deadline |
@@ -82,6 +84,8 @@ lets-go-ip/
 | GET | /plans | 전체 일정 |
 | GET | /plans/summary | 원서·면접 준비 요약, 별, 오늘의 특수 일정 이름 |
 | GET | /interview-tips | 면접 꿀팁 |
+| GET | /interview-questions | 내 목표 학과에 맞는 면접 모의 질문과 내 답변 |
+| PUT | /interview-questions/{id}/answer | 답변 저장 (비우면 삭제) |
 | GET | /faqs | 자주 묻는 질문 |
 | POST | /inquiries | 오류 제보, 문의 (지금 화면은 이메일로 받아서 쓰지 않는다) |
 | GET | /schools, /schools/{id}, /schools/fields | 학교 검색, 상세, 분야 목록 |
@@ -117,6 +121,11 @@ lets-go-ip/
 - 엔티티를 API 응답으로 직접 반환하지 않고 DTO를 쓴다.
 - `Scheduler`를 바꾸면 JUnit 테스트를 함께 고친다. (여유 있음, 늦게 시작, 쉬는 날, 마감 지남)
 - 비밀번호·DB 접속 정보는 커밋하지 않고 환경 변수로 주입한다.
+
+## 면접 모의 질문 규칙
+- 질문은 `resources/data/interview-questions.json`에 미리 써 둔다. AI로 만들지 않는다.
+- 공통 질문과, 목표 학과의 대표 분야(`Field.mainOf`) 하나의 질문만 보여준다.
+- 실제 면접 문제를 그대로 옮기지 않는다. 화면에는 모의 질문이라 실제와 다를 수 있다고 적는다.
 
 ## 화면 규칙
 - 휴대폰 너비로만 만들고 PC에서는 가운데에 보여준다. (최대 430px, 바깥은 베이지)

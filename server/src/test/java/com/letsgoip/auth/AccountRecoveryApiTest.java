@@ -20,6 +20,8 @@ import com.letsgoip.grade.GradeRequest;
 import com.letsgoip.inquiry.Inquiry;
 import com.letsgoip.inquiry.InquiryRepository;
 import com.letsgoip.inquiry.InquiryType;
+import com.letsgoip.interview.InterviewAnswer;
+import com.letsgoip.interview.InterviewAnswerRepository;
 import com.letsgoip.note.Note;
 import com.letsgoip.note.NoteRepository;
 import com.letsgoip.photo.UserPhoto;
@@ -68,6 +70,8 @@ class AccountRecoveryApiTest {
     CompletionRepository completionRepository;
     @Autowired
     BusyDayRepository busyDayRepository;
+    @Autowired
+    InterviewAnswerRepository answerRepository;
     @Autowired
     SpecialPeriodRepository periodRepository;
     @Autowired
@@ -158,6 +162,7 @@ class AccountRecoveryApiTest {
         assertThat(userRepository.findAll()).extracting(User::getLoginId).containsExactly("other_1");
         assertThat(completionRepository.count()).isEqualTo(1);
         assertThat(busyDayRepository.count()).isEqualTo(1);
+        assertThat(answerRepository.count()).isEqualTo(1);
         assertThat(periodRepository.count()).isEqualTo(1);
         assertThat(noteRepository.count()).isEqualTo(1);
         assertThat(savedSchoolRepository.count()).isEqualTo(1);
@@ -173,6 +178,7 @@ class AccountRecoveryApiTest {
         Card card = cardRepository.findById(1L).orElseThrow();
         completionRepository.save(new Completion(user, card, TODAY));
         busyDayRepository.save(new BusyDay(user, TODAY));
+        answerRepository.save(new InterviewAnswer(user.getId(), 1L, "답변"));
         periodRepository.save(new SpecialPeriod(user, new SpecialPeriodRequest("시험 기간", TODAY, TODAY, 0)));
         noteRepository.save(new Note(user, card, "메모"));
         savedSchoolRepository.save(new SavedSchool(user, 1L));

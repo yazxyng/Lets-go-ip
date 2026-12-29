@@ -56,7 +56,7 @@ function Withdrawal({ onClose, onDone }) {
     <dialog ref={dialog} className="my-withdrawal" aria-labelledby="my-withdrawal-title" onClose={onClose}>
       <form onSubmit={submit} noValidate>
         <h2 id="my-withdrawal-title">정말 탈퇴할까요?</h2>
-        <p>내 정보와 사진, 완료한 카드, 메모, 성적이 바로 지워지고 되돌릴 수 없어요.</p>
+        <p>내 정보와 사진, 면접 답변, 완료한 카드, 메모, 성적이 바로 지워지고 되돌릴 수 없어요.</p>
         <div className="field">
           <label className="field-label" htmlFor="my-withdrawal-password">비밀번호</label>
           <div className="field-box">
