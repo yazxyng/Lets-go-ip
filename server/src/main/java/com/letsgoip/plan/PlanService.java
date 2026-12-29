@@ -104,7 +104,7 @@ public class PlanService {
                 .collect(Collectors.toSet());
         Schedule schedule = scheduler.schedule(cards.values().stream().map(this::toScheduleCard).toList(),
                 user.getStartDate(), user.getDeadline(), today, completions, busyDays,
-                user.getDailyCards());
+                Set.of(), user.getDailyCards());
         return new Plan(today, cards, completions, busyDays, schedule);
     }
 
