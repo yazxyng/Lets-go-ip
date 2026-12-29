@@ -9,6 +9,7 @@ import com.letsgoip.photo.UserPhotoRepository;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.CompletionRepository;
 import com.letsgoip.saved.SavedSchoolRepository;
+import com.letsgoip.special.SpecialPeriodRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +23,7 @@ public class WithdrawalService {
     private final SessionService sessionService;
     private final CompletionRepository completionRepository;
     private final BusyDayRepository busyDayRepository;
+    private final SpecialPeriodRepository periodRepository;
     private final NoteRepository noteRepository;
     private final SavedSchoolRepository savedSchoolRepository;
     private final GradeRepository gradeRepository;
@@ -34,6 +36,7 @@ public class WithdrawalService {
         authService.checkPassword(user, password);
         completionRepository.deleteAllByUserId(user.getId());
         busyDayRepository.deleteAllByUserId(user.getId());
+        periodRepository.deleteAllByUserId(user.getId());
         noteRepository.deleteAllByUserId(user.getId());
         savedSchoolRepository.deleteAllByUserId(user.getId());
         gradeRepository.deleteAllByUserId(user.getId());

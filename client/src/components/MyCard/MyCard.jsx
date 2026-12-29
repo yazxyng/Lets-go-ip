@@ -9,7 +9,7 @@ const STAGES = { BEFORE_START: '아직 시작 전', EXPLORING: '탐색 중' }
 const STARS = [1, 2, 3, 4, 5]
 
 /** 홈과 마이페이지의 내 정보. 오른쪽 위 아이콘을 누르면 to 화면으로 간다. */
-function MyCard({ user, photo, stars, to, icon, label }) {
+function MyCard({ user, photo, summary, to, icon, label }) {
   const goal = [user.school?.name ?? TYPES[user.schoolType], user.department].filter(Boolean).join(' / ')
 
   return (
@@ -26,10 +26,10 @@ function MyCard({ user, photo, stars, to, icon, label }) {
           {goal && <p className="my-card-goal">{goal}</p>}
           <div className="my-card-stars" role="img" aria-label="필수 카드를 해낸 만큼 채워지는 별">
             {STARS.map((star) => (
-              <span key={star} className={star <= stars ? 'on' : ''}><Icon name="star" size={24} /></span>
+              <span key={star} className={star <= summary?.stars ? 'on' : ''}><Icon name="star" size={24} /></span>
             ))}
           </div>
-          <p className="my-card-stage">현재 : {STAGES[user.stage]}</p>
+          <p className="my-card-stage">현재 : {STAGES[user.stage]}{summary?.specialPeriod && ` (${summary.specialPeriod})`}</p>
         </div>
       </div>
     </section>

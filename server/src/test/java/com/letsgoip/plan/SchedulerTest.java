@@ -153,6 +153,34 @@ class SchedulerTest {
         assertThat(schedule.days()).containsExactly(day(5, 1), day(4, 2));
     }
 
+    // 특수 일정에 한 장만
+
+    @Test
+    void 한_장인_날에는_한_장만_놓고_나머지는_다음_날로_보낸다() {
+        Schedule schedule = withLightDays(Set.of(dDay(5), dDay(4)), dDay(10),
+                card(1, MUST, 5), card(2, MUST, 5), card(3, MUST, 5), card(4, MUST, 5));
+
+        assertThat(schedule.days()).containsExactly(day(5, 1), day(4, 2), day(3, 3, 4));
+        assertThat(schedule.limitRaised()).isFalse();
+    }
+
+    @Test
+    void 필수_카드가_넘치면_한_장인_날은_두고_다른_날을_늘린다() {
+        Schedule schedule = withLightDays(Set.of(dDay(2)), dDay(2),
+                card(1, MUST, 9), card(2, MUST, 8), card(3, MUST, 7), card(4, MUST, 6));
+
+        assertThat(schedule.days()).containsExactly(day(2, 1), day(1, 2, 3, 4));
+        assertThat(schedule.limitRaised()).isTrue();
+    }
+
+    @Test
+    void 남은_날이_모두_한_장인_날이면_필요한_만큼만_늘린다() {
+        Schedule schedule = withLightDays(Set.of(dDay(1)), dDay(1), card(1, MUST, 9), card(2, MUST, 8));
+
+        assertThat(schedule.days()).containsExactly(day(1, 1, 2));
+        assertThat(schedule.limitRaised()).isTrue();
+    }
+
     // 하루 한 장
 
     @Test
@@ -255,8 +283,17 @@ class SchedulerTest {
             int limit = 1 + round % 5;
             today.datesUntil(DEADLINE.plusDays(1)).filter(day -> random.nextInt(4) == 0).forEach(busyDays::add);
 
-            Schedule before = scheduler.schedule(cards, startDate, DEADLINE, today, completions, busyDays, limit);
+            Set<LocalDate> lightDays = new HashSet<>();
+            int lightRate = random.nextInt(5);
+            today.datesUntil(DEADLINE.plusDays(1)).filter(day -> random.nextInt(4) < lightRate).forEach(lightDays::add);
+
+            Schedule before = scheduler.schedule(cards, startDate, DEADLINE, today, completions, busyDays, lightDays, limit);
             assertFollowsRules(before, cards, completions, busyDays);
+            // 다른 날로 넘길 수 있으면 한 장인 날은 꼭 지킨다.
+            boolean hasUsualDay = today.datesUntil(DEADLINE)
+                    .anyMatch(day -> !busyDays.contains(day) && !lightDays.contains(day));
+            assertThat(before.days()).filteredOn(day -> hasUsualDay && lightDays.contains(day.date()))
+                    .allSatisfy(day -> assertThat(day.bundles()).hasSize(1));
 
             // 오늘 카드를 하나씩 완료해도 일정 전체가 그대로다.
             List<Long> todayCards = new ArrayList<>(before.days().stream().filter(day -> day.date().equals(today))
@@ -264,7 +301,7 @@ class SchedulerTest {
             Collections.shuffle(todayCards, random);
             for (Long id : todayCards) {
                 completions.put(id, today);
-                Schedule after = scheduler.schedule(cards, startDate, DEADLINE, today, completions, busyDays, limit);
+                Schedule after = scheduler.schedule(cards, startDate, DEADLINE, today, completions, busyDays, lightDays, limit);
                 assertThat(after.foldedCardIds()).isEqualTo(before.foldedCardIds());
                 assertThat(after.dailyLimit()).isEqualTo(before.dailyLimit());
                 assertThat(after.days()).hasSameSizeAs(before.days());
@@ -303,11 +340,15 @@ class SchedulerTest {
     /** 평소처럼 하루 두 장 */
     private Schedule plan(List<ScheduleCard> cards, LocalDate startDate, LocalDate deadline, LocalDate today,
                           Map<Long, LocalDate> completions, Set<LocalDate> busyDays) {
-        return scheduler.schedule(cards, startDate, deadline, today, completions, busyDays, 2);
+        return scheduler.schedule(cards, startDate, deadline, today, completions, busyDays, Set.of(), 2);
+    }
+
+    private Schedule withLightDays(Set<LocalDate> lightDays, LocalDate today, ScheduleCard... cards) {
+        return scheduler.schedule(List.of(cards), today, DEADLINE, today, Map.of(), Set.of(), lightDays, 2);
     }
 
     private Schedule onePerDay(LocalDate today, ScheduleCard... cards) {
-        return scheduler.schedule(List.of(cards), today, DEADLINE, today, Map.of(), Set.of(), 1);
+        return scheduler.schedule(List.of(cards), today, DEADLINE, today, Map.of(), Set.of(), Set.of(), 1);
     }
 
     private static LocalDate dDay(int days) {

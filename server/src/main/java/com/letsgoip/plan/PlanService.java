@@ -10,6 +10,8 @@ import com.letsgoip.progress.BusyDay;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.Completion;
 import com.letsgoip.progress.CompletionRepository;
+import com.letsgoip.special.SpecialPeriod;
+import com.letsgoip.special.SpecialPeriodRepository;
 import com.letsgoip.user.User;
 import java.time.Clock;
 import java.time.LocalDate;
@@ -36,6 +38,7 @@ public class PlanService {
     private final CardRepository cardRepository;
     private final CompletionRepository completionRepository;
     private final BusyDayRepository busyDayRepository;
+    private final SpecialPeriodRepository periodRepository;
     private final Clock clock;
     private final Scheduler scheduler = new Scheduler();
 
@@ -61,8 +64,16 @@ public class PlanService {
     public SummaryResponse getSummary(User user) {
         Plan plan = calculate(user);
         return new SummaryResponse(plan.today(), user.getDeadline(), stars(plan),
+                specialPeriod(plan),
                 preparation(plan, track -> track != Track.INTERVIEW),
                 preparation(plan, track -> track == Track.INTERVIEW));
+    }
+
+    private String specialPeriod(Plan plan) {
+        return plan.periods().stream()
+                .filter(period -> period.contains(plan.today()))
+                .map(SpecialPeriod::getName)
+                .findFirst().orElse(null);
     }
 
     /** 접히지 않는 필수 카드로만 센다. 일정을 다시 짜거나 하루 카드 수를 바꿔도 별이 줄지 않는다. */
@@ -99,13 +110,20 @@ public class PlanService {
                 .collect(Collectors.toMap(Card::getId, Function.identity()));
         Map<Long, LocalDate> completions = completionRepository.findAllByUserId(user.getId()).stream()
                 .collect(Collectors.toMap(completion -> completion.getCard().getId(), Completion::getDoneDate));
-        Set<LocalDate> busyDays = busyDayRepository.findAllByUserId(user.getId()).stream()
-                .map(BusyDay::getDate)
+        List<SpecialPeriod> periods = periodRepository.findAllByUserIdOrderByStartDateAscIdAsc(user.getId());
+        Set<LocalDate> busyDays = Stream.concat(
+                        busyDayRepository.findAllByUserId(user.getId()).stream().map(BusyDay::getDate),
+                        dates(periods, SpecialPeriod::isRest))
                 .collect(Collectors.toSet());
+        Set<LocalDate> lightDays = dates(periods, period -> !period.isRest()).collect(Collectors.toSet());
         Schedule schedule = scheduler.schedule(cards.values().stream().map(this::toScheduleCard).toList(),
                 user.getStartDate(), user.getDeadline(), today, completions, busyDays,
-                user.getDailyCards());
-        return new Plan(today, cards, completions, busyDays, schedule);
+                lightDays, user.getDailyCards());
+        return new Plan(today, cards, completions, busyDays, periods, schedule);
+    }
+
+    private Stream<LocalDate> dates(List<SpecialPeriod> periods, Predicate<SpecialPeriod> condition) {
+        return periods.stream().filter(condition).flatMap(SpecialPeriod::dates);
     }
 
     /** 컨디션이 낮으면 한 장만 남긴다. 이미 완료한 카드는 모두 보여준다. 숨긴 카드는 내일 계산에 다시 들어간다. */
@@ -153,7 +171,7 @@ public class PlanService {
     }
 
     private record Plan(LocalDate today, Map<Long, Card> cards, Map<Long, LocalDate> completions,
-                        Set<LocalDate> busyDays, Schedule schedule) {
+                        Set<LocalDate> busyDays, List<SpecialPeriod> periods, Schedule schedule) {
 
         List<BundleResponse> toResponses(List<Schedule.Bundle> bundles) {
             return bundles.stream()
