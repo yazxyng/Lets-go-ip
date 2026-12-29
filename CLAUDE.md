@@ -27,6 +27,7 @@ lets-go-ip/
 │   ├── img/icons/    # 아이콘 svg. Icon 컴포넌트에서 파일 이름으로 쓴다
 │   ├── styles/       # 여러 화면에서 쓰는 버튼, 입력칸 모양
 │   ├── index.css     # 색, 글꼴, PC 바깥 배경
+│   ├── usePlans.js   # 전체 일정 불러오기, 카드 완료와 취소
 │   └── api.js        # 서버 요청, 로그인 토큰
 └── server/src/main/java/com/letsgoip/
     ├── user/      # 회원가입, 목표 학교·마감일
