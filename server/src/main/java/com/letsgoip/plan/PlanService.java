@@ -2,6 +2,7 @@ package com.letsgoip.plan;
 
 import com.letsgoip.card.Card;
 import com.letsgoip.card.CardRepository;
+import com.letsgoip.card.Priority;
 import com.letsgoip.card.Track;
 import com.letsgoip.plan.PlanResponse.DayResponse;
 import com.letsgoip.plan.SummaryResponse.Preparation;
@@ -9,6 +10,7 @@ import com.letsgoip.progress.BusyDay;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.Completion;
 import com.letsgoip.progress.CompletionRepository;
+import com.letsgoip.user.Pace;
 import com.letsgoip.user.User;
 import java.time.Clock;
 import java.time.LocalDate;
@@ -29,6 +31,8 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class PlanService {
+
+    static final int MAX_STARS = 5;
 
     private final CardRepository cardRepository;
     private final CompletionRepository completionRepository;
@@ -57,9 +61,19 @@ public class PlanService {
     /** 면접 카드는 면접 준비로, 나머지(전형 파악, 자소서, 포트폴리오)는 원서 준비로 센다. */
     public SummaryResponse getSummary(User user) {
         Plan plan = calculate(user);
-        return new SummaryResponse(plan.today(), user.getDeadline(),
+        return new SummaryResponse(plan.today(), user.getDeadline(), stars(plan),
                 preparation(plan, track -> track != Track.INTERVIEW),
                 preparation(plan, track -> track == Track.INTERVIEW));
+    }
+
+    /** 접히지 않는 필수 카드로만 센다. 일정을 다시 짜거나 준비 상태를 바꿔도 별이 줄지 않는다. */
+    private int stars(Plan plan) {
+        List<Long> must = plan.cards().values().stream()
+                .filter(card -> card.getPriority() == Priority.MUST)
+                .map(Card::getId)
+                .toList();
+        long done = must.stream().filter(plan.completions()::containsKey).count();
+        return 1 + (int) ((MAX_STARS - 1) * done / must.size());
     }
 
     private Preparation preparation(Plan plan, Predicate<Track> tracks) {
@@ -90,7 +104,8 @@ public class PlanService {
                 .map(BusyDay::getDate)
                 .collect(Collectors.toSet());
         Schedule schedule = scheduler.schedule(cards.values().stream().map(this::toScheduleCard).toList(),
-                user.getStartDate(), user.getDeadline(), today, completions, busyDays);
+                user.getStartDate(), user.getDeadline(), today, completions, busyDays,
+                user.getPace() == Pace.LIGHT ? Scheduler.LIGHT_DAILY_LIMIT : Scheduler.DAILY_LIMIT);
         return new Plan(today, cards, completions, busyDays, schedule);
     }
 

@@ -2,8 +2,12 @@ package com.letsgoip.plan;
 
 import java.time.LocalDate;
 
-/** 홈 화면의 준비 요약. 남은 개수를 앞세우지 않도록 한 것과 다음 카드를 준다. */
-public record SummaryResponse(LocalDate today, LocalDate deadline, Preparation application, Preparation interview) {
+/**
+ * 홈과 마이페이지의 준비 요약. 남은 개수를 앞세우지 않도록 한 것과 다음 카드를 준다.
+ *
+ * @param stars 필수 카드를 해낸 만큼 채우는 별. 1~5개이고, 필수 카드를 모두 하면 5개다.
+ */
+public record SummaryResponse(LocalDate today, LocalDate deadline, int stars, Preparation application, Preparation interview) {
 
     /**
      * @param doneCount  지금까지 완료한 카드 수

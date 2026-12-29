@@ -61,6 +61,13 @@ public class User {
     @Column(nullable = false)
     private LocalDate deadline;
 
+    /** 준비 상태. 이 기능을 넣기 전에 가입했거나 고른 적이 없으면 null */
+    @Enumerated(EnumType.STRING)
+    private Pace pace;
+
+    /** 준비 상태를 고른 이유. 쓰지 않았으면 null */
+    private String paceNote;
+
     public User(String loginId, String passwordHash, SchoolType schoolType, Long schoolId, String department,
                 LocalDate startDate, LocalDate deadline) {
         this.loginId = loginId;
@@ -79,6 +86,20 @@ public class User {
         this.region = region;
         this.email = email;
         this.termsAgreedDate = termsAgreedDate;
+    }
+
+    public void changeNameAndRegion(String name, String region) {
+        this.name = name;
+        this.region = region;
+    }
+
+    public Pace getPace() {
+        return pace == null ? Pace.NORMAL : pace;
+    }
+
+    public void changePace(Pace pace, String paceNote) {
+        this.pace = pace;
+        this.paceNote = paceNote;
     }
 
     public void changePassword(String passwordHash) {

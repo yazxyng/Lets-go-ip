@@ -36,6 +36,8 @@ lets-go-ip/
     ├── progress/  # 완료, 쉬는 날
     ├── note/      # 메모 (재료함)
     ├── saved/     # 저장한 학교
+    ├── inquiry/   # 오류 제보, 문의
+    ├── faq/       # 자주 묻는 질문
     ├── grade/     # 성적 기록장 (환산 점수는 만들지 않는다)
     └── global/    # 예외 처리, 설정, 토큰 확인
 ```
@@ -43,7 +45,7 @@ lets-go-ip/
 ## DB
 | 테이블 | 주요 컬럼 |
 |---|---|
-| users | id, login_id, password_hash, recovery_code_hash, name, birth_date, region, email, terms_agreed_date, school_id, school_type, department, start_date, deadline |
+| users | id, login_id, password_hash, recovery_code_hash, name, birth_date, region, email, terms_agreed_date, school_id, school_type, department, start_date, deadline, pace, pace_note |
 | login_sessions | user_id, token_hash, expires_on |
 | cards | id, track, priority, d_day, title, done_criteria, merge_group, tip |
 | completions | user_id, card_id, done_date |
@@ -52,6 +54,7 @@ lets-go-ip/
 | grades | user_id, school_year, semester, subject, achievement, score |
 | reviews | school_id, school_name, topic, content, admission_year, created_date, approved |
 | saved_schools | user_id, school_id, deadline |
+| inquiries | user_id, type, school_id, school_name, content, created_date, resolved |
 
 - track: 전형 파악 / 자소서 / 포트폴리오 / 면접
 - priority: 필수(MUST) / 권장(SHOULD) / 여유(EXTRA)
@@ -65,12 +68,16 @@ lets-go-ip/
 | POST | /auth/email-check | 이메일 중복 확인 |
 | POST | /auth/password-reset | 복구 코드로 비밀번호 새로 정하기 |
 | GET, PUT | /users/me | 내 설정 보기, 수정 |
+| PUT | /users/me/profile | 이름, 거주 지역 수정 |
+| PUT | /users/me/pace | 준비 상태 바꾸기 (평소처럼, 가볍게) |
 | POST | /users/me/recovery-code | 복구 코드 새로 받기 |
 | POST | /users/me/withdrawal | 회원 탈퇴 |
 | GET | /plans/today | 오늘의 카드 (컨디션은 쿼리) |
 | GET | /plans | 전체 일정 |
-| GET | /plans/summary | 홈의 원서·면접 준비 요약 |
+| GET | /plans/summary | 원서·면접 준비 요약, 별 |
 | GET | /interview-tips | 면접 꿀팁 |
+| GET | /faqs | 자주 묻는 질문 |
+| POST | /inquiries | 오류 제보, 문의 |
 | GET | /schools, /schools/{id}, /schools/fields | 학교 검색, 상세, 분야 목록 |
 | GET | /saved-schools, /saved-schools/{schoolId} | 저장한 학교와 디데이, 학교 하나의 디데이 |
 | PUT, DELETE | /saved-schools/{schoolId} | 학교 저장, 해제 |
@@ -87,7 +94,7 @@ lets-go-ip/
 ## 재역산 규칙
 일정은 저장하지 않고 완료 기록과 쉬는 날로 요청마다 계산한다.
 
-1. 하루 최대 2장
+1. 하루 최대 2장. 준비 상태가 가볍게면 1장
 2. 넘치면 여유 카드, 그다음 권장 카드를 접는다
 3. 그래도 넘치면 같은 merge_group의 필수 카드를 최대 3개까지 묶는다
 4. 그래도 넘치면 하루 장수를 늘리고 응답에 표시한다

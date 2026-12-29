@@ -100,7 +100,7 @@ class SchedulerTest {
 
     @Test
     void 쉬는_날에는_놓지_않는다() {
-        Schedule schedule = scheduler.schedule(List.of(card(1, MUST, 5)), dDay(10), DEADLINE, dDay(10), Map.of(),
+        Schedule schedule = plan(List.of(card(1, MUST, 5)), dDay(10), DEADLINE, dDay(10), Map.of(),
                 Set.of(dDay(5)));
 
         assertThat(schedule.days()).containsExactly(day(4, 1));
@@ -108,7 +108,7 @@ class SchedulerTest {
 
     @Test
     void 남은_날이_모두_쉬는_날이면_마감일에_놓는다() {
-        Schedule schedule = scheduler.schedule(List.of(card(1, MUST, 5)), dDay(2), DEADLINE, dDay(2), Map.of(),
+        Schedule schedule = plan(List.of(card(1, MUST, 5)), dDay(2), DEADLINE, dDay(2), Map.of(),
                 Set.of(dDay(2), dDay(1)));
 
         assertThat(schedule.days()).containsExactly(day(0, 1));
@@ -118,7 +118,7 @@ class SchedulerTest {
 
     @Test
     void 어제까지_완료한_카드는_빠진다() {
-        Schedule schedule = scheduler.schedule(List.of(card(1, MUST, 5), card(2, MUST, 5)), dDay(5), DEADLINE, dDay(5),
+        Schedule schedule = plan(List.of(card(1, MUST, 5), card(2, MUST, 5)), dDay(5), DEADLINE, dDay(5),
                 Map.of(1L, dDay(6)), Set.of());
 
         assertThat(schedule.days()).containsExactly(day(5, 2));
@@ -126,7 +126,7 @@ class SchedulerTest {
 
     @Test
     void 오늘_카드를_완료해도_다음_카드가_밀려오지_않는다() {
-        Schedule schedule = scheduler.schedule(
+        Schedule schedule = plan(
                 List.of(card(1, MUST, 9), card(2, MUST, 8), card(3, MUST, 7)), dDay(5), DEADLINE, dDay(5),
                 Map.of(1L, dDay(5), 2L, dDay(5)), Set.of());
 
@@ -138,7 +138,7 @@ class SchedulerTest {
         List<ScheduleCard> cards = List.of(card(1, MUST, 9), card(2, MUST, 8), card(3, MUST, 7), card(4, MUST, 6),
                 card(5, MUST, 5));
 
-        Schedule schedule = scheduler.schedule(cards, dDay(2), DEADLINE, dDay(2),
+        Schedule schedule = plan(cards, dDay(2), DEADLINE, dDay(2),
                 Map.of(1L, dDay(2), 2L, dDay(2), 3L, dDay(2)), Set.of());
 
         assertThat(schedule.dailyLimit()).isEqualTo(3);
@@ -147,10 +147,29 @@ class SchedulerTest {
 
     @Test
     void 쉬는_날에_완료해도_오늘에_들어간다() {
-        Schedule schedule = scheduler.schedule(List.of(card(1, MUST, 5), card(2, MUST, 5)), dDay(5), DEADLINE, dDay(5),
+        Schedule schedule = plan(List.of(card(1, MUST, 5), card(2, MUST, 5)), dDay(5), DEADLINE, dDay(5),
                 Map.of(1L, dDay(5)), Set.of(dDay(5)));
 
         assertThat(schedule.days()).containsExactly(day(5, 1), day(4, 2));
+    }
+
+    // 가볍게
+
+    @Test
+    void 가볍게면_하루에_한_장씩_놓는다() {
+        Schedule schedule = light(dDay(10), card(1, MUST, 5), card(2, MUST, 5));
+
+        assertThat(schedule.days()).containsExactly(day(5, 1), day(4, 2));
+        assertThat(schedule.limitRaised()).isFalse();
+    }
+
+    @Test
+    void 가볍게여도_필수_카드가_넘치면_장수를_늘리고_표시한다() {
+        Schedule schedule = light(dDay(1), card(1, MUST, 9), card(2, MUST, 8), card(3, EXTRA, 7));
+
+        assertThat(schedule.foldedCardIds()).containsExactly(3L);
+        assertThat(schedule.days()).containsExactly(day(1, 1, 2));
+        assertThat(schedule.limitRaised()).isTrue();
     }
 
     // 마감
@@ -173,7 +192,7 @@ class SchedulerTest {
     @Test
     void 실제_카드는_30일_전에_시작하면_모두_원래_날짜에_놓인다() throws Exception {
         List<ScheduleCard> cards = realCards();
-        Schedule schedule = scheduler.schedule(cards, dDay(30), DEADLINE, dDay(30), Map.of(), Set.of());
+        Schedule schedule = plan(cards, dDay(30), DEADLINE, dDay(30), Map.of(), Set.of());
 
         assertThat(schedule.foldedCardIds()).isEmpty();
         Map<Long, LocalDate> dates = new HashMap<>();
@@ -185,7 +204,7 @@ class SchedulerTest {
     @Test
     void 일찍_시작하면_첫날부터_카드가_나오고_간격이_넓어진다() throws Exception {
         for (int total : List.of(31, 45, 60, 120, 200)) {
-            Schedule schedule = scheduler.schedule(realCards(), dDay(total), DEADLINE, dDay(total), Map.of(), Set.of());
+            Schedule schedule = plan(realCards(), dDay(total), DEADLINE, dDay(total), Map.of(), Set.of());
 
             assertThat(schedule.foldedCardIds()).isEmpty();
             assertThat(schedule.days().get(0)).isEqualTo(day(total, 1, 2));
@@ -199,7 +218,7 @@ class SchedulerTest {
 
     @Test
     void 일찍_시작해도_마지막_7일의_카드는_원래_날짜에_놓는다() {
-        Schedule schedule = scheduler.schedule(List.of(card(1, MUST, 30), card(2, MUST, 7), card(3, MUST, 2)),
+        Schedule schedule = plan(List.of(card(1, MUST, 30), card(2, MUST, 7), card(3, MUST, 2)),
                 dDay(60), DEADLINE, dDay(60), Map.of(), Set.of());
 
         assertThat(schedule.days()).containsExactly(day(60, 1), day(7, 2), day(2, 3));
@@ -209,8 +228,8 @@ class SchedulerTest {
     void 일찍_시작한_일정은_날이_지나도_그대로다() {
         List<ScheduleCard> cards = List.of(card(1, MUST, 30), card(2, MUST, 20), card(3, MUST, 10));
 
-        List<Schedule.Day> firstDay = scheduler.schedule(cards, dDay(60), DEADLINE, dDay(60), Map.of(), Set.of()).days();
-        List<Schedule.Day> later = scheduler.schedule(cards, dDay(60), DEADLINE, dDay(50), Map.of(1L, dDay(60)),
+        List<Schedule.Day> firstDay = plan(cards, dDay(60), DEADLINE, dDay(60), Map.of(), Set.of()).days();
+        List<Schedule.Day> later = plan(cards, dDay(60), DEADLINE, dDay(50), Map.of(1L, dDay(60)),
                 Set.of()).days();
 
         assertThat(later).isEqualTo(firstDay.subList(1, 3));
@@ -218,8 +237,8 @@ class SchedulerTest {
 
     @Test
     void 실제_카드는_5일_전에_시작해도_하루_두_장이고_4일_전부터_늘어난다() throws Exception {
-        assertThat(scheduler.schedule(realCards(), dDay(5), DEADLINE, dDay(5), Map.of(), Set.of()).limitRaised()).isFalse();
-        assertThat(scheduler.schedule(realCards(), dDay(4), DEADLINE, dDay(4), Map.of(), Set.of()).limitRaised()).isTrue();
+        assertThat(plan(realCards(), dDay(5), DEADLINE, dDay(5), Map.of(), Set.of()).limitRaised()).isFalse();
+        assertThat(plan(realCards(), dDay(4), DEADLINE, dDay(4), Map.of(), Set.of()).limitRaised()).isTrue();
     }
 
     @Test
@@ -233,9 +252,10 @@ class SchedulerTest {
             cards.stream().filter(card -> random.nextInt(4) == 0)
                     .forEach(card -> completions.put(card.id(), today.minusDays(1)));
             Set<LocalDate> busyDays = new HashSet<>();
+            int limit = round % 2 == 0 ? Scheduler.DAILY_LIMIT : Scheduler.LIGHT_DAILY_LIMIT;
             today.datesUntil(DEADLINE.plusDays(1)).filter(day -> random.nextInt(4) == 0).forEach(busyDays::add);
 
-            Schedule before = scheduler.schedule(cards, startDate, DEADLINE, today, completions, busyDays);
+            Schedule before = scheduler.schedule(cards, startDate, DEADLINE, today, completions, busyDays, limit);
             assertFollowsRules(before, cards, completions, busyDays);
 
             // 오늘 카드를 하나씩 완료해도 일정 전체가 그대로다.
@@ -244,7 +264,7 @@ class SchedulerTest {
             Collections.shuffle(todayCards, random);
             for (Long id : todayCards) {
                 completions.put(id, today);
-                Schedule after = scheduler.schedule(cards, startDate, DEADLINE, today, completions, busyDays);
+                Schedule after = scheduler.schedule(cards, startDate, DEADLINE, today, completions, busyDays, limit);
                 assertThat(after.foldedCardIds()).isEqualTo(before.foldedCardIds());
                 assertThat(after.dailyLimit()).isEqualTo(before.dailyLimit());
                 assertThat(after.days()).hasSameSizeAs(before.days());
@@ -277,7 +297,18 @@ class SchedulerTest {
     }
 
     private Schedule schedule(LocalDate today, ScheduleCard... cards) {
-        return scheduler.schedule(List.of(cards), today, DEADLINE, today, Map.of(), Set.of());
+        return plan(List.of(cards), today, DEADLINE, today, Map.of(), Set.of());
+    }
+
+    /** 평소처럼 하루 두 장 */
+    private Schedule plan(List<ScheduleCard> cards, LocalDate startDate, LocalDate deadline, LocalDate today,
+                          Map<Long, LocalDate> completions, Set<LocalDate> busyDays) {
+        return scheduler.schedule(cards, startDate, deadline, today, completions, busyDays, Scheduler.DAILY_LIMIT);
+    }
+
+    private Schedule light(LocalDate today, ScheduleCard... cards) {
+        return scheduler.schedule(List.of(cards), today, DEADLINE, today, Map.of(), Set.of(),
+                Scheduler.LIGHT_DAILY_LIMIT);
     }
 
     private static LocalDate dDay(int days) {
