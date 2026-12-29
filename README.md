@@ -74,6 +74,19 @@ delete from app.reviews where id = 1;
 ```
 욕설, 광고, 이름·연락처, 실제 면접 문제가 들어 있으면 공개하지 않습니다.
 
+## 오류 제보와 문의 처리하기
+마이페이지에서 보낸 내용도 Neon의 **SQL Editor**에서 봅니다. 답은 가입한 이메일로 보냅니다.
+```sql
+-- 확인을 기다리는 제보와 문의
+select i.id, i.type, i.school_name, i.content, i.created_date, u.email
+from app.inquiries i join app.users u on u.id = i.user_id
+where not i.resolved order by i.id;
+
+-- 처리 완료 (숫자는 위에서 본 id)
+update app.inquiries set resolved = true where id = 1;
+```
+이메일은 답할 때만 쓰고 다른 곳에 옮겨 적지 않습니다.
+
 ## 진행 상황
 - [x] DB 설계 및 카드 데이터
 - [x] 회원가입·로그인 (아이디, 비밀번호)
