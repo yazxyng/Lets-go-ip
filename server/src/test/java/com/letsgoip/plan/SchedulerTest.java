@@ -153,19 +153,19 @@ class SchedulerTest {
         assertThat(schedule.days()).containsExactly(day(5, 1), day(4, 2));
     }
 
-    // 가볍게
+    // 하루 한 장
 
     @Test
-    void 가볍게면_하루에_한_장씩_놓는다() {
-        Schedule schedule = light(dDay(10), card(1, MUST, 5), card(2, MUST, 5));
+    void 하루_한_장을_고르면_한_장씩_놓는다() {
+        Schedule schedule = onePerDay(dDay(10), card(1, MUST, 5), card(2, MUST, 5));
 
         assertThat(schedule.days()).containsExactly(day(5, 1), day(4, 2));
         assertThat(schedule.limitRaised()).isFalse();
     }
 
     @Test
-    void 가볍게여도_필수_카드가_넘치면_장수를_늘리고_표시한다() {
-        Schedule schedule = light(dDay(1), card(1, MUST, 9), card(2, MUST, 8), card(3, EXTRA, 7));
+    void 하루_한_장이어도_필수_카드가_넘치면_장수를_늘리고_표시한다() {
+        Schedule schedule = onePerDay(dDay(1), card(1, MUST, 9), card(2, MUST, 8), card(3, EXTRA, 7));
 
         assertThat(schedule.foldedCardIds()).containsExactly(3L);
         assertThat(schedule.days()).containsExactly(day(1, 1, 2));
@@ -252,7 +252,7 @@ class SchedulerTest {
             cards.stream().filter(card -> random.nextInt(4) == 0)
                     .forEach(card -> completions.put(card.id(), today.minusDays(1)));
             Set<LocalDate> busyDays = new HashSet<>();
-            int limit = round % 2 == 0 ? Scheduler.DAILY_LIMIT : Scheduler.LIGHT_DAILY_LIMIT;
+            int limit = 1 + round % 5;
             today.datesUntil(DEADLINE.plusDays(1)).filter(day -> random.nextInt(4) == 0).forEach(busyDays::add);
 
             Schedule before = scheduler.schedule(cards, startDate, DEADLINE, today, completions, busyDays, limit);
@@ -303,12 +303,11 @@ class SchedulerTest {
     /** 평소처럼 하루 두 장 */
     private Schedule plan(List<ScheduleCard> cards, LocalDate startDate, LocalDate deadline, LocalDate today,
                           Map<Long, LocalDate> completions, Set<LocalDate> busyDays) {
-        return scheduler.schedule(cards, startDate, deadline, today, completions, busyDays, Scheduler.DAILY_LIMIT);
+        return scheduler.schedule(cards, startDate, deadline, today, completions, busyDays, 2);
     }
 
-    private Schedule light(LocalDate today, ScheduleCard... cards) {
-        return scheduler.schedule(List.of(cards), today, DEADLINE, today, Map.of(), Set.of(),
-                Scheduler.LIGHT_DAILY_LIMIT);
+    private Schedule onePerDay(LocalDate today, ScheduleCard... cards) {
+        return scheduler.schedule(List.of(cards), today, DEADLINE, today, Map.of(), Set.of(), 1);
     }
 
     private static LocalDate dDay(int days) {

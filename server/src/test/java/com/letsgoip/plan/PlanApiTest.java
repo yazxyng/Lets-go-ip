@@ -16,8 +16,8 @@ import com.letsgoip.progress.BusyDay;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.Completion;
 import com.letsgoip.progress.CompletionRepository;
-import com.letsgoip.user.Pace;
 import com.letsgoip.user.SchoolType;
+import com.letsgoip.user.Stage;
 import com.letsgoip.user.User;
 import java.time.LocalDate;
 import java.util.List;
@@ -153,17 +153,17 @@ class PlanApiTest {
     }
 
     @Test
-    void 가볍게로_바꾸면_컨디션과_상관없이_하루_한_장이고_되돌리면_원래대로다() throws Exception {
+    void 하루_카드_수를_바꾸면_일정을_다시_짜고_되돌리면_원래대로다() throws Exception {
         User user = user(TODAY, TODAY.plusDays(60));
         plans().andExpect(jsonPath("$.days[0].bundles", hasSize(2)));
 
-        user.changePace(Pace.LIGHT, "시험 기간");
+        user.changePlanSetting(Stage.EXPLORING, 1);
         plans().andExpect(jsonPath("$.days[?(@.bundles.length() > 1)]", hasSize(0)))
                 .andExpect(jsonPath("$.limitRaised").value(false));
         mockMvc.perform(get("/plans/today?condition=NORMAL").header("X-User-Token", "test-token"))
                 .andExpect(jsonPath("$.bundles", hasSize(1)));
 
-        user.changePace(Pace.NORMAL, null);
+        user.changePlanSetting(Stage.EXPLORING, 2);
         plans().andExpect(jsonPath("$.days[0].bundles", hasSize(2)));
     }
 

@@ -10,7 +10,6 @@ import com.letsgoip.progress.BusyDay;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.Completion;
 import com.letsgoip.progress.CompletionRepository;
-import com.letsgoip.user.Pace;
 import com.letsgoip.user.User;
 import java.time.Clock;
 import java.time.LocalDate;
@@ -66,7 +65,7 @@ public class PlanService {
                 preparation(plan, track -> track == Track.INTERVIEW));
     }
 
-    /** 접히지 않는 필수 카드로만 센다. 일정을 다시 짜거나 준비 상태를 바꿔도 별이 줄지 않는다. */
+    /** 접히지 않는 필수 카드로만 센다. 일정을 다시 짜거나 하루 카드 수를 바꿔도 별이 줄지 않는다. */
     private int stars(Plan plan) {
         List<Long> must = plan.cards().values().stream()
                 .filter(card -> card.getPriority() == Priority.MUST)
@@ -105,7 +104,7 @@ public class PlanService {
                 .collect(Collectors.toSet());
         Schedule schedule = scheduler.schedule(cards.values().stream().map(this::toScheduleCard).toList(),
                 user.getStartDate(), user.getDeadline(), today, completions, busyDays,
-                user.getPace() == Pace.LIGHT ? Scheduler.LIGHT_DAILY_LIMIT : Scheduler.DAILY_LIMIT);
+                user.getDailyCards());
         return new Plan(today, cards, completions, busyDays, schedule);
     }
 

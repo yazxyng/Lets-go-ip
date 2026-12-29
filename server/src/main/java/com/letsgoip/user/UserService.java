@@ -76,9 +76,9 @@ public class UserService {
     }
 
     @Transactional
-    public UserResponse updatePace(User loginUser, PaceRequest request) {
+    public UserResponse updatePlanSetting(User loginUser, PlanSettingRequest request) {
         User user = userRepository.findById(loginUser.getId()).orElseThrow();
-        user.changePace(request.pace(), blankToNull(request.note()));
+        user.changePlanSetting(request.stage(), request.dailyCards());
         return UserResponse.of(user, school(user));
     }
 

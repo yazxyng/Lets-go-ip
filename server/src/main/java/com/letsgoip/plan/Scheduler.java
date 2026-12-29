@@ -19,9 +19,6 @@ import java.util.TreeMap;
  */
 public class Scheduler {
 
-    static final int DAILY_LIMIT = 2;
-    /** 준비 상태가 가볍게일 때 */
-    static final int LIGHT_DAILY_LIMIT = 1;
     static final int MAX_BUNDLE_SIZE = 3;
     /** 마감 직전의 이 기간은 간격을 넓히지 않는다. 제출 카드가 접수 시작 전으로 당겨지면 안 되기 때문이다. */
     static final int FIXED_DAYS = 7;
@@ -30,7 +27,7 @@ public class Scheduler {
      * @param startDate   사용자가 플래너를 시작한 날
      * @param completions 카드 id별 완료 날짜
      * @param busyDays    쉬는 날
-     * @param usualLimit  평소 하루 최대 장수. 필수 카드가 넘치면 이보다 늘어날 수 있다.
+     * @param usualLimit  사용자가 고른 하루 최대 장수. 필수 카드가 넘치면 이보다 늘어날 수 있다.
      */
     public Schedule schedule(Collection<ScheduleCard> cards, LocalDate startDate, LocalDate deadline,
                              LocalDate today, Map<Long, LocalDate> completions, Set<LocalDate> busyDays,

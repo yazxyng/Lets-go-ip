@@ -53,11 +53,11 @@ public class UserController {
         return userService.updateProfile(user, request);
     }
 
-    @Operation(summary = "준비 상태 바꾸기", description = "LIGHT면 일정을 하루 한 장으로 다시 짠다. note는 선택이다.")
-    @PutMapping("/users/me/pace")
-    public UserResponse updatePace(@RequestAttribute(TokenInterceptor.USER) User user,
-                                   @Valid @RequestBody PaceRequest request) {
-        return userService.updatePace(user, request);
+    @Operation(summary = "내 플랜 관리", description = "하루 권장 카드 수(1~5장)를 바꾸면 일정을 다시 짠다.")
+    @PutMapping("/users/me/plan-setting")
+    public UserResponse updatePlanSetting(@RequestAttribute(TokenInterceptor.USER) User user,
+                                          @Valid @RequestBody PlanSettingRequest request) {
+        return userService.updatePlanSetting(user, request);
     }
 
     @Operation(summary = "복구 코드 새로 받기", description = "전에 받은 코드는 쓸 수 없게 된다.")
