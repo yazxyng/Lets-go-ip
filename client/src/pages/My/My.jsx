@@ -10,7 +10,7 @@ import './My.css'
 import PlanSetting from './PlanSetting.jsx'
 
 function My() {
-  const { user, notify, onError } = useOutletContext()
+  const { user, photo, notify, onError } = useOutletContext()
   const [stars, setStars] = useState()
   const [counts, setCounts] = useState({})
 
@@ -29,7 +29,7 @@ function My() {
   return (
     <>
       <SearchBar />
-      <MyCard user={user} stars={stars} to="/my/edit" icon="edit" label="정보 수정" />
+      <MyCard user={user} photo={photo} stars={stars} to="/my/edit" icon="edit" label="정보 수정" />
 
       <section className="card">
         <h2>보관함</h2>

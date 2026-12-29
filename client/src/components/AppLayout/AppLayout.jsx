@@ -14,10 +14,11 @@ const MENUS = [
   { path: '/my', icon: 'my', label: '마이' },
 ]
 
-/** 로그인한 뒤의 화면이 같이 쓰는 위쪽 바와 아래 메뉴. 화면에서는 useOutletContext()로 user, setUser, notify, onError를 쓴다. */
+/** 로그인한 뒤의 화면이 같이 쓰는 위쪽 바와 아래 메뉴. 화면에서는 useOutletContext()로 user, setUser, photo, setPhoto, notify, onError를 쓴다. */
 function AppLayout() {
   const navigate = useNavigate()
   const [user, setUser] = useState(null)
+  const [photo, setPhoto] = useState(null)
   const [notice, setNotice] = useState(null)
 
   /** 메뉴 위에 잠깐 나왔다 사라지는 안내 */
@@ -32,7 +33,10 @@ function AppLayout() {
   }, [navigate, notify])
 
   useEffect(() => {
-    if (getToken()) request('GET', '/users/me').then(setUser).catch(onError)
+    if (!getToken()) return
+    request('GET', '/users/me').then(setUser).catch(onError)
+    // 사진을 못 불러와도 아이콘이 나오므로 따로 안내하지 않는다.
+    request('GET', '/users/me/photo').then(({ image }) => setPhoto(image)).catch(() => {})
   }, [onError])
 
   useEffect(() => {
@@ -54,7 +58,7 @@ function AppLayout() {
       </header>
 
       <main className="app-main">
-        <Outlet context={{ user, setUser, notify, onError }} />
+        <Outlet context={{ user, setUser, photo, setPhoto, notify, onError }} />
       </main>
 
       <div className="app-bottom">

@@ -36,6 +36,7 @@ lets-go-ip/
     ├── progress/  # 완료, 쉬는 날
     ├── note/      # 메모 (재료함)
     ├── saved/     # 저장한 학교
+    ├── photo/     # 프로필 사진
     ├── inquiry/   # 오류 제보, 문의
     ├── faq/       # 자주 묻는 질문
     ├── grade/     # 성적 기록장 (환산 점수는 만들지 않는다)
@@ -54,6 +55,7 @@ lets-go-ip/
 | grades | user_id, school_year, semester, subject, achievement, score |
 | reviews | school_id, school_name, topic, content, admission_year, created_date, approved |
 | saved_schools | user_id, school_id, deadline |
+| user_photos | user_id, image |
 | inquiries | user_id, type, school_id, school_name, content, created_date, resolved |
 
 - track: 전형 파악 / 자소서 / 포트폴리오 / 면접
@@ -69,6 +71,7 @@ lets-go-ip/
 | POST | /auth/password-reset | 복구 코드로 비밀번호 새로 정하기 |
 | GET, PUT | /users/me | 내 설정 보기, 수정 |
 | PUT | /users/me/profile | 정보 수정 (아이디, 비밀번호, 이메일은 지금 비밀번호 확인) |
+| GET, PUT, DELETE | /users/me/photo | 프로필 사진 (화면에서 작게 줄인 JPEG) |
 | PUT | /users/me/plan-setting | 준비 상태, 하루 권장 카드 수 |
 | POST | /users/me/recovery-code | 복구 코드 새로 받기 |
 | POST | /users/me/withdrawal | 회원 탈퇴 |
@@ -119,5 +122,5 @@ lets-go-ip/
 ## MVP에서 하지 않는 것
 - 소셜 로그인, Spring Security 필터 (토큰 헤더 확인 인터셉터만 사용, 비밀번호 암호화는 `spring-security-crypto`)
 - 만 14세 미만 가입 (보호자 동의를 확인할 방법이 아직 없음)
-- 이름, 생년월일, 거주 지역, 이메일 외의 개인정보 수집. 로그인은 아이디와 비밀번호로 한다.
-- 사진 업로드 (텍스트 메모 먼저)
+- 이름, 생년월일, 거주 지역, 이메일, 프로필 사진(선택) 외의 개인정보 수집. 로그인은 아이디와 비밀번호로 한다.
+- 메모에 사진 올리기 (텍스트 메모 먼저)

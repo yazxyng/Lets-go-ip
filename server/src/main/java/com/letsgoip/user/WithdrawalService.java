@@ -5,6 +5,7 @@ import com.letsgoip.auth.SessionService;
 import com.letsgoip.grade.GradeRepository;
 import com.letsgoip.inquiry.InquiryRepository;
 import com.letsgoip.note.NoteRepository;
+import com.letsgoip.photo.UserPhotoRepository;
 import com.letsgoip.progress.BusyDayRepository;
 import com.letsgoip.progress.CompletionRepository;
 import com.letsgoip.saved.SavedSchoolRepository;
@@ -25,6 +26,7 @@ public class WithdrawalService {
     private final SavedSchoolRepository savedSchoolRepository;
     private final GradeRepository gradeRepository;
     private final InquiryRepository inquiryRepository;
+    private final UserPhotoRepository photoRepository;
     private final UserRepository userRepository;
 
     @Transactional
@@ -36,6 +38,7 @@ public class WithdrawalService {
         savedSchoolRepository.deleteAllByUserId(user.getId());
         gradeRepository.deleteAllByUserId(user.getId());
         inquiryRepository.deleteAllByUserId(user.getId());
+        photoRepository.deleteAllByUserId(user.getId());
         sessionService.removeAll(user);
         userRepository.deleteById(user.getId());
     }

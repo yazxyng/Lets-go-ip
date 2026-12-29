@@ -9,6 +9,7 @@ import TermsAgree from '../../components/TermsAgree/TermsAgree.jsx'
 import { changeBirth, isTooYoung, MIN_AGE, today } from '../../date.js'
 import '../../styles/card.css'
 import './MyEdit.css'
+import PhotoEdit from './PhotoEdit.jsx'
 
 function toForm(user) {
   const [year = '', month = '', day = ''] = user.birthDate?.split('-') ?? []
@@ -141,6 +142,7 @@ function EditForm({ user }) {
         <h2>정보 수정</h2>
         <button aria-label="저장" disabled={sending}><CheckIcon on /></button>
       </div>
+      <PhotoEdit />
 
       <div className="field">
         {label('loginId', '아이디')}
