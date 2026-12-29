@@ -1,6 +1,8 @@
 package com.letsgoip.school;
 
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import lombok.Getter;
 
@@ -51,6 +53,28 @@ public enum Field {
         if (this == ETC) {
             return Arrays.stream(values()).noneMatch(field -> field != ETC && field.matches(department));
         }
-        return pattern.matcher(department.replace(" ", "")).find();
+        return lastEnd(department) >= 0;
+    }
+
+    /**
+     * 학과를 대표하는 분야 하나. 학과 이름은 뒤에 오는 말이 중심이라, 가장 뒤에서 찾은 분야를 고른다.
+     * 같은 자리면 아래에 적힌 분야를 고른다. 예: 그래픽과는 인쇄·출판이 아니라 디자인이다.
+     * 예: 뉴미디어소프트웨어과는 문화콘텐츠가 아니라 정보·통신이다.
+     */
+    public static Field mainOf(String department) {
+        return Arrays.stream(values())
+                .filter(field -> field != ETC && field.matches(department))
+                .max(Comparator.<Field>comparingInt(field -> field.lastEnd(department)).thenComparing(field -> field))
+                .orElse(ETC);
+    }
+
+    /** 이 분야의 말이 학과 이름에서 마지막으로 끝나는 자리. 없으면 -1 */
+    private int lastEnd(String department) {
+        Matcher matcher = pattern.matcher(department.replace(" ", ""));
+        int end = -1;
+        while (matcher.find()) {
+            end = matcher.end();
+        }
+        return end;
     }
 }
