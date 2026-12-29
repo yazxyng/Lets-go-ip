@@ -94,6 +94,21 @@ class ProgressApiTest {
     }
 
     @Test
+    void 이어진_쉬는_날을_한_번에_넣고_지운다() throws Exception {
+        call(put("/busy-days/2026-10-03")).andExpect(status().isNoContent());
+        call(put("/busy-days?from=2026-10-02&to=2026-10-05")).andExpect(status().isNoContent());
+        assertThat(busyDayRepository.findAllByUserId(user.getId())).hasSize(4);
+
+        call(delete("/busy-days?from=2026-10-02&to=2026-10-04")).andExpect(status().isNoContent());
+        assertThat(busyDayRepository.findAllByUserId(user.getId())).extracting(BusyDay::getDate)
+                .containsExactly(TODAY.plusDays(4));
+
+        call(put("/busy-days?from=2026-10-05&to=2026-10-04")).andExpect(status().isBadRequest());
+        call(put("/busy-days?from=2026-10-20&to=2026-11-01")).andExpect(status().isBadRequest());
+        assertThat(busyDayRepository.findAllByUserId(user.getId())).hasSize(1);
+    }
+
+    @Test
     void 기록이_없어도_취소와_해제는_괜찮다() throws Exception {
         call(delete("/cards/1/completion")).andExpect(status().isNoContent());
         call(delete("/busy-days/2026-10-05")).andExpect(status().isNoContent());

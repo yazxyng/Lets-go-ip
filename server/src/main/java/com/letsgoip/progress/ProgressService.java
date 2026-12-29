@@ -38,11 +38,28 @@ public class ProgressService {
     }
 
     public void addBusyDay(User user, LocalDate date) {
-        if (date.isBefore(LocalDate.now(clock)) || date.isAfter(user.getDeadline())) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "쉬는 날은 오늘부터 마감일 사이에서 골라주세요.");
-        }
+        checkRange(user, date, date);
         if (!busyDayRepository.existsByUserIdAndDate(user.getId(), date)) {
             saveOnce(busyDayRepository, new BusyDay(user, date));
+        }
+    }
+
+    public void addBusyDays(User user, LocalDate from, LocalDate to) {
+        checkRange(user, from, to);
+        from.datesUntil(to.plusDays(1)).forEach(date -> addBusyDay(user, date));
+    }
+
+    @Transactional
+    public void removeBusyDays(User user, LocalDate from, LocalDate to) {
+        busyDayRepository.deleteByUserIdAndDateBetween(user.getId(), from, to);
+    }
+
+    private void checkRange(User user, LocalDate from, LocalDate to) {
+        if (to.isBefore(from)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "끝나는 날을 시작하는 날보다 뒤로 골라주세요.");
+        }
+        if (from.isBefore(LocalDate.now(clock)) || to.isAfter(user.getDeadline())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "쉬는 날은 오늘부터 마감일 사이에서 골라주세요.");
         }
     }
 
