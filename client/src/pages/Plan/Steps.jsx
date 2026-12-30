@@ -41,10 +41,9 @@ function Steps({ today, cards, onToggle }) {
         <h2 className="plan-title">{STEPS.find((step) => step.track === track).name}</h2>
         {shown.length === 0 && <p className="plan-empty">지금 일정에는 이 단계 카드가 없어요.</p>}
         {shown.map((card) => (
-          <div key={card.id} className="plan-row">
-            <CheckRow card={card} onToggle={onToggle} />
-            <time dateTime={card.date}>{shortDate(card.date)}</time>
-          </div>
+          <CheckRow key={card.id} card={card} onToggle={onToggle}>
+            <time className="plan-date" dateTime={card.date}>{shortDate(card.date)}</time>
+          </CheckRow>
         ))}
       </section>
     </>

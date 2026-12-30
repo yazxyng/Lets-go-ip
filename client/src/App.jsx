@@ -5,6 +5,7 @@ import Contact from './pages/Contact/Contact.jsx'
 import Faq from './pages/Faq/Faq.jsx'
 import Home from './pages/Home/Home.jsx'
 import Login from './pages/Login/Login.jsx'
+import Materials from './pages/Materials/Materials.jsx'
 import My from './pages/My/My.jsx'
 import MyEdit from './pages/MyEdit/MyEdit.jsx'
 import Plan from './pages/Plan/Plan.jsx'
@@ -29,6 +30,7 @@ function App() {
           <Route path="/prepare" element={<Prepare />} />
           <Route path="/prepare/application" element={<PrepareTrack key="application" title="원서" />} />
           <Route path="/prepare/interview" element={<PrepareTrack key="interview" title="면접" interview />} />
+          <Route path="/materials" element={<Materials />} />
           <Route path="/my" element={<My />} />
           <Route path="/my/edit" element={<MyEdit />} />
           <Route path="/my/faq" element={<Faq />} />

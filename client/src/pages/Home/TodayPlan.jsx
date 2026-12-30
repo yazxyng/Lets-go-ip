@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import CardDetail from '../../components/CardDetail/CardDetail.jsx'
 import CardTitle from '../../components/CardTitle/CardTitle.jsx'
 import CheckRow from '../../components/CheckRow/CheckRow.jsx'
 
@@ -48,13 +49,7 @@ function TodayPlan({ today, condition, onChangeCondition, onToggle }) {
       {shown.map((card) => (
         <div key={card.id}>
           <p className="home-today">“{card.title}”</p>
-          {open && (
-            <div className="home-detail">
-              <p>{card.doneCriteria}</p>
-              {card.tip && <p className="home-tip-line">TIP. {card.tip}</p>}
-              <button type="button" className="pill on" onClick={() => onToggle(card)}>다 했어요</button>
-            </div>
-          )}
+          {open && <CardDetail card={card} onToggle={onToggle} />}
         </div>
       ))}
       {done.map((card) => <CheckRow key={card.id} card={card} onToggle={onToggle} />)}

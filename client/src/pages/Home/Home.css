@@ -28,24 +28,8 @@
   line-height: 1.4;
 }
 
-.home-detail {
-  margin-bottom: 16px;
-  color: var(--gray);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.home-detail p {
-  margin: 0 0 8px;
-}
-
-.home-detail .home-tip-line,
 .home-low {
   color: var(--brown);
-}
-
-.home-low {
   margin: 8px 0 0;
   font-size: 13px;
   font-weight: 600;

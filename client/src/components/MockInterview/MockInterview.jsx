@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { request } from '../../api.js'
+import '../../styles/card.css'
 import CardTitle from '../CardTitle/CardTitle.jsx'
 import './MockInterview.css'
 
@@ -62,7 +63,7 @@ function MockInterview() {
         <p className="mock-type">{question.type}</p>
         <label className="mock-question" htmlFor="mock-answer">“{question.question}”</label>
         {question.tip && <p className="mock-tip">TIP. {question.tip}</p>}
-        <textarea id="mock-answer" className="mock-text" rows={4} maxLength={MAX_LENGTH} placeholder="떠오르는 대로 한두 문장만 적어보세요"
+        <textarea id="mock-answer" className="writing" rows={4} maxLength={MAX_LENGTH} placeholder="떠오르는 대로 한두 문장만 적어보세요"
           value={draft} onChange={(e) => setDrafts({ ...drafts, [question.id]: e.target.value })} />
         <p className="mock-notice">연습을 위한 모의 질문이에요. 실제 면접 질문과 다를 수 있어요.</p>
         {question.answer && !changed && <p className="mock-follow">이어서 물어본다면? “{question.followUp}”</p>}

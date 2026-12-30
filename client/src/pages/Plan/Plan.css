@@ -117,12 +117,7 @@
   font-weight: 700;
 }
 
-.plan-row {
-  display: flex;
-  align-items: center;
-}
-
-.plan-row time {
+.plan-date {
   flex: none;
   color: var(--gold);
   font-size: 13px;

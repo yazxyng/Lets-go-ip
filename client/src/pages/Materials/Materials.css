@@ -1,0 +1,59 @@
+.materials-guide,
+.materials-empty {
+  margin: 8px 0 14px;
+  color: var(--gray);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.materials-tracks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--yellow);
+}
+
+.materials-empty {
+  margin: 16px 0 4px;
+}
+
+.materials-empty a,
+.materials-link {
+  color: var(--brown);
+  font-weight: 700;
+}
+
+.materials-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.materials-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--yellow-light);
+}
+
+.materials-item h3 {
+  margin: 0 0 6px;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.materials-item p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.materials-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
