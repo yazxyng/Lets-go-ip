@@ -109,6 +109,7 @@ update app.inquiries set resolved = true where id = 1;
 - [x] 홈, 학교찾기, 마이페이지 화면
 - [x] 플래너, 준비 화면
 - [x] 학과에 맞는 면접 모의 질문과 답변
+- [x] 카드에 글 쓰기, 재료함 화면
 
 ## 데이터 출처
 - 학교 정보: [교육부 하이파이브 특성화고·마이스터고 학교현황](https://www.data.go.kr/data/15174574/fileData.do) (공공데이터포털, 2026년 12월 27일 내려받음)
