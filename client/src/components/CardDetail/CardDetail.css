@@ -1,0 +1,42 @@
+.detail {
+  margin-bottom: 14px;
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.detail p {
+  margin: 0 0 6px;
+}
+
+.detail .detail-tip {
+  color: var(--brown);
+}
+
+/* 앞 카드에서 적은 글 */
+.detail-source {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--yellow-light);
+}
+
+.detail-source strong {
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.detail-source p {
+  margin: 4px 0 8px;
+  color: var(--black);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.detail-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}

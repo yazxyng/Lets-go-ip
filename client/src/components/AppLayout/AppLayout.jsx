@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { getToken, removeToken, request } from '../../api.js'
 import { dDay } from '../../date.js'
+import { useNotes } from '../../useNotes.js'
 import logo from '../../img/lets-go-ip-logo.png'
 import Icon from '../Icon/Icon.jsx'
 import './AppLayout.css'
@@ -14,7 +15,7 @@ const MENUS = [
   { path: '/my', icon: 'my', label: '마이' },
 ]
 
-/** 로그인한 뒤의 화면이 같이 쓰는 위쪽 바와 아래 메뉴. 화면에서는 useOutletContext()로 user, setUser, photo, setPhoto, notify, onError를 쓴다. */
+/** 로그인한 뒤의 화면이 같이 쓰는 위쪽 바와 아래 메뉴. 화면에서는 useOutletContext()로 user, setUser, photo, setPhoto, notify, onError와 useNotes의 값을 쓴다. */
 function AppLayout() {
   const navigate = useNavigate()
   const [user, setUser] = useState(null)
@@ -31,6 +32,8 @@ function AppLayout() {
       notify(error.message)
     }
   }, [navigate, notify])
+
+  const noteContext = useNotes(onError)
 
   useEffect(() => {
     if (!getToken()) return
@@ -58,7 +61,7 @@ function AppLayout() {
       </header>
 
       <main className="app-main">
-        <Outlet context={{ user, setUser, photo, setPhoto, notify, onError }} />
+        <Outlet context={{ user, setUser, photo, setPhoto, notify, onError, ...noteContext }} />
       </main>
 
       <div className="app-bottom">

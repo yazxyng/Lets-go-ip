@@ -1,4 +1,4 @@
-/* 홈과 검색에서 같이 쓰는 카드, 알약 버튼 */
+/* 로그인한 뒤의 화면이 같이 쓰는 카드, 알약 버튼, 글 쓰는 칸 */
 .card {
   padding: 16px 24px 20px;
   border-radius: 28px;
@@ -25,9 +25,42 @@
   color: var(--gold);
   font-size: 12px;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .pill.on {
   background: var(--yellow);
   color: var(--brown);
+}
+
+.pill:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* 글 쓰는 칸 */
+/* 글자가 16px보다 작으면 아이폰에서 누를 때 화면이 확대된다. */
+.writing {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 3px solid var(--yellow-light);
+  border-radius: 20px;
+  outline: none;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.writing:focus {
+  border-color: var(--yellow);
+}
+
+.writing::placeholder {
+  color: var(--gray-light);
 }

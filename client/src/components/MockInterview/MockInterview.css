@@ -43,32 +43,6 @@
   line-height: 1.5;
 }
 
-/* 글자가 16px보다 작으면 아이폰에서 누를 때 화면이 확대된다. */
-.mock-text {
-  display: block;
-  width: 100%;
-  margin-top: 14px;
-  padding: 14px 16px;
-  border: 3px solid var(--yellow-light);
-  border-radius: 20px;
-  outline: none;
-  background: #ffffff;
-  color: inherit;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.5;
-  resize: vertical;
-}
-
-.mock-text:focus {
-  border-color: var(--yellow);
-}
-
-.mock-text::placeholder {
-  color: var(--gray-light);
-}
-
 .mock-notice {
   margin: 8px 0 0;
   color: var(--gray);
@@ -93,11 +67,6 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 14px;
-}
-
-.mock-buttons .pill:disabled {
-  cursor: default;
-  opacity: 0.5;
 }
 
 /* 적어 둔 답변 */

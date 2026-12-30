@@ -1,23 +1,24 @@
 .check-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 4px 8px;
+}
+
+.check-row button {
   border: none;
   background: none;
-  font-size: 15px;
-  font-weight: 700;
-  text-align: left;
 }
 
-.check-row[aria-checked='true'] {
-  color: var(--brown);
-}
-
+/* 네모는 작지만 누르는 곳은 넓게 둔다. */
 .check-row-box {
   display: flex;
   flex: none;
+  align-self: stretch;
+  align-items: center;
+  padding: 4px 10px 4px 8px;
+}
+
+.check-row-box span {
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 16px;
@@ -27,6 +28,23 @@
   color: #ffffff;
 }
 
-.check-row[aria-checked='true'] .check-row-box {
+.check-row-box[aria-checked='true'] span {
   background: var(--yellow);
+}
+
+.check-row-title {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px 4px 0;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.check-row-title.done {
+  color: var(--brown);
+}
+
+.check-row-detail {
+  padding: 4px 0 0 8px;
 }
