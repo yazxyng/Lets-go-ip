@@ -51,3 +51,8 @@
 .prepare-front .icon {
   align-self: flex-end;
 }
+
+.prepare-materials {
+  display: inline-block;
+  margin-top: 14px;
+}

@@ -1,4 +1,4 @@
-import { useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import CardTitle from '../../components/CardTitle/CardTitle.jsx'
 import CheckRow from '../../components/CheckRow/CheckRow.jsx'
 import ProgressBar from '../../components/ProgressBar/ProgressBar.jsx'
@@ -18,7 +18,7 @@ function Progress({ preparation, days, onToggle }) {
       {lastDone && <CheckRow key={lastDone.id} card={lastDone} onToggle={onToggle} />}
       <div className="home-buttons">
         <button type="button" className="pill" onClick={() => notify('성적 화면은 준비하고 있어요.')}>성적 산출 해보기</button>
-        <button type="button" className="pill" onClick={() => notify('재료함은 준비하고 있어요.')}>재료 확인하기</button>
+        <Link className="pill" to="/materials">재료 확인하기</Link>
       </div>
     </section>
   )

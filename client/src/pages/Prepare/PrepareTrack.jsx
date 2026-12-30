@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import CardTitle from '../../components/CardTitle/CardTitle.jsx'
 import CheckRow from '../../components/CheckRow/CheckRow.jsx'
 import MockInterview from '../../components/MockInterview/MockInterview.jsx'
 import ProgressBar from '../../components/ProgressBar/ProgressBar.jsx'
 import Tips from '../../components/Tips/Tips.jsx'
 import '../../styles/card.css'
+import './Prepare.css'
 import { cardsOf, usePlans } from '../../usePlans.js'
 
 const COUNT = 5
@@ -29,6 +31,7 @@ function PrepareTrack({ title, interview = false }) {
         <CardTitle title={`${title} 준비 진행도`} open={open} onToggle={cards.length > COUNT ? () => setOpen(!open) : undefined} />
         <ProgressBar label={`${title} 카드`} done={doneCount} total={cards.length} />
         {shown.map((card) => <CheckRow key={card.id} card={card} onToggle={toggle} />)}
+        <Link className="pill prepare-materials" to="/materials">재료함 보기</Link>
       </section>
       {interview && <MockInterview />}
       {interview && <Tips />}
