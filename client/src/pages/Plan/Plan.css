@@ -80,44 +80,8 @@
   font-weight: 600;
 }
 
-/* 단계 네 칸 */
-.plan-steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.plan-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  height: 233px;
-  padding: 20px 0 16px;
-  border: 3px solid var(--yellow);
-  border-radius: 20px;
-  background: var(--yellow);
-  color: var(--brown);
-}
-
-.plan-step.on {
-  border-color: var(--brown);
-}
-
-/* 칸이 좁아서 이름을 세로로 쓴다. */
-.plan-step strong {
-  font-size: 18px;
-  letter-spacing: 2px;
-  writing-mode: vertical-rl;
-}
-
-.plan-step span {
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.plan-date {
+/* 카드 오른쪽 끝의 단계 이름 */
+.plan-track {
   flex: none;
   color: var(--gold);
   font-size: 13px;

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import CheckRow from '../../components/CheckRow/CheckRow.jsx'
 import Icon from '../../components/Icon/Icon.jsx'
 import { addDays, addMonths, calendarDays } from '../../date.js'
+import { emptyMessage } from './emptyMessage.js'
 
 const WEEK = ['일', '월', '화', '수', '목', '금', '토']
 const MARKS = { done: '완료한 날', left: '남은 날', deadline: '마감하는 날' }
@@ -11,14 +12,6 @@ function markOf(date, { today, deadline }, cards) {
   if (date === deadline) return 'deadline'
   if (cards.length > 0 && cards.every((card) => card.done)) return 'done'
   return date >= today && date < deadline ? 'left' : null
-}
-
-function emptyMessage(date, { today, deadline, busyDays }) {
-  if (date > deadline) return '원서 접수가 끝난 뒤예요.'
-  if (date < today) return '이날 완료한 카드는 없어요.'
-  if (busyDays.includes(date)) return '쉬는 날이에요. 푹 쉬어요!'
-  if (date === deadline) return '원서 접수를 마감하는 날이에요.'
-  return '비어 있는 날이에요. 편하게 보내요!'
 }
 
 function Mark({ type }) {

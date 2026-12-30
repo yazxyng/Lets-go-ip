@@ -33,7 +33,7 @@ function Plan() {
       </div>
       {plans && (view === '달력'
         ? <Calendar plans={plans} cards={cards} onToggle={toggleCard} />
-        : <Steps today={plans.today} cards={cards} onToggle={toggleCard} />)}
+        : <Steps plans={plans} cards={cards} onToggle={toggleCard} />)}
     </>
   )
 }
